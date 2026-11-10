@@ -1,0 +1,24 @@
+Terminal 1
+Run the platform 
+cd ai-poker-server
+docker compose up --build -d poker-server
+# To Kill the simulation 
+docker compose down 
+
+# Terminal 2
+Run the demo bots 
+source .venv/bin/activate
+cd ai-poker-server
+python scripts/demo_bots.py --count 2
+
+# Terminal 3
+Run your j_poker_bots in the terminal 3
+source .venv/bin/activate
+cd j_poker_bot
+python bot_client.py
+
+# Terminal 4
+Run your Raise bot 
+source .venv/bin/activate
+python feature/opponent_model/raise_bot.py raise-bot-1
+

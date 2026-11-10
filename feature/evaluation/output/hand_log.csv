@@ -1,0 +1,65 @@
+hand_number,player,start_stack,is_dealer,is_small_blind,is_big_blind,blind_posted,blind_short,showdown_cards,won,payout,net,ended_by,pot,board
+1,demo-bot-1,1000,True,False,False,,,8C 10D,False,0,-20,showdown,80,4H AS QS 5D 10C
+1,demo-bot-2,1000,False,True,False,10,False,9S QH,True,80,60,showdown,80,4H AS QS 5D 10C
+1,csc4444-bot-j,1000,False,False,True,20,False,2S JH,False,0,-20,showdown,80,4H AS QS 5D 10C
+1,raise-bot-1,1000,False,False,False,,,9C 2C,False,0,-20,showdown,80,4H AS QS 5D 10C
+2,demo-bot-1,980,False,False,False,,,10D 10S,False,0,-20,showdown,80,9S 4S 5C 3H 2H
+2,demo-bot-2,1060,True,False,False,,,4H 4D,False,0,-20,showdown,80,9S 4S 5C 3H 2H
+2,csc4444-bot-j,980,False,True,False,10,False,6D QH,True,80,60,showdown,80,9S 4S 5C 3H 2H
+2,raise-bot-1,980,False,False,True,20,False,3S 8S,False,0,-20,showdown,80,9S 4S 5C 3H 2H
+3,demo-bot-1,960,False,False,True,20,False,KH KD,False,0,-160,showdown,480,8D 8C JS 10S 4C
+3,demo-bot-2,1040,False,False,False,,,6S 2C,False,0,-160,showdown,480,8D 8C JS 10S 4C
+3,csc4444-bot-j,1040,True,False,False,,,,False,0,0,showdown,480,8D 8C JS 10S 4C
+3,raise-bot-1,960,False,True,False,10,False,AS 8S,True,480,320,showdown,480,8D 8C JS 10S 4C
+4,demo-bot-1,800,False,True,False,10,False,7D 6S,False,0,-120,showdown,360,3S KS 5D 5C 2D
+4,demo-bot-2,880,False,False,True,20,False,2C 4H,False,0,-120,showdown,360,3S KS 5D 5C 2D
+4,csc4444-bot-j,1040,False,False,False,,,,False,0,0,showdown,360,3S KS 5D 5C 2D
+4,raise-bot-1,1280,True,False,False,,,9C 3C,True,360,240,showdown,360,3S KS 5D 5C 2D
+5,demo-bot-1,680,True,False,False,,,4H AD,False,0,-100,showdown,400,6S 8S KD 4D 8D
+5,demo-bot-2,760,False,True,False,10,False,9D 9H,False,0,-100,showdown,400,6S 8S KD 4D 8D
+5,csc4444-bot-j,1040,False,False,True,20,False,QS 8C,True,400,300,showdown,400,6S 8S KD 4D 8D
+5,raise-bot-1,1520,False,False,False,,,10D 3C,False,0,-100,showdown,400,6S 8S KD 4D 8D
+6,demo-bot-1,580,False,False,False,,,JS QH,False,0,-80,showdown,320,AD 3H KC 4S 5D
+6,demo-bot-2,660,True,False,False,,,JH 6S,False,0,-80,showdown,320,AD 3H KC 4S 5D
+6,csc4444-bot-j,1340,False,True,False,10,False,8H AS,False,0,-80,showdown,320,AD 3H KC 4S 5D
+6,raise-bot-1,1420,False,False,True,20,False,KH KS,True,320,240,showdown,320,AD 3H KC 4S 5D
+7,demo-bot-1,500,False,False,True,20,False,5S 6H,False,0,-100,showdown,300,7D QC 5C AS KC
+7,demo-bot-2,580,False,False,False,,,4C 4H,False,0,-100,showdown,300,7D QC 5C AS KC
+7,csc4444-bot-j,1260,True,False,False,,,,False,0,0,showdown,300,7D QC 5C AS KC
+7,raise-bot-1,1660,False,True,False,10,False,9S 9H,True,300,200,showdown,300,7D QC 5C AS KC
+8,demo-bot-1,400,False,True,False,10,False,JH 9D,False,0,-180,showdown,540,7S 5H JS 6H QS
+8,demo-bot-2,480,False,False,True,20,False,2H 5S,False,0,-180,showdown,540,7S 5H JS 6H QS
+8,csc4444-bot-j,1260,False,False,False,,,,False,0,0,showdown,540,7S 5H JS 6H QS
+8,raise-bot-1,1860,True,False,False,,,QD 6S,True,540,360,showdown,540,7S 5H JS 6H QS
+9,demo-bot-1,220,True,False,False,,,QC 3S,False,0,-180,showdown,720,3H 7C JD 9C 10S
+9,demo-bot-2,300,False,True,False,10,False,AH 4D,False,0,-180,showdown,720,3H 7C JD 9C 10S
+9,csc4444-bot-j,1260,False,False,True,20,False,JC KD,True,720,540,showdown,720,3H 7C JD 9C 10S
+9,raise-bot-1,2220,False,False,False,,,6C 6S,False,0,-180,showdown,720,3H 7C JD 9C 10S
+10,demo-bot-1,40,False,False,False,,,3C AH,True,140,100,showdown,260,2H AD 8C 5S 4C
+10,demo-bot-2,120,True,False,False,,,9H 9S,True,120,20,showdown,260,2H AD 8C 5S 4C
+10,csc4444-bot-j,1800,False,True,False,10,False,,False,0,-20,showdown,260,2H AD 8C 5S 4C
+10,raise-bot-1,2040,False,False,True,20,False,KD 6S,False,0,-100,showdown,260,2H AD 8C 5S 4C
+11,demo-bot-1,140,False,False,True,20,False,7H 4C,False,0,-100,showdown,300,6S QH 2S KH 5C
+11,demo-bot-2,140,False,False,False,,,3C 10H,False,0,-100,showdown,300,6S QH 2S KH 5C
+11,csc4444-bot-j,1780,True,False,False,,,,False,0,0,showdown,300,6S QH 2S KH 5C
+11,raise-bot-1,1940,False,True,False,10,False,9D 5S,True,300,200,showdown,300,6S QH 2S KH 5C
+12,demo-bot-1,40,False,True,False,10,False,7D 7C,False,0,-40,showdown,120,8H QH 6D AD QD
+12,demo-bot-2,40,False,False,True,20,False,10D JH,False,0,-40,showdown,120,8H QH 6D AD QD
+12,csc4444-bot-j,1780,False,False,False,,,,False,0,0,showdown,120,8H QH 6D AD QD
+12,raise-bot-1,2140,True,False,False,,,8S 5C,True,120,40,showdown,120,8H QH 6D AD QD
+13,csc4444-bot-j,1780,True,True,False,10,False,,False,0,-20,fold,40,
+13,raise-bot-1,2220,False,False,True,20,False,,True,40,-20,fold,40,
+14,csc4444-bot-j,1760,False,False,True,20,False,QD 7S,True,320,160,showdown,320,4C 5D 5S 7D QC
+14,raise-bot-1,2240,True,True,False,10,False,6D AH,False,0,-160,showdown,320,4C 5D 5S 7D QC
+15,csc4444-bot-j,1920,True,True,False,10,False,,False,0,-20,fold,40,3H QS 7C QD
+15,raise-bot-1,2080,False,False,True,20,False,,True,40,-40,fold,40,3H QS 7C QD
+16,csc4444-bot-j,1900,False,False,True,20,False,10D JS,True,200,100,showdown,200,AC 10H 4S 3D 9H
+16,raise-bot-1,2100,True,True,False,10,False,8H 8D,False,0,-100,showdown,200,AC 10H 4S 3D 9H
+17,csc4444-bot-j,2000,True,True,False,10,False,JH KS,False,0,-80,showdown,160,5S 7D 7H 10S 10C
+17,raise-bot-1,2000,False,False,True,20,False,AD 5D,True,160,80,showdown,160,5S 7D 7H 10S 10C
+18,csc4444-bot-j,1920,False,False,True,20,False,3C 7S,True,240,120,showdown,240,QC AS 9C 6H 3S
+18,raise-bot-1,2080,True,True,False,10,False,JS 10C,False,0,-120,showdown,240,QC AS 9C 6H 3S
+19,csc4444-bot-j,2040,True,True,False,10,False,,False,0,-20,fold,40,8D 3S 9S
+19,raise-bot-1,1960,False,False,True,20,False,,True,40,-20,fold,40,8D 3S 9S
+20,csc4444-bot-j,2020,False,False,True,20,False,,False,0,-20,fold,40,
+20,raise-bot-1,1980,True,True,False,10,False,,True,40,-40,fold,40,
