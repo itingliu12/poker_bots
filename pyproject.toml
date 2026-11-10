@@ -7,5 +7,6 @@ requires-python = ">=3.12"
 dependencies = [
     "asyncio>=4.0.0",
     "fastapi>=0.160.0",
+    "uvicorn>=0.54.0",
     "websockets>=17.3",
 ]
