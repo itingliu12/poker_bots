@@ -1,6 +1,21 @@
 # extract_player_stats.py
+"""
+Per-player stats from the raw_log_*.csv recordings.
+
+    python -m feature.opponent_model.extract_player_stats [file.csv ...]
+
+With no files it reads every raw_logs/raw_log_*.csv. Each file is one run, so
+hands are extracted per file and then pooled.
+"""
+
+import csv
+import json
+import sys
+from pathlib import Path
 
 from feature.opponent_model.extract_game_log import extract_game_log
+
+RAW_LOG_DIR = Path(__file__).resolve().parent / "raw_logs"
 
 ACTIONS = ("fold", "check", "call", "raise")
 STREETS = ("PREFLOP", "FLOP", "TURN", "RIVER")
@@ -20,6 +35,20 @@ def _new_player(name):
         "chips_won": 0,
         "hands_won": 0,
     }
+
+
+def load_states(path):
+    """State messages from one raw_log CSV, read from its `message` column."""
+    with open(path, newline="") as f:
+        messages = (json.loads(row["message"]) for row in csv.DictReader(f))
+        return [m for m in messages if m.get("type") == "state"]
+
+
+def extract_player_stats_from_csv(paths=None):
+    """Stats pooled over raw_log CSVs (default: every one in raw_logs/)."""
+    paths = sorted(paths or RAW_LOG_DIR.glob("raw_log_*.csv"))
+    hands = [h for path in paths for h in extract_game_log(load_states(path))]
+    return stats_from_hands(hands)
 
 
 def extract_player_stats(states):
@@ -90,3 +119,12 @@ def _add_rates(s):
         if s["raise_targets"]
         else 0.0
     )
+
+
+if __name__ == "__main__":
+    stats = extract_player_stats_from_csv(sys.argv[1:] or None)
+    print(f"{'player':<16}{'hands':>6}{'vpip':>7}{'pfr':>7}{'af':>7}{'fold':>7}{'wtsd':>7}{'sd_win':>8}{'avg_raise_bb':>14}")
+    for pid, s in stats.items():
+        print(f"{pid:<16}{s['hands_dealt']:>6}{s['vpip']:>7.2f}{s['pfr']:>7.2f}"
+              f"{s['aggression_factor']:>7.2f}{s['fold_rate']:>7.2f}{s['wtsd']:>7.2f}"
+              f"{s['showdown_win_rate']:>8.2f}{s['avg_raise_bb']:>14.2f}")

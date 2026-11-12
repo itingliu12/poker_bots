@@ -1,11 +1,23 @@
 # write_game_log_csv.py
+"""
+CSV writers for the extracted game log.
+
+    python -m feature.opponent_model.write_game_log_csv [raw_log.csv ...]
+
+With no files, every raw_logs/raw_log_*.csv becomes game_log/game_log_*.csv.
+"""
 
 import csv
+import sys
 from pathlib import Path
 
 from feature.opponent_model.extract_game_log import extract_game_log
+from feature.opponent_model.extract_player_stats import RAW_LOG_DIR, load_states
 
 OUTPUT_DIR = Path(__file__).resolve().parent.parent / "evaluation" / "output"
+GAME_LOG_DIR = Path(__file__).resolve().parent / "game_log"
+
+HAND_CONTEXT = ["hand_number", "dealer", "small_blind", "big_blind", "ended_by"]
 
 ACTION_FIELDS = [
     "hand_number", "seq", "street", "player", "action", "amount", "target",
@@ -17,6 +29,31 @@ HAND_FIELDS = [
     "is_big_blind", "blind_posted", "blind_short", "showdown_cards", "won",
     "payout", "net", "ended_by", "pot", "board",
 ]
+
+
+def raw_log_to_game_log(raw_path, output_dir=GAME_LOG_DIR):
+    """
+    raw_log_<time>.csv -> game_log_<time>.csv: one row per action, each carrying
+    its hand's dealer, blinds and how the hand ended. Returns the path written,
+    or None (nothing written) if the recording holds no hands.
+    """
+    raw_path = Path(raw_path)
+    hands = extract_game_log(load_states(raw_path))
+    if not hands:
+        return None
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    out_path = output_dir / raw_path.name.replace("raw_log_", "game_log_", 1)
+    fields = HAND_CONTEXT + [f for f in ACTION_FIELDS if f != "hand_number"]
+    with open(out_path, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        for hand in hands:
+            for a in hand["actions"]:
+                writer.writerow(
+                    {**{k: hand[k] for k in HAND_CONTEXT}, **a, "board": " ".join(a["board"])}
+                )
+    return out_path
 
 
 def write_game_log_csv(states_or_hands, output_dir=OUTPUT_DIR):
@@ -83,3 +120,9 @@ def write_game_log_csv(states_or_hands, output_dir=OUTPUT_DIR):
                 })
 
     return action_path, hand_path
+
+
+if __name__ == "__main__":
+    for raw in sys.argv[1:] or sorted(RAW_LOG_DIR.glob("raw_log_*.csv")):
+        out = raw_log_to_game_log(raw)
+        print(f"{Path(raw).name} -> {out.name if out else 'no hands, skipped'}")
