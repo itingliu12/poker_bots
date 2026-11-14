@@ -5,7 +5,7 @@ import json
 import os
 import websockets
 
-from poker_ai import choose_action  # hi
+from poker_ai import choose_action
 
 
 PLAYER_ID = "csc4444-bot-j"
