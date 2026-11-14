@@ -10,7 +10,7 @@ from poker_ai import choose_action
 
 
 PLAYER_ID = "csc4444-bot-j"
-PLAYER_NAME = "CSC 4444 Team J"
+PLAYER_NAME = "CSC 4444 Team J"  # Peter
 
 SERVER_URL = os.getenv("POKER_WS_URL", "ws://localhost:8000/ws")
 
