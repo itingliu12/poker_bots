@@ -15,3 +15,6 @@ wheels/
 
 # Separate clone of binaya07/ai-poker-server (has its own git history)
 ai-poker-server/
+
+# Generated opponent-model output
+feature/evaluation/output/

@@ -5,54 +5,82 @@ import json
 import os
 import websockets
 
+from opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
 from poker_ai import choose_action
 
 
 PLAYER_ID = "csc4444-bot-j"
-PLAYER_NAME = "CSC 4444 Team J"
+PLAYER_NAME = "CSC 4444 Team J"  # Peter
 
 SERVER_URL = os.getenv("POKER_WS_URL", "ws://localhost:8000/ws")
+
+# Set RECORD_RAW_LOG=0 to run the bot without saving the server's broadcasts
+RECORD_RAW_LOG = os.getenv("RECORD_RAW_LOG", "1") != "0"
+
+
+async def record_raw_log_quietly():
+    """Save the server's broadcasts to raw_logs/ while the bot runs. A recording
+    problem must never stop the bot from playing."""
+    try:
+        await record_raw_log(SERVER_URL, False, RAW_LOG_DIR)
+    except asyncio.CancelledError:
+        raise
+    except Exception as exc:
+        print("Raw log recording stopped:", exc)
 
 
 async def run_bot():
 
     print(f"Connecting to {SERVER_URL}")
 
-    async with websockets.connect(SERVER_URL) as ws:
-        # Join the poker table
-        join_message = {"type": "join", "name": PLAYER_NAME, "player_id": PLAYER_ID}
+    tracker = OpponentTracker()
+    recorder = asyncio.create_task(record_raw_log_quietly()) if RECORD_RAW_LOG else None
 
-        await ws.send(json.dumps(join_message))
+    try:
+        async with websockets.connect(SERVER_URL) as ws:
+            # Join the poker table
+            join_message = {"type": "join", "name": PLAYER_NAME, "player_id": PLAYER_ID}
 
-        print(f"{PLAYER_NAME} connected")
+            await ws.send(json.dumps(join_message))
 
-        while True:
-            raw_message = await ws.recv()
-            message = json.loads(raw_message)
-            message_type = message.get("type")
+            print(f"{PLAYER_NAME} connected")
 
-            if message_type == "state":
-                state = message["payload"]
+            while True:
+                raw_message = await ws.recv()
+                message = json.loads(raw_message)
+                message_type = message.get("type")
 
-                # Only act when it is our turn
-                if state.get("current_turn") != PLAYER_ID:
-                    continue
+                if message_type == "state":
+                    state = message["payload"]
+                    tracker.record(state)
 
-                action = choose_action(state, PLAYER_ID)
+                    # Only act when it is our turn
+                    if state.get("current_turn") != PLAYER_ID:
+                        continue
 
-                action_message = {"type": "action", "action": action}
+                    action = choose_action(state, PLAYER_ID, tracker.stats())
 
-                await ws.send(json.dumps(action_message))
+                    action_message = {"type": "action", "action": action}
 
-                print(f"Sent action: {action}")
+                    await ws.send(json.dumps(action_message))
 
-            elif message_type == "action_result":
-                result = message["payload"]
-                if not result.get("ok"):
-                    print("Action rejected:", result)
+                    print(f"Sent action: {action}")
 
-            elif message_type == "error":
-                print("Server error:", message.get("message"))
+                elif message_type == "action_result":
+                    result = message["payload"]
+                    if not result.get("ok"):
+                        print("Action rejected:", result)
+
+                elif message_type == "error":
+                    print("Server error:", message.get("message"))
+    finally:
+        # Runs on disconnect, errors and Ctrl+C so the log is never lost
+        paths = tracker.save_csv()
+        if paths:
+            print("Opponent log saved:", *paths)
+        if recorder:
+            recorder.cancel()
+            await asyncio.gather(recorder, return_exceptions=True)
 
 
 if __name__ == "__main__":

@@ -3,8 +3,26 @@
 from evaluate_hand import estimate_equity
 
 
-def choose_action(state, player_id):
+BASE_MARGIN = 0.05  # safety margin for sampling uncertainty
+MIN_HANDS = 10  # hands observed before we trust a player's stats
+
+
+def call_margin(bettor_stats):
+    """Extra equity required to call, adjusted for who made the bet."""
+    if not bettor_stats or bettor_stats["hands_dealt"] < MIN_HANDS:
+        return BASE_MARGIN
+
+    margin = BASE_MARGIN
+    if bettor_stats["vpip"] < 0.25 and bettor_stats["pfr"] < 0.15:
+        margin += 0.05  # tight player: a bet usually means a real hand
+    elif bettor_stats["vpip"] > 0.50 or bettor_stats["aggression_factor"] > 2.5:
+        margin -= 0.04  # loose or aggressive: more bluffs, call lighter
+    return max(0.0, margin)
+
+
+def choose_action(state, player_id, opponent_stats=None):
     """Choose a legal basic action from the game state."""
+    opponent_stats = opponent_stats or {}
 
     players = state["players"]
 
@@ -46,8 +64,11 @@ def choose_action(state, player_id):
     else:
         required_equity = actual_call / (pot + actual_call)
 
-        # Small safety margin for sampling uncertainty
-        if equity >= required_equity + 0.05:
+        # The player holding the highest bet is the one we are calling
+        bettor = max(active_opponents, key=lambda player: player["bet"])
+        margin = call_margin(opponent_stats.get(bettor["id"]))
+
+        if equity >= required_equity + margin:
             action = "call"
         else:
             action = "fold"
