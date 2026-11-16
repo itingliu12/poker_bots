@@ -84,13 +84,13 @@ python -m feature.opponent_model.hand_range_inference.bayesian.evaluate
 
 ### Using it in the bot
 
-Controlled by the `RANGE_MODEL` environment variable. It is off by default.
+Controlled by the `RANGE_MODEL` environment variable. It is on by default in this branch.
 
 | `RANGE_MODEL` | Effect |
 |---|---|
-| `off` (default) | Bot plays as before. |
+| `off` | Uses uniform opponent ranges while keeping gameplay logging active. |
 | `shadow` | Records the 10 probabilities after every opponent action to `hand_range_inference/deploy/logs/`. Decisions unchanged. |
-| `on` | Also adds a `range_margin` to the call margin: a bettor whose range is mostly strong hands raises the equity needed to call (up to +0.10), a weak range lowers it (down to -0.05). Constants are untuned. |
+| `on` (default) | Supplies weighted opponent hands to the postflop equity evaluator. Preflop can adjust the call margin from the bettor's group probabilities (up to +0.10 or down to -0.05; untuned). |
 
 ```
 cd j_poker_bot && RANGE_MODEL=shadow python bot_client.py

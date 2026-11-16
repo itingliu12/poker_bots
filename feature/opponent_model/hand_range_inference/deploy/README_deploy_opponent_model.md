@@ -11,13 +11,13 @@ whether they also affect play).
 
 ## Turn it on
 
-`RANGE_MODEL` has three settings:
+`RANGE_MODEL` has three settings. The bot defaults to `on` in this branch:
 
 | value | what happens |
 |---|---|
-| `off` (default) | nothing: the bot plays exactly as before |
+| `off` | nothing: the bot plays exactly as before |
 | `shadow` | records the 10 probabilities to `deploy/logs/`, decisions unchanged |
-| `on` | also adds a call-margin adjustment from the bettor's range |
+| `on` (default in the bot) | supplies specific-hand weights to postflop equity; preflop can use the group-based margin adjustment |
 
 ```
 RANGE_MODEL=shadow python j_poker_bot/bot_client.py
@@ -33,7 +33,13 @@ RANGE_MODEL_PATH=/path/to/range_model.pt   # optional, default is neural_network
   the equity needed to call, up to +0.10, and below it lowers it, down to -0.05.
   The constants are a first guess, not tuned on data.
 - `j_poker_bot/bot_client.py` passes our player id to `OpponentTracker`.
-- `j_poker_bot/poker_ai.py` adds `range_margin` to the call margin when it is present.
+- `j_poker_bot/poker_ai.py` adds `range_margin` before the flop when present.
+  Postflop it uses the learned specific-combination weights through
+  `OpponentTracker.equity_ranges()` and the shared equity evaluator, without
+  also adding the group correction. Off and shadow supply no weights to play.
+- `LiveRangeTracker.weighted_ranges()` returns copies of specific internal-card
+  combinations and weights. New public blockers are applied to all opponents
+  after the action likelihood uses the previous board.
 
 If torch or the checkpoint is missing, the bot prints a message and plays without it.
 

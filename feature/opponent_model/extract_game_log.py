@@ -128,7 +128,9 @@ def build_action(prev, state, action, seq=0, inferred=False):
     pid = action["player"]
     before = next(p for p in prev["players"] if p["id"] == pid)
     after = next(p for p in state["players"] if p["id"] == pid)
-    highest = max(p["bet"] for p in prev["players"])
+    # A short big blind may post less than the server's full bring-in.
+    # Older recordings lack current_bet, so retain their reconstruction fallback.
+    highest = prev.get("current_bet", max(p["bet"] for p in prev["players"]))
     kind = action["type"]
     if "target" in action:
         target = action["target"]
@@ -166,7 +168,7 @@ def _infer_closing_action(prev, state):
         return {"type": "fold", "player": pid}
     paid = before["stack"] - after["stack"]
     if paid > 0:
-        highest = max(p["bet"] for p in prev["players"])
+        highest = prev.get("current_bet", max(p["bet"] for p in prev["players"]))
         if after["bet"] > highest:
             return {"type": "raise", "player": pid, "amount": paid, "target": after["bet"]}
         return {"type": "call", "player": pid, "amount": paid}

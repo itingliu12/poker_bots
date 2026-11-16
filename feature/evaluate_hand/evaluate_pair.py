@@ -8,7 +8,7 @@ how much equity they have.
     evaluate_pair(hole, board, phase)         -> {phase, has_pair, pair_type, pair_rank}
     estimate_equity(hole, board, opponents, simulations) -> float
         preflop  -> preflop_equity (table, no sims run)
-        postflop -> Monte Carlo with the fast ranker
+        postflop -> shared postflop evaluator with uniform opponent ranges
 """
 import json
 import random
@@ -110,4 +110,9 @@ def _monte_carlo(hole, board, opponents, simulations, rng=random):
 def estimate_equity(hole_cards, community_cards, opponents=1, simulations=200):
     if not community_cards:
         return preflop_equity(hole_cards, opponents)
-    return _monte_carlo(hole_cards, community_cards, max(1, opponents), simulations)
+    # Preserve the float-returning API for existing callers while sharing the
+    # verified postflop implementation. New callers can request the full result.
+    from feature.evaluate_hand.postflop_evaluator import evaluate_postflop
+    return evaluate_postflop(
+        hole_cards, community_cards, num_opponents=opponents, samples=simulations,
+    ).showdown_equity

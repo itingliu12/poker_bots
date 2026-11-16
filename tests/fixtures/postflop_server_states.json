@@ -1,0 +1,314 @@
+{
+  "flop": {
+    "phase": "FLOP",
+    "pot": 60,
+    "community_cards": [
+      {
+        "rank": 7,
+        "suit": "spades",
+        "label": "7S"
+      },
+      {
+        "rank": 6,
+        "suit": "spades",
+        "label": "6S"
+      },
+      {
+        "rank": 5,
+        "suit": "spades",
+        "label": "5S"
+      }
+    ],
+    "players": [
+      {
+        "id": "hero",
+        "name": "hero",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": 12,
+            "suit": "spades",
+            "label": "QS"
+          },
+          {
+            "rank": 9,
+            "suit": "spades",
+            "label": "9S"
+          }
+        ]
+      },
+      {
+        "id": "opponent-1",
+        "name": "opponent-1",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          },
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          }
+        ]
+      },
+      {
+        "id": "opponent-2",
+        "name": "opponent-2",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          },
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          }
+        ]
+      }
+    ],
+    "current_turn": "hero",
+    "dealer": "hero",
+    "small_blind_player": "opponent-1",
+    "big_blind_player": "opponent-2",
+    "hand_number": 1,
+    "last_action": {
+      "type": "check",
+      "player": "opponent-2"
+    },
+    "small_blind": 10,
+    "big_blind": 20,
+    "current_bet": 0,
+    "minimum_raise": 20
+  },
+  "turn": {
+    "phase": "TURN",
+    "pot": 60,
+    "community_cards": [
+      {
+        "rank": 7,
+        "suit": "spades",
+        "label": "7S"
+      },
+      {
+        "rank": 6,
+        "suit": "spades",
+        "label": "6S"
+      },
+      {
+        "rank": 5,
+        "suit": "spades",
+        "label": "5S"
+      },
+      {
+        "rank": 3,
+        "suit": "spades",
+        "label": "3S"
+      }
+    ],
+    "players": [
+      {
+        "id": "hero",
+        "name": "hero",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": 12,
+            "suit": "spades",
+            "label": "QS"
+          },
+          {
+            "rank": 9,
+            "suit": "spades",
+            "label": "9S"
+          }
+        ]
+      },
+      {
+        "id": "opponent-1",
+        "name": "opponent-1",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          },
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          }
+        ]
+      },
+      {
+        "id": "opponent-2",
+        "name": "opponent-2",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          },
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          }
+        ]
+      }
+    ],
+    "current_turn": "hero",
+    "dealer": "hero",
+    "small_blind_player": "opponent-1",
+    "big_blind_player": "opponent-2",
+    "hand_number": 1,
+    "last_action": {
+      "type": "check",
+      "player": "opponent-2"
+    },
+    "small_blind": 10,
+    "big_blind": 20,
+    "current_bet": 0,
+    "minimum_raise": 20
+  },
+  "river": {
+    "phase": "RIVER",
+    "pot": 60,
+    "community_cards": [
+      {
+        "rank": 7,
+        "suit": "spades",
+        "label": "7S"
+      },
+      {
+        "rank": 6,
+        "suit": "spades",
+        "label": "6S"
+      },
+      {
+        "rank": 5,
+        "suit": "spades",
+        "label": "5S"
+      },
+      {
+        "rank": 3,
+        "suit": "spades",
+        "label": "3S"
+      },
+      {
+        "rank": 14,
+        "suit": "clubs",
+        "label": "AC"
+      }
+    ],
+    "players": [
+      {
+        "id": "hero",
+        "name": "hero",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": 12,
+            "suit": "spades",
+            "label": "QS"
+          },
+          {
+            "rank": 9,
+            "suit": "spades",
+            "label": "9S"
+          }
+        ]
+      },
+      {
+        "id": "opponent-1",
+        "name": "opponent-1",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          },
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          }
+        ]
+      },
+      {
+        "id": "opponent-2",
+        "name": "opponent-2",
+        "stack": 980,
+        "bet": 0,
+        "folded": false,
+        "all_in": false,
+        "connected": true,
+        "hole_cards": [
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          },
+          {
+            "rank": "?",
+            "suit": "?",
+            "label": "??"
+          }
+        ]
+      }
+    ],
+    "current_turn": "hero",
+    "dealer": "hero",
+    "small_blind_player": "opponent-1",
+    "big_blind_player": "opponent-2",
+    "hand_number": 1,
+    "last_action": {
+      "type": "check",
+      "player": "opponent-2"
+    },
+    "small_blind": 10,
+    "big_blind": 20,
+    "current_bet": 0,
+    "minimum_raise": 20
+  }
+}
