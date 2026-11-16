@@ -1,0 +1,224 @@
+{
+  "description": "Preflop starting-hand groups, 1 (strongest) to 10 (weakest). s=suited, o=offsuit, no suffix=pocket pair.",
+  "groups": [
+    {
+      "group": 1,
+      "hands": [
+        "AA",
+        "KK",
+        "QQ",
+        "JJ",
+        "TT",
+        "AKs",
+        "AQs",
+        "AJs",
+        "ATs",
+        "KQs",
+        "KJs",
+        "KTs",
+        "QJs",
+        "QTs",
+        "JTs"
+      ]
+    },
+    {
+      "group": 2,
+      "hands": [
+        "AKo",
+        "AQo",
+        "AJo",
+        "ATo",
+        "KQo",
+        "KJo",
+        "KTo",
+        "QJo",
+        "QTo",
+        "JTo"
+      ]
+    },
+    {
+      "group": 3,
+      "hands": [
+        "A9s",
+        "A8s",
+        "A7s",
+        "A6s",
+        "A5s",
+        "A4s",
+        "A3s",
+        "A2s",
+        "K9s",
+        "K8s",
+        "Q9s"
+      ]
+    },
+    {
+      "group": 4,
+      "hands": [
+        "A9o",
+        "A8o",
+        "A7o",
+        "A6o",
+        "A5o",
+        "A4o",
+        "A3o",
+        "A2o",
+        "K9o"
+      ]
+    },
+    {
+      "group": 5,
+      "hands": [
+        "99",
+        "88",
+        "77",
+        "66",
+        "55"
+      ]
+    },
+    {
+      "group": 6,
+      "hands": [
+        "K7s",
+        "K6s",
+        "K5s",
+        "K4s",
+        "K3s",
+        "K2s",
+        "Q8s",
+        "Q7s",
+        "Q6s",
+        "Q5s",
+        "Q4s",
+        "Q3s",
+        "Q2s",
+        "J9s",
+        "J8s",
+        "J7s",
+        "J6s",
+        "J5s",
+        "J4s",
+        "J3s",
+        "J2s",
+        "T9s",
+        "T8s",
+        "T7s",
+        "T6s",
+        "T5s",
+        "T4s",
+        "T3s",
+        "T2s"
+      ]
+    },
+    {
+      "group": 7,
+      "hands": [
+        "44",
+        "33",
+        "22"
+      ]
+    },
+    {
+      "group": 8,
+      "hands": [
+        "98s",
+        "87s",
+        "76s",
+        "65s",
+        "54s",
+        "43s",
+        "32s",
+        "T9o",
+        "98o"
+      ]
+    },
+    {
+      "group": 9,
+      "hands": [
+        "87o",
+        "76o",
+        "65o",
+        "54o",
+        "43o",
+        "32o"
+      ]
+    },
+    {
+      "group": 10,
+      "hands": [
+        "K8o",
+        "K7o",
+        "K6o",
+        "K5o",
+        "K4o",
+        "K3o",
+        "K2o",
+        "Q9o",
+        "Q8o",
+        "Q7o",
+        "Q6o",
+        "Q5o",
+        "Q4o",
+        "Q3o",
+        "Q2o",
+        "J9o",
+        "J8o",
+        "J7o",
+        "J6o",
+        "J5o",
+        "J4o",
+        "J3o",
+        "J2o",
+        "T8o",
+        "T7o",
+        "T6o",
+        "T5o",
+        "T4o",
+        "T3o",
+        "T2o",
+        "97s",
+        "97o",
+        "96s",
+        "96o",
+        "95s",
+        "95o",
+        "94s",
+        "94o",
+        "93s",
+        "93o",
+        "92s",
+        "92o",
+        "86s",
+        "86o",
+        "85s",
+        "85o",
+        "84s",
+        "84o",
+        "83s",
+        "83o",
+        "82s",
+        "82o",
+        "75s",
+        "75o",
+        "74s",
+        "74o",
+        "73s",
+        "73o",
+        "72s",
+        "72o",
+        "64s",
+        "64o",
+        "63s",
+        "63o",
+        "62s",
+        "62o",
+        "53s",
+        "53o",
+        "52s",
+        "52o",
+        "42s",
+        "42o"
+      ]
+    }
+  ]
+}
