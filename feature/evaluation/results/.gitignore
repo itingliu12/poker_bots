@@ -1,0 +1,6 @@
+# Large per-hand / per-decision data stays local; regenerate with tournament_runner.
+decisions.csv
+hands.csv
+errors.log
+*.tmp
+validation/net_mismatches.csv

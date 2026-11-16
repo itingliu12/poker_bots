@@ -1,0 +1,4 @@
+experiment_id,game_id,seed,rotation,seat_order,hands_played,status,error,duration_s
+live_logs,20261108_202140,,,csc4444-bot-j silent demo-bot-1 demo-bot-2,3,ok,,
+live_logs,20261108_224820,,,demo-bot-2 demo-bot-1 demo-bot-3 csc4444-bot-j,21,ok,,
+live_logs,20261108_231619,,,demo-bot-1 demo-bot-2 csc4444-bot-j raise-bot-1,20,ok,,

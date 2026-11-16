@@ -1,0 +1,14 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+field_model,s1002-r2,10,raise_bot,raise_bot,FLOP,raise,150,A short all-in did not reopen raising,call
+field_model,s1002-r3,9,raise_bot,raise_bot,FLOP,raise,140,A short all-in did not reopen raising,call
+field_model,s1007-r0,6,raise_bot,raise_bot,FLOP,raise,230,A short all-in did not reopen raising,call
+field_model,s1007-r2,18,random,random,PREFLOP,raise,240,A short all-in did not reopen raising,call
+field_model,s1008-r3,12,raise_bot,raise_bot,FLOP,raise,390,A short all-in did not reopen raising,call
+field_model,s1009-r1,35,raise_bot,raise_bot,FLOP,raise,250,A short all-in did not reopen raising,call
+field_model,s1009-r3,7,raise_bot,raise_bot,PREFLOP,raise,360,A short all-in did not reopen raising,call
+field_model,s1010-r3,8,raise_bot,raise_bot,PREFLOP,raise,110,A short all-in did not reopen raising,call
+field_model,s1014-r1,12,raise_bot,raise_bot,TURN,raise,420,A short all-in did not reopen raising,call
+field_model,s1015-r1,15,raise_bot,raise_bot,PREFLOP,raise,170,A short all-in did not reopen raising,call
+field_model,s1016-r3,11,raise_bot,raise_bot,TURN,raise,210,A short all-in did not reopen raising,call
+field_model,s1018-r1,9,raise_bot,raise_bot,PREFLOP,raise,70,A short all-in did not reopen raising,call
+field_model,s1020-r3,10,raise_bot,raise_bot,FLOP,raise,170,A short all-in did not reopen raising,call

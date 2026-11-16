@@ -1,0 +1,4 @@
+experiment_id,strategy,attempted_action,reason,fallback_action,count
+field_baseline,raise_bot,raise,A short all-in did not reopen raising,call,15
+field_model,raise_bot,raise,A short all-in did not reopen raising,call,12
+field_model,random,raise,A short all-in did not reopen raising,call,1

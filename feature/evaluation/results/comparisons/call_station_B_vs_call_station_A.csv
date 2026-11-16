@@ -1,0 +1,4 @@
+baseline_experiment,candidate_experiment,baseline,candidate,metric,pair_by,pairs,baseline_mean,candidate_mean,mean_difference,sd_difference,std_error,ci95_low,ci95_high,t_statistic,candidate_better_games,significant
+aa_sanity,aa_sanity,call_station_A,call_station_B,bb_per_100,seed,20,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0,False
+aa_sanity,aa_sanity,call_station_A,call_station_B,net,seed,20,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,0,False
+aa_sanity,aa_sanity,call_station_A,call_station_B,game_win,seed,20,0.5,0.5,0.0,0.0,0.0,0.0,0.0,,0,False

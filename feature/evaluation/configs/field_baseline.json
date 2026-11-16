@@ -1,0 +1,17 @@
+{
+  "experiment_id": "field_baseline",
+  "description": "Baseline: Team J bot WITHOUT opponent stats against the available opponents. Pair with field_model (same seeds, seats and opponents).",
+  "seats": [
+    {"strategy": "team_bot_no_model"},
+    {"strategy": "call_station"},
+    {"strategy": "raise_bot", "params": {"raise_chance": 0.5}},
+    {"strategy": "random"}
+  ],
+  "num_seeds": 25,
+  "base_seed": 1000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

@@ -1,0 +1,4 @@
+baseline_experiment,candidate_experiment,baseline,candidate,metric,pair_by,pairs,baseline_mean,candidate_mean,mean_difference,sd_difference,std_error,ci95_low,ci95_high,t_statistic,candidate_better_games,significant
+field_baseline,field_model,team_bot_no_model,team_bot,bb_per_100,seed,25,27.03434941080924,34.955531305551894,7.921181894742658,16.17627415733618,3.2352548314672362,1.2436159225942829,14.598747866891035,2.4483950437840116,19,True
+field_baseline,field_model,team_bot_no_model,team_bot,net,seed,25,536.45,686.15,149.7,310.08006358573476,62.01601271714695,21.69894975180867,277.70105024819134,2.4138926938559706,18,True
+field_baseline,field_model,team_bot_no_model,team_bot,game_win,seed,25,0.325,0.37,0.045,0.13919410907075055,0.02783882181415011,-0.012459328224405833,0.10245932822440583,1.616447718240974,7,False
