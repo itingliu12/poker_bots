@@ -33,7 +33,7 @@ async def run_bot():
 
     print(f"Connecting to {SERVER_URL}")
 
-    tracker = OpponentTracker()
+    tracker = OpponentTracker(PLAYER_ID)
     recorder = asyncio.create_task(record_raw_log_quietly()) if RECORD_RAW_LOG else None
 
     try:

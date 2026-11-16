@@ -1,0 +1,14 @@
+hand_number,hole_cards,hand_group,actual_hand,seq,street,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred,big_blind
+1,6D 7C,9,high_card,3,PREFLOP,check,0,20,0,50,50,980,980,,2,False,20
+1,6D 7C,9,pair,4,FLOP,check,0,0,0,50,50,980,980,6S 10C 5C,2,False,20
+1,6D 7C,9,two_pair,6,TURN,check,0,0,0,50,50,980,980,6S 10C 5C 10S,2,False,20
+1,6D 7C,9,two_pair,8,RIVER,check,0,0,0,50,50,980,980,6S 10C 5C 10S QS,2,False,20
+2,9H 4H,10,high_card,2,PREFLOP,call,10,20,10,30,40,1020,1010,,2,False,20
+2,9H 4H,10,high_card,4,FLOP,check,0,0,0,40,40,1010,1010,KC 8S AH,2,False,20
+2,9H 4H,10,high_card,6,TURN,check,0,0,0,40,40,1010,1010,KC 8S AH JH,2,False,20
+2,9H 4H,10,high_card,8,RIVER,check,0,0,0,40,40,1010,1010,KC 8S AH JH 6D,2,False,20
+3,KH 2D,10,high_card,1,PREFLOP,call,20,20,20,30,50,1010,990,,3,False,20
+3,KH 2D,10,pair,6,FLOP,check,0,0,0,60,60,990,990,10C 2S 4D,3,False,20
+3,KH 2D,10,two_pair,9,TURN,check,0,0,0,60,60,990,990,10C 2S 4D KD,3,False,20
+3,KH 2D,10,two_pair,12,RIVER,check,0,0,0,60,60,990,990,10C 2S 4D KD 8S,3,True,20
+4,,,,0,PREFLOP,call,20,20,20,30,50,1050,1030,,4,False,20

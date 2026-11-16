@@ -1,0 +1,52 @@
+hand_number,hole_cards,hand_group,actual_hand,seq,street,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred,big_blind
+1,,,,0,PREFLOP,fold,0,0,20,30,30,1000,1000,,4,False,20
+2,AH JH,1,high_card,3,PREFLOP,check,0,20,0,80,80,980,980,,4,False,20
+2,AH JH,1,high_card,5,FLOP,check,0,0,0,80,80,980,980,2C 3C 6S,4,False,20
+2,AH JH,1,high_card,9,TURN,check,0,0,0,80,80,980,980,2C 3C 6S 7D,4,False,20
+2,AH JH,1,pair,13,RIVER,check,0,0,0,80,80,980,980,2C 3C 6S 7D 6H,4,False,20
+3,10C 5C,6,high_card,2,PREFLOP,call,10,20,10,70,80,970,960,,4,False,20
+3,10C 5C,6,pair,4,FLOP,check,0,0,0,80,80,960,960,9S 3S 10S,4,False,20
+3,10C 5C,6,pair,8,TURN,check,0,0,0,80,80,960,960,9S 3S 10S 8H,4,False,20
+3,10C 5C,6,pair,12,RIVER,check,0,0,0,80,80,960,960,9S 3S 10S 8H 7D,4,False,20
+4,,,,1,PREFLOP,fold,0,0,20,50,50,960,960,,4,False,20
+5,,,,0,PREFLOP,fold,0,0,20,30,30,960,960,,4,False,20
+6,7S KH,10,high_card,3,PREFLOP,check,0,20,0,80,80,940,940,,4,False,20
+6,7S KH,10,pair,5,FLOP,check,0,0,0,80,80,940,940,JD JC 3H,4,False,20
+6,7S KH,10,trips,9,TURN,check,0,0,0,80,80,940,940,JD JC 3H JH,4,False,20
+6,7S KH,10,trips,13,RIVER,check,0,0,0,80,80,940,940,JD JC 3H JH QD,4,False,20
+7,7H 2D,10,high_card,2,PREFLOP,call,10,20,10,70,80,930,920,,4,False,20
+7,7H 2D,10,high_card,4,FLOP,check,0,0,0,80,80,920,920,10S AD KD,4,False,20
+7,7H 2D,10,high_card,8,TURN,check,0,0,0,80,80,920,920,10S AD KD JD,4,False,20
+7,7H 2D,10,pair,12,RIVER,check,0,0,0,80,80,920,920,10S AD KD JD JH,4,False,20
+8,,,,1,PREFLOP,fold,0,0,20,50,50,920,920,,4,False,20
+9,,,,0,PREFLOP,fold,0,0,20,30,30,920,920,,4,False,20
+10,JD 10S,2,high_card,3,PREFLOP,check,0,20,0,80,80,900,900,,4,False,20
+10,JD 10S,2,pair,5,FLOP,check,0,0,0,80,80,900,900,9D 8D 8C,4,False,20
+10,JD 10S,2,two_pair,9,TURN,check,0,0,0,80,80,900,900,9D 8D 8C 10H,4,False,20
+10,JD 10S,2,straight,13,RIVER,check,0,0,0,80,80,900,900,9D 8D 8C 10H 7D,4,False,20
+11,4H 2C,10,high_card,2,PREFLOP,call,10,20,10,70,80,930,920,,4,False,20
+11,4H 2C,10,high_card,4,FLOP,check,0,0,0,80,80,920,920,5S 8C KS,4,False,20
+11,4H 2C,10,high_card,8,TURN,check,0,0,0,80,80,920,920,5S 8C KS JS,4,False,20
+11,4H 2C,10,high_card,12,RIVER,check,0,0,0,80,80,920,920,5S 8C KS JS AD,4,False,20
+12,,,,1,PREFLOP,fold,0,0,20,50,50,920,920,,4,False,20
+13,,,,0,PREFLOP,fold,0,0,20,30,30,920,920,,4,False,20
+14,QC 10C,1,high_card,3,PREFLOP,check,0,20,0,80,80,900,900,,4,False,20
+14,QC 10C,1,high_card,5,FLOP,check,0,0,0,80,80,900,900,9S AH KC,4,False,20
+14,QC 10C,1,high_card,9,TURN,check,0,0,0,80,80,900,900,9S AH KC 4H,4,False,20
+14,QC 10C,1,pair,13,RIVER,check,0,0,0,80,80,900,900,9S AH KC 4H QS,4,False,20
+15,8C QC,6,high_card,2,PREFLOP,call,10,20,10,70,80,890,880,,4,False,20
+15,8C QC,6,pair,4,FLOP,check,0,0,0,80,80,880,880,5S 9C QD,4,False,20
+15,8C QC,6,pair,8,TURN,check,0,0,0,80,80,880,880,5S 9C QD KS,4,False,20
+15,8C QC,6,pair,12,RIVER,check,0,0,0,80,80,880,880,5S 9C QD KS AC,4,False,20
+16,,,,1,PREFLOP,fold,0,0,20,50,50,880,880,,4,False,20
+17,,,,0,PREFLOP,fold,0,0,20,30,30,880,880,,4,False,20
+18,9D 4D,10,high_card,3,PREFLOP,check,0,20,0,80,80,860,860,,4,False,20
+18,9D 4D,10,pair,5,FLOP,check,0,0,0,80,80,860,860,4H 3H KH,4,False,20
+18,9D 4D,10,pair,9,TURN,check,0,0,0,80,80,860,860,4H 3H KH QH,4,False,20
+18,9D 4D,10,two_pair,13,RIVER,check,0,0,0,80,80,860,860,4H 3H KH QH KC,4,False,20
+19,,,,2,PREFLOP,fold,0,10,10,70,70,850,850,,4,False,20
+20,JC QC,1,high_card,1,PREFLOP,call,20,20,20,50,70,850,830,,4,False,20
+20,JC QC,1,two_pair,7,FLOP,check,0,0,0,80,80,830,830,AH AD QD,4,False,20
+20,JC QC,1,two_pair,11,TURN,check,0,0,0,80,80,830,830,AH AD QD 9C,4,False,20
+20,JC QC,1,two_pair,15,RIVER,check,0,0,0,80,80,830,830,AH AD QD 9C 9H,4,True,20
+21,,,,0,PREFLOP,fold,0,0,20,30,30,910,910,,4,False,20

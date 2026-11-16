@@ -119,7 +119,12 @@ def extract_game_log(states):
     return hands
 
 
-def _record(hand, prev, state, action, inferred=False):
+def build_action(prev, state, action, seq=0, inferred=False):
+    """
+    One action record (the fields listed in extract_game_log) from the snapshot
+    before the action (prev), the one after it (state) and the action itself.
+    Shared with live use, where the stream arrives one snapshot at a time.
+    """
     pid = action["player"]
     before = next(p for p in prev["players"] if p["id"] == pid)
     after = next(p for p in state["players"] if p["id"] == pid)
@@ -131,8 +136,8 @@ def _record(hand, prev, state, action, inferred=False):
         target = highest  # state bets are already reset if the round closed
     else:
         target = before["bet"]
-    hand["actions"].append({
-        "seq": len(hand["actions"]),
+    return {
+        "seq": seq,
         "street": prev["phase"],
         "player": pid,
         "action": kind,
@@ -146,7 +151,11 @@ def _record(hand, prev, state, action, inferred=False):
         "board": [c["label"] for c in prev["community_cards"]],
         "players_left": sum(not p["folded"] for p in prev["players"]),
         "inferred": inferred,
-    })
+    }
+
+
+def _record(hand, prev, state, action, inferred=False):
+    hand["actions"].append(build_action(prev, state, action, len(hand["actions"]), inferred))
 
 
 def _infer_closing_action(prev, state):

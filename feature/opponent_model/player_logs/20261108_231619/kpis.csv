@@ -1,0 +1,5 @@
+player,hands_dealt,vpip,pfr,aggression_factor,fold_rate,wtsd,showdown_win_rate,avg_raise_bb,vpip_hands,pfr_hands,showdowns,showdown_wins,hands_won,chips_won,total_fold,total_check,total_call,total_raise,preflop_fold,preflop_check,preflop_call,preflop_raise,flop_fold,flop_check,flop_call,flop_raise,turn_fold,turn_check,turn_call,turn_raise,river_fold,river_check,river_call,river_raise
+demo-bot-1,12,0.917,0.0,0.0,0.0,1.0,0.083,0.0,11,0,12,1,1,140,0,25,27,0,0,1,12,0,0,10,3,0,0,6,6,0,0,8,6,0
+demo-bot-2,12,0.75,0.0,0.0,0.0,1.0,0.167,0.0,9,0,12,2,2,200,0,33,27,0,0,3,12,0,0,11,3,0,0,9,6,0,0,10,6,0
+csc4444-bot-j,20,0.45,0.0,0.0,0.172,0.45,0.667,0.0,9,0,9,6,6,1960,11,32,21,0,8,4,11,0,2,11,4,0,1,8,5,0,0,9,1,0
+raise-bot-1,20,0.8,0.4,3.875,0.0,0.8,0.5,2.806,16,8,16,8,12,2740,0,32,8,31,0,4,8,8,0,11,0,7,0,7,0,10,0,10,0,6

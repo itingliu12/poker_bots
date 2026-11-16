@@ -66,7 +66,10 @@ def choose_action(state, player_id, opponent_stats=None):
 
         # The player holding the highest bet is the one we are calling
         bettor = max(active_opponents, key=lambda player: player["bet"])
-        margin = call_margin(opponent_stats.get(bettor["id"]))
+        bettor_stats = opponent_stats.get(bettor["id"])
+        margin = call_margin(bettor_stats)
+        if bettor_stats and "range_margin" in bettor_stats:  # RANGE_MODEL=on
+            margin = max(0.0, margin + bettor_stats["range_margin"])
 
         if equity >= required_equity + margin:
             action = "call"
