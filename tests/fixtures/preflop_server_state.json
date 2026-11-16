@@ -1,0 +1,85 @@
+{
+  "phase": "PREFLOP",
+  "pot": 30,
+  "community_cards": [],
+  "players": [
+    {
+      "id": "hero",
+      "name": "hero",
+      "stack": 1000,
+      "bet": 0,
+      "folded": false,
+      "all_in": false,
+      "connected": true,
+      "hole_cards": [
+        {
+          "rank": 12,
+          "suit": "spades",
+          "label": "QS"
+        },
+        {
+          "rank": 9,
+          "suit": "spades",
+          "label": "9S"
+        }
+      ]
+    },
+    {
+      "id": "opponent-1",
+      "name": "opponent-1",
+      "stack": 990,
+      "bet": 10,
+      "folded": false,
+      "all_in": false,
+      "connected": true,
+      "hole_cards": [
+        {
+          "rank": "?",
+          "suit": "?",
+          "label": "??"
+        },
+        {
+          "rank": "?",
+          "suit": "?",
+          "label": "??"
+        }
+      ]
+    },
+    {
+      "id": "opponent-2",
+      "name": "opponent-2",
+      "stack": 980,
+      "bet": 20,
+      "folded": false,
+      "all_in": false,
+      "connected": true,
+      "hole_cards": [
+        {
+          "rank": "?",
+          "suit": "?",
+          "label": "??"
+        },
+        {
+          "rank": "?",
+          "suit": "?",
+          "label": "??"
+        }
+      ]
+    }
+  ],
+  "current_turn": "hero",
+  "dealer": "hero",
+  "small_blind_player": "opponent-1",
+  "big_blind_player": "opponent-2",
+  "hand_number": 1,
+  "last_action": {
+    "type": "deal",
+    "dealer": "hero",
+    "small_blind": "opponent-1",
+    "big_blind": "opponent-2"
+  },
+  "small_blind": 10,
+  "big_blind": 20,
+  "current_bet": 20,
+  "minimum_raise": 20
+}

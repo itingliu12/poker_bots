@@ -5,8 +5,13 @@ import json
 import os
 import websockets
 
-from opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
-from poker_ai import choose_action
+# Package imports support offline tests; script imports keep the terminal command.
+if __package__:
+    from .opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
+    from .poker_ai import choose_action
+else:
+    from opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
+    from poker_ai import choose_action
 
 
 PLAYER_ID = "csc4444-bot-j"
@@ -16,6 +21,10 @@ SERVER_URL = os.getenv("POKER_WS_URL", "ws://localhost:8000/ws")
 
 # Set RECORD_RAW_LOG=0 to run the bot without saving the server's broadcasts
 RECORD_RAW_LOG = os.getenv("RECORD_RAW_LOG", "1") != "0"
+
+# Use main's opponent model during normal play. Shadow records predictions
+# without using them for decisions; off explicitly selects uniform ranges.
+RANGE_MODEL = os.getenv("RANGE_MODEL", "on").lower()
 
 
 async def record_raw_log_quietly():
@@ -33,7 +42,9 @@ async def run_bot():
 
     print(f"Connecting to {SERVER_URL}")
 
-    tracker = OpponentTracker(PLAYER_ID)
+    tracker = OpponentTracker(PLAYER_ID, range_mode=RANGE_MODEL)
+    print("Opponent model:", RANGE_MODEL, "(unavailable; uniform fallback)" if RANGE_MODEL != "off" and tracker.ranges is None else "")
+    last_decision = None
     recorder = asyncio.create_task(record_raw_log_quietly()) if RECORD_RAW_LOG else None
 
     try:
@@ -58,7 +69,21 @@ async def run_bot():
                     if state.get("current_turn") != PLAYER_ID:
                         continue
 
-                    action = choose_action(state, PLAYER_ID, tracker.stats())
+                    # Repeated server snapshots must not produce duplicate bets.
+                    # This key uses only public betting state, never hidden cards.
+                    decision = (
+                        state["hand_number"], state["phase"], state["current_turn"],
+                        state["current_bet"], state["pot"],
+                        tuple((p["id"], p["bet"], p["stack"], p["folded"])
+                              for p in state["players"]),
+                    )
+                    if decision == last_decision:
+                        continue
+                    last_decision = decision
+                    action = choose_action(
+                        state, PLAYER_ID, tracker.historical_stats(),
+                        opponent_ranges=tracker.equity_ranges(),
+                    )
 
                     action_message = {"type": "action", "action": action}
 

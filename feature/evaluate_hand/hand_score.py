@@ -22,11 +22,25 @@ CATEGORY_NAME = ("high_card", "pair", "two_pair", "trips", "straight",
 
 
 def card_key(card):
-    """Server dict -> (rank, suit_idx). Also accepts a tuple with int or str suit."""
+    """Normalize a visible server card or (rank, suit) without coercing bad data."""
     if isinstance(card, dict):
-        return int(card["rank"]), SUIT_INDEX[card["suit"]]
-    r, s = card
-    return int(r), (SUIT_INDEX[s] if isinstance(s, str) else s)
+        r, s = card.get("rank"), card.get("suit")
+        if not isinstance(s, str) or s not in SUIT_INDEX:
+            raise ValueError("Expected a visible server card with a valid suit")
+    elif isinstance(card, (tuple, list)) and len(card) == 2:
+        r, s = card
+    else:
+        raise ValueError("Expected a server card or (rank, suit) pair")
+    if isinstance(s, str):
+        if s not in SUIT_INDEX:
+            raise ValueError("Invalid card suit")
+        s = SUIT_INDEX[s]
+    # In particular, reject hidden '?' cards, booleans, and fractional ranks.
+    if type(r) is not int or not 2 <= r <= 14:
+        raise ValueError("Card rank must be an integer from 2 to 14")
+    if type(s) is not int or not 0 <= s <= 3:
+        raise ValueError("Card suit must be an integer from 0 to 3")
+    return r, s
 
 
 def card_label(card):
@@ -52,22 +66,34 @@ def _top_ranks(rank_mask, n):
 
 
 def best_score(cards):
+    """Compare valid 5–7-card hands by category, then descending kickers.
+
+    Hole cards and board cards are treated equally: Hold'em can use zero, one,
+    or both hole cards. Duplicate physical cards cannot describe a real hand.
+    """
+    # Materialize once so generators work just like lists. Fail before any bit
+    # operations if the input contains impossible cards or the wrong hand size.
+    cards = tuple(card_key(card) for card in cards)
+    if not 5 <= len(cards) <= 7:
+        raise ValueError("Showdown evaluation requires 5 to 7 cards")
+    if len(set(cards)) != len(cards):
+        raise ValueError("Duplicate physical cards in showdown hand")
+
+    # Suit bit masks find flushes/straights; rank counts find repeated ranks.
     suit_masks = [0, 0, 0, 0]
     counts = [0] * 15
-    n = 0
-    for card in cards:
-        r, s = card_key(card)
+    for r, s in cards:
         suit_masks[s] |= 1 << (r - 2)
         counts[r] += 1
-        n += 1
-    if n < 5:
-        return 0, tuple(sorted((card_key(c)[0] for c in cards), reverse=True))
-
-    for sm in suit_masks:                      # flush / straight flush
+    # In at most seven cards, a five-card flush cannot coexist with quads or
+    # a full house (either combination would require at least eight cards).
+    # This makes the early flush return safe within our validated size limit.
+    for sm in suit_masks:
         if sm.bit_count() >= 5:
             sh = _straight_high(sm)
             return (8, (sh,)) if sh else (5, tuple(_top_ranks(sm, 5)))
 
+    # Visit ranks high to low so the strongest repeated groups come first.
     rank_mask, quads, trips, pairs = 0, 0, [], []
     for r in range(14, 1, -1):
         c = counts[r]
@@ -80,6 +106,8 @@ def best_score(cards):
             elif c == 2:
                 pairs.append(r)
 
+    # A score's first item is the category. Remaining ranks resolve ties in
+    # poker order: group ranks first, followed by the highest usable kickers.
     if quads:
         return 7, (quads, _top_ranks(rank_mask ^ (1 << (quads - 2)), 1)[0])
     if trips and (len(trips) > 1 or pairs):    # two trips -> lower trips is the pair

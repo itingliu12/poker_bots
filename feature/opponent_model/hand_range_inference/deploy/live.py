@@ -96,7 +96,31 @@ class LiveRangeTracker:
             return {}
         return {p: r.group_probabilities() for p, r in self._ranges.ranges.items()}
 
+    def weighted_ranges(self):
+        """Specific internal-card combinations for the showdown equity API.
+
+        Group summaries alone cannot describe blockers or legal multiway draws.
+        Return copies so downstream evaluation cannot mutate the learned state.
+        """
+        if not self.enabled or self._ranges is None:
+            return {}
+        return {
+            pid: {tuple(sorted(holding)): float(weight)
+                  for holding, weight in zip(tracker.holdings, tracker.weights.tolist()) if weight > 0}
+            for pid, tracker in self._ranges.ranges.items()
+        }
+
+    def _public_board(self, state):
+        # Apply new blockers to EVERY opponent, including someone who has not
+        # acted this street. Never consume opponents' hidden/revealed hole cards.
+        if self._ranges is not None:
+            board = tuple(card["label"] for card in state["community_cards"])
+            for tracker in self._ranges.ranges.values():
+                tracker.set_board(board)
+
     def _update(self, state):
+        if self._hand is not None and state["hand_number"] < self._hand:
+            return {}  # Ignore replayed older hands rather than importing future knowledge.
         # Back-to-back identical broadcasts carry no new action (same rule as
         # extract_game_log.iter_unique_states)
         key = (
@@ -113,9 +137,16 @@ class LiveRangeTracker:
             self._hand, self._seq, self._ranges = state["hand_number"], 0, None
         action = state["last_action"] or {}
         if action.get("type") not in ACTIONS or prev is None or prev["hand_number"] != self._hand:
+            self._public_board(state)
+            return {}
+        # Controls/connections can rebroadcast the previous action. That is not
+        # a new betting event; use its predecessor's turn where it is available.
+        if action == prev["last_action"] or prev.get("current_turn") not in (None, action["player"]):
+            self._public_board(state)
             return {}
         seq, self._seq = self._seq, self._seq + 1
         if action["player"] == self.our_id:
+            self._public_board(state)
             return {}
 
         started = time.perf_counter()
@@ -132,6 +163,9 @@ class LiveRangeTracker:
         self.updates += 1
         probs = self._ranges.group_probabilities(a["player"])
         self._log(a, probs)
+        # The likelihood above uses the PREVIOUS board. Only after evaluating
+        # that action may next-street cards prune ranges for the next decision.
+        self._public_board(state)
         return {a["player"]: probs}
 
     def _our_cards(self, state):
