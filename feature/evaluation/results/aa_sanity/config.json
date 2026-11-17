@@ -1,0 +1,23 @@
+{
+  "experiment_id": "aa_sanity",
+  "seats": [
+    {
+      "strategy": "call_station",
+      "label": "call_station_A",
+      "params": {}
+    },
+    {
+      "strategy": "call_station",
+      "label": "call_station_B",
+      "params": {}
+    }
+  ],
+  "description": "Method check: two identical call stations heads-up. With seat rotation each plays the other's cards, so their paired difference must be exactly zero.",
+  "num_seeds": 20,
+  "base_seed": 1,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

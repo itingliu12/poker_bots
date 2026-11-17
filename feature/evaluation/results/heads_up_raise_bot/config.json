@@ -1,0 +1,25 @@
+{
+  "experiment_id": "heads_up_raise_bot",
+  "seats": [
+    {
+      "strategy": "team_bot",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "raise_bot",
+      "label": "",
+      "params": {
+        "raise_chance": 0.5
+      }
+    }
+  ],
+  "description": "Team J bot heads-up against the raise bot, the most aggressive opponent available.",
+  "num_seeds": 50,
+  "base_seed": 3000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}
