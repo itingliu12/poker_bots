@@ -20,7 +20,7 @@ GAME_LOG_DIR = Path(__file__).resolve().parent / "game_log"
 HAND_CONTEXT = ["hand_number", "dealer", "small_blind", "big_blind", "ended_by"]
 
 ACTION_FIELDS = [
-    "hand_number", "seq", "street", "player", "action", "amount", "target",
+    "hand_number", "seq", "street", "street_seq", "player_street_seq", "player", "action", "amount", "target",
     "to_call", "pot_before", "pot_after", "stack_before", "stack_after",
     "board", "players_left", "inferred",
 ]

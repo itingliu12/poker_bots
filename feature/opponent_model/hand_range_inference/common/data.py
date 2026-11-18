@@ -71,6 +71,9 @@ def load_rows(run_dir):
                     "hand_number": int(r["hand_number"]),
                     "seq": int(r["seq"]),
                     "street": r["street"],
+                    # both absent from logs written before they existed
+                    "street_seq": int(r["street_seq"]) if r.get("street_seq") else None,
+                    "player_street_seq": int(r["player_street_seq"]) if r.get("player_street_seq") else None,
                     "action": r["action"],
                     "to_call": float(r["to_call"]),
                     "pot_before": float(r["pot_before"]),
@@ -199,3 +202,21 @@ def split_runs(run_ids, val_fraction=0.2, seed=0, min_runs=3):
     random.Random(seed).shuffle(shuffled)
     n_val = max(1, round(val_fraction * len(run_ids)))
     return sorted(shuffled[n_val:]), sorted(shuffled[:n_val])
+
+
+def select_runs(run_ids, train_runs, val_runs=None):
+    """
+    A split chosen by hand: train on exactly train_runs and validate on
+    val_runs (default: every other run). Raises ValueError for a run that is
+    not in run_ids or that is listed on both sides.
+    """
+    run_ids = sorted(set(run_ids))
+    train = sorted(set(train_runs))
+    val = sorted(set(run_ids) - set(train)) if val_runs is None else sorted(set(val_runs))
+    unknown = sorted(set(train + val) - set(run_ids))
+    if unknown:
+        raise ValueError(f"unknown run(s) {unknown}; runs with usable examples: {run_ids}")
+    both = sorted(set(train) & set(val))
+    if both:
+        raise ValueError(f"run(s) {both} listed for both training and validation")
+    return train, val

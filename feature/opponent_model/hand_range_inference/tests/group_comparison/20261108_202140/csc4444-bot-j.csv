@@ -1,0 +1,5 @@
+hand_number,hole_cards,actual_group,actual_hand,seq,street,street_seq,player_street_seq,action,board,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,estimated_group,correct,actual_rank,p_actual,baseline_p_actual
+3,8C JC,6,preflop,3,PREFLOP,3,0,check,,0.0528,0.0905,0.0332,0.0814,0.0226,0.0875,0.0136,0.0392,0.0543,0.5249,10,False,3,0.0875,0.0875
+3,8C JC,6,high_card,5,FLOP,1,0,check,10C 2S 4D,0.0536,0.0918,0.0357,0.0867,0.0255,0.085,0.0102,0.0391,0.0536,0.5187,10,False,4,0.085,0.085
+3,8C JC,6,high_card,8,TURN,1,0,check,10C 2S 4D KD,0.0496,0.086,0.0355,0.0878,0.0266,0.0842,0.0106,0.0408,0.0559,0.523,10,False,4,0.0842,0.0842
+3,8C JC,6,pair,11,RIVER,1,0,check,10C 2S 4D KD 8S,0.0518,0.0897,0.0352,0.0888,0.025,0.0851,0.0111,0.0379,0.0555,0.5199,10,False,4,0.0851,0.0851

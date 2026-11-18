@@ -1,4 +1,4 @@
-hand_number,hole_cards,hand_group,actual_hand,seq,street,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred,big_blind
-1,,,,2,PREFLOP,fold,0,10,10,50,50,990,990,,3,False,20
-2,,,,1,PREFLOP,fold,0,0,20,30,30,990,990,,3,False,20
-3,,,,0,PREFLOP,fold,0,0,20,30,30,990,990,,4,False,20
+hand_number,hole_cards,hand_group,actual_hand,seq,street,street_seq,player_street_seq,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred,big_blind
+1,,,,2,PREFLOP,2,0,fold,0,10,10,50,50,990,990,,3,False,20
+2,,,,1,PREFLOP,1,0,fold,0,0,20,30,30,990,990,,3,False,20
+3,,,,0,PREFLOP,0,0,fold,0,0,20,30,30,990,990,,4,False,20

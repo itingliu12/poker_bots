@@ -65,14 +65,20 @@ def main(argv=None):
     likelihood, _ = ModelLikelihood.from_checkpoint(args.checkpoint)
     hole = rows[0]["hole_cards"]
     true_group = holding_group(tuple(parse_card(c) for c in hole)) + 1 if hole else None
-    print(f"hand {args.hand}  player {args.player}  "
+    print(f"game hand: {args.hand}, player: {args.player}, "
           f"actual hole cards: {' '.join(hole) or 'unknown (not shown)'}"
-          + (f"  group {true_group}" if true_group else ""))
-    print(f"{'step':<28}" + " ".join(f" g{g:<4}" for g in range(1, 11)) + "   (* = actual group)")
+          + (f", classified group: group {true_group}  (* = actual group)" if true_group else ""))
+    # st_sq / own_sq: the action's number within the street, over all players / this player's own
+    print(f"{'seq':<4}{'street':<8}{'st_sq':<6}{'own_sq':<7}{'action':<7}" + " ".join(f" g{g:<4}" for g in range(1, 11)) + "  board")
 
     for row, tracker in replay_hand(rows, likelihood, args.our_cards.split(), args.include_inferred):
-        label = "prior" if row is None else f"seq {row['seq']} {row['street']} {row['action']}"
-        print(f"{label:<28}" + _probs_line(tracker.group_probabilities(), true_group))
+        if row is None:
+            label, board = "prior", ""
+        else:
+            board = " ".join(row["board"])
+            st, own = ("-" if row[k] is None else row[k] for k in ("street_seq", "player_street_seq"))
+            label = f"{row['seq']:<4}{row['street']:<8}{st:<6}{own:<7}{row['action']}"
+        print((f"{label:<32}" + _probs_line(tracker.group_probabilities(), true_group) + f"   {board}").rstrip())
         if args.top:
             print("    top: " + ", ".join(f"{' '.join(h)} {w:.3f}" for h, w in tracker.weighted_holdings()[:args.top]))
 

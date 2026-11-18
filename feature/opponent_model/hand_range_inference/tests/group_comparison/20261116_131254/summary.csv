@@ -1,0 +1,6 @@
+player,data,hands_to_showdown,actions,top1_accuracy,top3_accuracy,baseline_top1_accuracy,mean_p_actual,mean_baseline_p_actual,mean_nll,mean_baseline_nll
+csc4444-bot-j,train,54,212,0.4906,0.6981,0.4906,0.2903,0.2903,1.778,1.778
+demo-bot-1,train,100,375,0.4533,0.624,0.4533,0.2718,0.2718,1.8657,1.8657
+demo-bot-2,train,100,354,0.5,0.7599,0.5,0.2971,0.2971,1.7003,1.7003
+demo-bot-3,train,100,375,0.48,0.6773,0.48,0.2873,0.2873,1.753,1.753
+ALL,train,354,1316,0.4795,0.6877,0.4795,0.286,0.286,1.775,1.775

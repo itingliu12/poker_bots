@@ -3,13 +3,20 @@
 Train the action model and save a checkpoint.
 
     python -m feature.opponent_model.hand_range_inference.neural_network.train [RUN_DIR_OR_PARENT ...]
+        [--train-runs RUN ...] [--val-runs RUN ...]
         [--out PATH] [--epochs N] [--exclude-player ID ...] [--include-inferred]
 
 With no paths it reads every run folder in feature/opponent_model/player_logs.
 Whole runs are held out for validation when there are at least 3 of them.
+
+--train-runs picks the training runs by folder name instead, as a quoted list:
+    --train-runs "[20261108_224820, 20261116_131254]"
+(the quotes stop the shell from reading the brackets). Every other run is then held out for validation, unless --val-runs names them
+(runs on neither list are left unused).
 """
 
 import argparse
+import re
 from pathlib import Path
 
 import torch
@@ -19,11 +26,17 @@ from feature.opponent_model.extract_player_stats import ACTIONS
 from feature.opponent_model.hand_range_inference.common.data import (
     find_run_dirs,
     load_examples,
+    select_runs,
     split_runs,
 )
 from feature.opponent_model.hand_range_inference.neural_network.model import ActionModel, save_checkpoint
 
 DEFAULT_CHECKPOINT = Path(__file__).resolve().parent / "checkpoints" / "range_model.pt"
+
+
+def parse_run_list(values):
+    """Run names from the command line: a list like "[a, b]" or separate words."""
+    return [v for v in re.split(r"[\s,\[\]'\"]+", " ".join(values)) if v]
 
 
 def evaluate_loss(model, ex):
@@ -60,19 +73,35 @@ def main(argv=None):
     ap.add_argument("--out", type=Path, default=DEFAULT_CHECKPOINT)
     ap.add_argument("--epochs", type=int, default=300)
     ap.add_argument("--lr", type=float, default=0.01)
+    ap.add_argument("--train-runs", nargs="+", metavar="RUNS",
+                    help='train on exactly these player_logs run folders, e.g. "[20261108_224820, 20261116_131254]"')
+    ap.add_argument("--val-runs", nargs="*", metavar="RUNS",
+                    help="with --train-runs: validate on these, same format (default: every other run)")
     ap.add_argument("--val-fraction", type=float, default=0.2)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--exclude-player", action="append", default=[], metavar="ID")
     ap.add_argument("--include-inferred", action="store_true",
                     help="keep the rebuilt hand-ending actions (dropped by default)")
     args = ap.parse_args(argv)
+    if args.val_runs is not None and not args.train_runs:
+        ap.error("--val-runs needs --train-runs")
 
     run_dirs = find_run_dirs(args.paths or None)
     examples, report = load_examples(run_dirs, args.include_inferred, tuple(args.exclude_player))
     if not len(examples):
         raise SystemExit(f"no usable examples; dropped: {report['dropped']}")
 
-    train_runs, val_runs = split_runs(examples.runs, args.val_fraction, args.seed)
+    if args.train_runs:
+        chosen = parse_run_list(args.train_runs)
+        held_out = None if args.val_runs is None else parse_run_list(args.val_runs)
+        if not chosen:
+            raise SystemExit("--train-runs lists no runs")
+        try:
+            train_runs, val_runs = select_runs(examples.runs, chosen, held_out)
+        except ValueError as exc:
+            raise SystemExit(str(exc))
+    else:
+        train_runs, val_runs = split_runs(examples.runs, args.val_fraction, args.seed)
     train_ex, val_ex = examples.subset(train_runs), examples.subset(val_runs)
 
     print(f"rows read {report['rows_read']}, dropped {report['dropped']}")
@@ -86,7 +115,7 @@ def main(argv=None):
         print(f"WARNING: no training examples for {missing}. The tracker skips the update for "
               "an observed action of a missing class (it carries no learned information).")
     if not val_runs:
-        print(f"NOTE: only {len(set(examples.runs))} run(s): nothing held out, so validation is not possible.")
+        print("NOTE: no runs held out, so validation is not possible.")
 
     model = train(train_ex, args.epochs, args.lr, seed=args.seed)
     loss, acc = evaluate_loss(model, train_ex)
