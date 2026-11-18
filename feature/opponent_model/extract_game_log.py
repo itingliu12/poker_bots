@@ -36,7 +36,10 @@ def extract_game_log(states):
       (street -> card labels), actions, showdown (id -> hole card labels),
       winners, payouts, pot, ended_by ("fold" | "showdown"), net (id -> chips).
 
-    Each action carries its context before it was taken: seq, street, player,
+    Each action carries its context before it was taken: seq (position in the
+    hand, from 0), street, street_seq (position within that street, from 0,
+    counting every player's actions), player_street_seq (the same, counting
+    only this player's actions: 1 or more means they acted again), player,
     action, amount (chips added), target (new round bet), to_call, pot_before,
     pot_after, stack_before, stack_after, board, players_left, inferred (True
     for the hand-ending action, which the server never broadcasts directly).
@@ -155,7 +158,11 @@ def build_action(prev, state, action, seq=0, inferred=False):
 
 
 def _record(hand, prev, state, action, inferred=False):
-    hand["actions"].append(build_action(prev, state, action, len(hand["actions"]), inferred))
+    a = build_action(prev, state, action, len(hand["actions"]), inferred)
+    same_street = [b for b in hand["actions"] if b["street"] == a["street"]]
+    a["street_seq"] = len(same_street)
+    a["player_street_seq"] = sum(b["player"] == a["player"] for b in same_street)
+    hand["actions"].append(a)
 
 
 def _infer_closing_action(prev, state):

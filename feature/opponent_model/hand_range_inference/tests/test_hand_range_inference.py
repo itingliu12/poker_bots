@@ -15,6 +15,7 @@ from feature.opponent_model.hand_range_inference.common.data import (
     build_examples,
     find_run_dirs,
     load_rows,
+    select_runs,
     split_runs,
 )
 from feature.opponent_model.hand_range_inference.neural_network.model import ActionModel, load_checkpoint, save_checkpoint
@@ -25,6 +26,7 @@ from feature.opponent_model.hand_range_inference.bayesian.tracker import (
     RangeTracker,
 )
 from feature.opponent_model.hand_range_inference.neural_network.train import main as train_main
+from feature.opponent_model.hand_range_inference.neural_network.train import parse_run_list
 
 
 def event(seq, action="raise", board=(), street="PREFLOP", player="p"):
@@ -165,6 +167,24 @@ class Pipeline(unittest.TestCase):
         self.assertEqual(split_runs(["a", "b"]), (["a", "b"], []))
         train, val = split_runs(["a", "b", "c", "d", "e"], 0.2)
         self.assertEqual((len(train), len(val)), (4, 1))
+
+    def test_select_runs_by_name(self):
+        runs = ["a", "b", "c", "d"]
+        self.assertEqual(select_runs(runs, ["c", "a"]), (["a", "c"], ["b", "d"]))
+        self.assertEqual(select_runs(runs, ["a"], ["d"]), (["a"], ["d"]))
+        self.assertEqual(select_runs(runs, runs), (runs, []))
+        with self.assertRaises(ValueError):
+            select_runs(runs, ["z"])
+        with self.assertRaises(ValueError):
+            select_runs(runs, ["a"], ["a"])
+
+    def test_train_runs_option_sets_the_split(self):
+        out = Path(self.tmp.name) / "m.pt"
+        self.assertEqual(parse_run_list(["[a,", "b]"]), ["a", "b"])
+        self.assertEqual(parse_run_list(["a", "b"]), ["a", "b"])
+        train_main([self.tmp.name, "--out", str(out), "--epochs", "2", "--train-runs", "[run0, run2]"])
+        meta = load_checkpoint(out)[1]["meta"]
+        self.assertEqual((meta["train_runs"], meta["val_runs"]), (["run0", "run2"], ["run1"]))
 
     def test_train_save_load_and_track(self):
         out = Path(self.tmp.name) / "m.pt"

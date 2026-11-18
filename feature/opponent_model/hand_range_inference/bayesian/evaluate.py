@@ -8,7 +8,7 @@ Does the tracker beat a no-information baseline at naming the true group?
 At every decision point of every hand where the player's hole cards are known,
 the true group's negative log probability is measured twice: under the tracker's
 posterior, and under the baseline (legal two-card combinations per group, given
-the visible board). Lower is better, and both use exactly the same points.
+the visible board, before any action is taken into account). Lower is better, and both use exactly the same points.
 
 By default only the runs held out during training (stored in the checkpoint) are
 used; --all-runs includes training runs, which is in-sample and optimistic.
@@ -30,7 +30,9 @@ from feature.opponent_model.hand_range_inference.neural_network.train import DEF
 
 
 def score_rows(rows, likelihood, include_inferred=False):
-    """[(street, nll_model, nll_baseline)] over every decision point in rows."""
+    """[(street, nll_model, nll_baseline, run, hand_number, player, model_rank,
+    baseline_rank)] over every decision point in rows. The ranks are the true
+    group's place (1 = most likely) among the 10 group probabilities."""
     by_key = defaultdict(list)
     for r in rows:
         by_key[(r["run"], r["hand_number"], r["player"])].append(r)
@@ -44,10 +46,39 @@ def score_rows(rows, likelihood, include_inferred=False):
             if r["inferred"] and not include_inferred:
                 continue
             if tracker.observe(event_from_row(r)):
-                model_p = tracker.group_probabilities()[true]
-                base_p = tracker.baseline_group_probabilities()[true]
-                points.append((r["street"], -math.log(model_p), -math.log(base_p), r["run"], r["hand_number"]))
+                probs, base = tracker.group_probabilities(), tracker.baseline_group_probabilities()
+                points.append((r["street"], -math.log(probs[true]), -math.log(base[true]),
+                               r["run"], r["hand_number"], r["player"], _rank(probs, true), _rank(base, true)))
     return points
+
+
+def _rank(probs, group):
+    return sorted(probs, key=lambda g: -probs[g]).index(group) + 1
+
+
+SUMMARY_FIELDS = ["player", "hands_to_showdown", "actions", "top1", "top3", "baseline_top1",
+                  "mean_p", "baseline_mean_p", "mean_nll", "baseline_nll"]
+
+
+def summary_row(player, points):
+    """The same per-player figures as tests/compare_groups.py writes to summary.csv."""
+    n = len(points)
+
+    def mean(values):
+        return f"{sum(values) / n:.4f}"
+
+    return {
+        "player": player,
+        "hands_to_showdown": len({(p[3], p[4]) for p in points}),
+        "actions": n,
+        "top1": mean(p[6] == 1 for p in points),
+        "top3": mean(p[6] <= 3 for p in points),
+        "baseline_top1": mean(p[7] == 1 for p in points),
+        "mean_p": mean(math.exp(-p[1]) for p in points),
+        "baseline_mean_p": mean(math.exp(-p[2]) for p in points),
+        "mean_nll": mean(p[1] for p in points),
+        "baseline_nll": mean(p[2] for p in points),
+    }
 
 
 def main(argv=None):
@@ -74,16 +105,28 @@ def main(argv=None):
     n = len(points)
     model = sum(p[1] for p in points) / n
     base = sum(p[2] for p in points) / n
-    print(f"runs {sorted({p[3] for p in points})}  hands {len({(p[3], p[4]) for p in points})}  decision points {n}"
-          + ("  (IN-SAMPLE)" if in_sample else "  (held-out)"))
-    print(f"mean NLL of true group  model {model:.4f}  baseline {base:.4f}  "
-          f"improvement {base - model:+.4f}  (lower NLL is better)")
-    print(f"model better at {sum(p[1] < p[2] for p in points)}/{n} points")
+    print(f"validation type: {'in-sample (includes training runs, optimistic)' if in_sample else 'held-out'}")
+    print(f"runs: {', '.join(sorted({p[3] for p in points}))}")
+    print(f"total number of hands: {len({(p[3], p[4]) for p in points})}")
+    print(f"number of decision points: {n}")
+    print("mean NLL of true group (lower is better):")
+    print(f"  model: {model:.4f}, baseline: {base:.4f}, improvement: {base - model:+.4f}")
+    print(f"decision points where the model beats the baseline: {sum(p[1] < p[2] for p in points)} of {n}")
+    print("by street:")
     for street in ("PREFLOP", "FLOP", "TURN", "RIVER"):
         sub = [p for p in points if p[0] == street]
         if sub:
-            print(f"  {street:<8} n {len(sub):>4}  model {sum(p[1] for p in sub) / len(sub):.4f}"
-                  f"  baseline {sum(p[2] for p in sub) / len(sub):.4f}")
+            print(f"  {street:<8} decision points: {len(sub):>4}, model: {sum(p[1] for p in sub) / len(sub):.4f},"
+                  f" baseline: {sum(p[2] for p in sub) / len(sub):.4f}")
+    print("by player:")
+    table = [summary_row(player, [p for p in points if p[5] == player]) for player in sorted({p[5] for p in points})]
+    total = summary_row("ALL", points)
+    # like summary.csv: a hand counts once for each player who showed down in it
+    total["hands_to_showdown"] = sum(r["hands_to_showdown"] for r in table)
+    table.append(total)
+    widths = {k: max(len(k), *(len(str(r[k])) for r in table)) for k in SUMMARY_FIELDS}
+    for r in [dict(zip(SUMMARY_FIELDS, SUMMARY_FIELDS))] + table:
+        print("  " + "  ".join(f"{r[k]:<{widths[k]}}" if k == "player" else f"{r[k]:>{widths[k]}}" for k in SUMMARY_FIELDS))
 
 
 if __name__ == "__main__":

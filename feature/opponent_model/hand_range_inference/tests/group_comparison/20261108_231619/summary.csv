@@ -1,0 +1,6 @@
+player,data,hands_to_showdown,actions,top1_accuracy,top3_accuracy,baseline_top1_accuracy,mean_p_actual,mean_baseline_p_actual,mean_nll,mean_baseline_nll
+csc4444-bot-j,validation,9,45,0.5556,0.8889,0.5556,0.3298,0.3298,1.449,1.449
+demo-bot-1,validation,12,50,0.34,0.44,0.34,0.2157,0.2157,2.1553,2.1553
+demo-bot-2,validation,12,51,0.5098,0.6667,0.5098,0.2914,0.2914,1.9649,1.9649
+raise-bot-1,validation,16,61,0.5246,0.5738,0.5246,0.295,0.295,1.9001,1.9001
+ALL,validation,49,207,0.4831,0.6329,0.4831,0.2825,0.2825,1.8797,1.8797

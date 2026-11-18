@@ -1,248 +1,248 @@
-hand_number,dealer,small_blind,big_blind,ended_by,seq,street,player,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,0,PREFLOP,raise-bot-1,call,20,20,20,30,50,1000,980,,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,1,PREFLOP,demo-bot-1,call,20,20,20,50,70,1000,980,,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,2,PREFLOP,demo-bot-2,call,10,20,10,70,80,990,980,,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,3,PREFLOP,csc4444-bot-j,check,0,20,0,80,80,980,980,,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,4,FLOP,demo-bot-2,check,0,0,0,80,80,980,980,4H AS QS,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,5,FLOP,csc4444-bot-j,check,0,0,0,80,80,980,980,4H AS QS,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,6,FLOP,raise-bot-1,check,0,0,0,80,80,980,980,4H AS QS,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,7,FLOP,demo-bot-1,check,0,0,0,80,80,980,980,4H AS QS,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,8,TURN,demo-bot-2,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,9,TURN,csc4444-bot-j,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,10,TURN,raise-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,11,TURN,demo-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,12,RIVER,demo-bot-2,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,13,RIVER,csc4444-bot-j,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,14,RIVER,raise-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,False
-1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,15,RIVER,demo-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,True
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,demo-bot-1,call,20,20,20,30,50,980,960,,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,demo-bot-2,call,20,20,20,50,70,1060,1040,,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,csc4444-bot-j,call,10,20,10,70,80,970,960,,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,3,PREFLOP,raise-bot-1,check,0,20,0,80,80,960,960,,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,4,FLOP,csc4444-bot-j,check,0,0,0,80,80,960,960,9S 4S 5C,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,5,FLOP,raise-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,6,FLOP,demo-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,7,FLOP,demo-bot-2,check,0,0,0,80,80,1040,1040,9S 4S 5C,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,8,TURN,csc4444-bot-j,check,0,0,0,80,80,960,960,9S 4S 5C 3H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,9,TURN,raise-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,10,TURN,demo-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,11,TURN,demo-bot-2,check,0,0,0,80,80,1040,1040,9S 4S 5C 3H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,12,RIVER,csc4444-bot-j,check,0,0,0,80,80,960,960,9S 4S 5C 3H 2H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,13,RIVER,raise-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H 2H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,14,RIVER,demo-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H 2H,4,False
-2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,15,RIVER,demo-bot-2,check,0,0,0,80,80,1040,1040,9S 4S 5C 3H 2H,4,True
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,0,PREFLOP,demo-bot-2,call,20,20,20,30,50,1040,1020,,4,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,1,PREFLOP,csc4444-bot-j,fold,0,0,20,50,50,1040,1040,,4,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,2,PREFLOP,raise-bot-1,raise,70,80,10,50,120,950,880,,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,3,PREFLOP,demo-bot-1,call,60,80,60,120,180,940,880,,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,4,PREFLOP,demo-bot-2,call,60,80,60,180,240,1020,960,,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,5,FLOP,raise-bot-1,check,0,0,0,240,240,880,880,8D 8C JS,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,6,FLOP,demo-bot-1,check,0,0,0,240,240,880,880,8D 8C JS,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,7,FLOP,demo-bot-2,check,0,0,0,240,240,960,960,8D 8C JS,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,8,TURN,raise-bot-1,raise,60,60,0,240,300,880,820,8D 8C JS 10S,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,9,TURN,demo-bot-1,call,60,60,60,300,360,880,820,8D 8C JS 10S,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,10,TURN,demo-bot-2,call,60,60,60,360,420,960,900,8D 8C JS 10S,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,11,RIVER,raise-bot-1,raise,20,20,0,420,440,820,800,8D 8C JS 10S 4C,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,12,RIVER,demo-bot-1,call,20,20,20,440,460,820,800,8D 8C JS 10S 4C,3,False
-3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,13,RIVER,demo-bot-2,call,20,20,20,460,480,900,880,8D 8C JS 10S 4C,3,True
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,0,PREFLOP,csc4444-bot-j,fold,0,0,20,30,30,1040,1040,,4,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,1,PREFLOP,raise-bot-1,call,20,20,20,30,50,1280,1260,,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,2,PREFLOP,demo-bot-1,call,10,20,10,50,60,790,780,,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,3,PREFLOP,demo-bot-2,check,0,20,0,60,60,860,860,,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,4,FLOP,demo-bot-1,check,0,0,0,60,60,780,780,3S KS 5D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,5,FLOP,demo-bot-2,check,0,0,0,60,60,860,860,3S KS 5D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,6,FLOP,raise-bot-1,raise,60,60,0,60,120,1260,1200,3S KS 5D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,7,FLOP,demo-bot-1,call,60,60,60,120,180,780,720,3S KS 5D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,8,FLOP,demo-bot-2,call,60,60,60,180,240,860,800,3S KS 5D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,9,TURN,demo-bot-1,check,0,0,0,240,240,720,720,3S KS 5D 5C,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,10,TURN,demo-bot-2,check,0,0,0,240,240,800,800,3S KS 5D 5C,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,11,TURN,raise-bot-1,check,0,0,0,240,240,1200,1200,3S KS 5D 5C,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,12,RIVER,demo-bot-1,check,0,0,0,240,240,720,720,3S KS 5D 5C 2D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,13,RIVER,demo-bot-2,check,0,0,0,240,240,800,800,3S KS 5D 5C 2D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,14,RIVER,raise-bot-1,raise,40,40,0,240,280,1200,1160,3S KS 5D 5C 2D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,15,RIVER,demo-bot-1,call,40,40,40,280,320,720,680,3S KS 5D 5C 2D,3,False
-4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,16,RIVER,demo-bot-2,call,40,40,40,320,360,800,760,3S KS 5D 5C 2D,3,True
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,0,PREFLOP,raise-bot-1,call,20,20,20,30,50,1520,1500,,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,1,PREFLOP,demo-bot-1,call,20,20,20,50,70,680,660,,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,2,PREFLOP,demo-bot-2,call,10,20,10,70,80,750,740,,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,3,PREFLOP,csc4444-bot-j,check,0,20,0,80,80,1020,1020,,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,4,FLOP,demo-bot-2,check,0,0,0,80,80,740,740,6S 8S KD,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,5,FLOP,csc4444-bot-j,check,0,0,0,80,80,1020,1020,6S 8S KD,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,6,FLOP,raise-bot-1,check,0,0,0,80,80,1500,1500,6S 8S KD,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,7,FLOP,demo-bot-1,check,0,0,0,80,80,660,660,6S 8S KD,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,8,TURN,demo-bot-2,check,0,0,0,80,80,740,740,6S 8S KD 4D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,9,TURN,csc4444-bot-j,check,0,0,0,80,80,1020,1020,6S 8S KD 4D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,10,TURN,raise-bot-1,raise,80,80,0,80,160,1500,1420,6S 8S KD 4D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,11,TURN,demo-bot-1,call,80,80,80,160,240,660,580,6S 8S KD 4D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,12,TURN,demo-bot-2,call,80,80,80,240,320,740,660,6S 8S KD 4D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,13,TURN,csc4444-bot-j,call,80,80,80,320,400,1020,940,6S 8S KD 4D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,14,RIVER,demo-bot-2,check,0,0,0,400,400,660,660,6S 8S KD 4D 8D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,15,RIVER,csc4444-bot-j,check,0,0,0,400,400,940,940,6S 8S KD 4D 8D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,16,RIVER,raise-bot-1,check,0,0,0,400,400,1420,1420,6S 8S KD 4D 8D,4,False
-5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,17,RIVER,demo-bot-1,check,0,0,0,400,400,580,580,6S 8S KD 4D 8D,4,True
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,demo-bot-1,call,20,20,20,30,50,580,560,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,demo-bot-2,call,20,20,20,50,70,660,640,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,csc4444-bot-j,call,10,20,10,70,80,1330,1320,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,3,PREFLOP,raise-bot-1,raise,60,80,0,80,140,1400,1340,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,4,PREFLOP,demo-bot-1,call,60,80,60,140,200,560,500,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,5,PREFLOP,demo-bot-2,call,60,80,60,200,260,640,580,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,6,PREFLOP,csc4444-bot-j,call,60,80,60,260,320,1320,1260,,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,7,FLOP,csc4444-bot-j,check,0,0,0,320,320,1260,1260,AD 3H KC,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,8,FLOP,raise-bot-1,check,0,0,0,320,320,1340,1340,AD 3H KC,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,9,FLOP,demo-bot-1,check,0,0,0,320,320,500,500,AD 3H KC,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,10,FLOP,demo-bot-2,check,0,0,0,320,320,580,580,AD 3H KC,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,11,TURN,csc4444-bot-j,check,0,0,0,320,320,1260,1260,AD 3H KC 4S,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,12,TURN,raise-bot-1,check,0,0,0,320,320,1340,1340,AD 3H KC 4S,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,13,TURN,demo-bot-1,check,0,0,0,320,320,500,500,AD 3H KC 4S,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,14,TURN,demo-bot-2,check,0,0,0,320,320,580,580,AD 3H KC 4S,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,15,RIVER,csc4444-bot-j,check,0,0,0,320,320,1260,1260,AD 3H KC 4S 5D,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,16,RIVER,raise-bot-1,check,0,0,0,320,320,1340,1340,AD 3H KC 4S 5D,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,17,RIVER,demo-bot-1,check,0,0,0,320,320,500,500,AD 3H KC 4S 5D,4,False
-6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,18,RIVER,demo-bot-2,check,0,0,0,320,320,580,580,AD 3H KC 4S 5D,4,True
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,0,PREFLOP,demo-bot-2,call,20,20,20,30,50,580,560,,4,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,1,PREFLOP,csc4444-bot-j,fold,0,0,20,50,50,1260,1260,,4,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,2,PREFLOP,raise-bot-1,call,10,20,10,50,60,1650,1640,,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,3,PREFLOP,demo-bot-1,check,0,20,0,60,60,480,480,,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,4,FLOP,raise-bot-1,check,0,0,0,60,60,1640,1640,7D QC 5C,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,5,FLOP,demo-bot-1,check,0,0,0,60,60,480,480,7D QC 5C,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,6,FLOP,demo-bot-2,check,0,0,0,60,60,560,560,7D QC 5C,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,7,TURN,raise-bot-1,raise,60,60,0,60,120,1640,1580,7D QC 5C AS,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,8,TURN,demo-bot-1,call,60,60,60,120,180,480,420,7D QC 5C AS,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,9,TURN,demo-bot-2,call,60,60,60,180,240,560,500,7D QC 5C AS,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,10,RIVER,raise-bot-1,raise,20,20,0,240,260,1580,1560,7D QC 5C AS KC,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,11,RIVER,demo-bot-1,call,20,20,20,260,280,420,400,7D QC 5C AS KC,3,False
-7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,12,RIVER,demo-bot-2,call,20,20,20,280,300,500,480,7D QC 5C AS KC,3,True
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,0,PREFLOP,csc4444-bot-j,fold,0,0,20,30,30,1260,1260,,4,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,1,PREFLOP,raise-bot-1,call,20,20,20,30,50,1860,1840,,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,2,PREFLOP,demo-bot-1,call,10,20,10,50,60,390,380,,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,3,PREFLOP,demo-bot-2,check,0,20,0,60,60,460,460,,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,4,FLOP,demo-bot-1,check,0,0,0,60,60,380,380,7S 5H JS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,5,FLOP,demo-bot-2,check,0,0,0,60,60,460,460,7S 5H JS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,6,FLOP,raise-bot-1,check,0,0,0,60,60,1840,1840,7S 5H JS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,7,TURN,demo-bot-1,check,0,0,0,60,60,380,380,7S 5H JS 6H,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,8,TURN,demo-bot-2,check,0,0,0,60,60,460,460,7S 5H JS 6H,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,9,TURN,raise-bot-1,raise,80,80,0,60,140,1840,1760,7S 5H JS 6H,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,10,TURN,demo-bot-1,call,80,80,80,140,220,380,300,7S 5H JS 6H,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,11,TURN,demo-bot-2,call,80,80,80,220,300,460,380,7S 5H JS 6H,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,12,RIVER,demo-bot-1,check,0,0,0,300,300,300,300,7S 5H JS 6H QS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,13,RIVER,demo-bot-2,check,0,0,0,300,300,380,380,7S 5H JS 6H QS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,14,RIVER,raise-bot-1,raise,80,80,0,300,380,1760,1680,7S 5H JS 6H QS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,15,RIVER,demo-bot-1,call,80,80,80,380,460,300,220,7S 5H JS 6H QS,3,False
-8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,16,RIVER,demo-bot-2,call,80,80,80,460,540,380,300,7S 5H JS 6H QS,3,True
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,0,PREFLOP,raise-bot-1,call,20,20,20,30,50,2220,2200,,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,1,PREFLOP,demo-bot-1,call,20,20,20,50,70,220,200,,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,2,PREFLOP,demo-bot-2,call,10,20,10,70,80,290,280,,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,3,PREFLOP,csc4444-bot-j,check,0,20,0,80,80,1240,1240,,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,4,FLOP,demo-bot-2,check,0,0,0,80,80,280,280,3H 7C JD,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,5,FLOP,csc4444-bot-j,check,0,0,0,80,80,1240,1240,3H 7C JD,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,6,FLOP,raise-bot-1,raise,80,80,0,80,160,2200,2120,3H 7C JD,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,7,FLOP,demo-bot-1,call,80,80,80,160,240,200,120,3H 7C JD,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,8,FLOP,demo-bot-2,call,80,80,80,240,320,280,200,3H 7C JD,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,9,FLOP,csc4444-bot-j,call,80,80,80,320,400,1240,1160,3H 7C JD,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,10,TURN,demo-bot-2,check,0,0,0,400,400,200,200,3H 7C JD 9C,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,11,TURN,csc4444-bot-j,check,0,0,0,400,400,1160,1160,3H 7C JD 9C,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,12,TURN,raise-bot-1,raise,20,20,0,400,420,2120,2100,3H 7C JD 9C,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,13,TURN,demo-bot-1,call,20,20,20,420,440,120,100,3H 7C JD 9C,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,14,TURN,demo-bot-2,call,20,20,20,440,460,200,180,3H 7C JD 9C,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,15,TURN,csc4444-bot-j,call,20,20,20,460,480,1160,1140,3H 7C JD 9C,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,16,RIVER,demo-bot-2,check,0,0,0,480,480,180,180,3H 7C JD 9C 10S,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,17,RIVER,csc4444-bot-j,check,0,0,0,480,480,1140,1140,3H 7C JD 9C 10S,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,18,RIVER,raise-bot-1,raise,60,60,0,480,540,2100,2040,3H 7C JD 9C 10S,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,19,RIVER,demo-bot-1,call,60,60,60,540,600,100,40,3H 7C JD 9C 10S,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,20,RIVER,demo-bot-2,call,60,60,60,600,660,180,120,3H 7C JD 9C 10S,4,False
-9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,21,RIVER,csc4444-bot-j,call,60,60,60,660,720,1140,1080,3H 7C JD 9C 10S,4,True
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,demo-bot-1,call,20,20,20,30,50,40,20,,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,demo-bot-2,call,20,20,20,50,70,120,100,,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,csc4444-bot-j,call,10,20,10,70,80,1790,1780,,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,3,PREFLOP,raise-bot-1,check,0,20,0,80,80,2020,2020,,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,4,FLOP,csc4444-bot-j,check,0,0,0,80,80,1780,1780,2H AD 8C,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,5,FLOP,raise-bot-1,raise,80,80,0,80,160,2020,1940,2H AD 8C,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,6,FLOP,demo-bot-1,call,20,80,80,160,180,20,0,2H AD 8C,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,7,FLOP,demo-bot-2,call,80,80,80,180,260,100,20,2H AD 8C,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,8,FLOP,csc4444-bot-j,fold,0,0,80,260,260,1780,1780,2H AD 8C,4,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,9,TURN,raise-bot-1,check,0,0,0,260,260,1940,1940,2H AD 8C 5S,3,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,10,TURN,demo-bot-2,check,0,0,0,260,260,20,20,2H AD 8C 5S,3,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,11,RIVER,raise-bot-1,check,0,0,0,260,260,1940,1940,2H AD 8C 5S 4C,3,False
-10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,12,RIVER,demo-bot-2,check,0,0,0,260,260,20,20,2H AD 8C 5S 4C,3,True
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,0,PREFLOP,demo-bot-2,call,20,20,20,30,50,140,120,,4,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,1,PREFLOP,csc4444-bot-j,fold,0,0,20,50,50,1780,1780,,4,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,2,PREFLOP,raise-bot-1,raise,70,80,10,50,120,1930,1860,,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,3,PREFLOP,demo-bot-1,call,60,80,60,120,180,120,60,,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,4,PREFLOP,demo-bot-2,call,60,80,60,180,240,120,60,,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,5,FLOP,raise-bot-1,check,0,0,0,240,240,1860,1860,6S QH 2S,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,6,FLOP,demo-bot-1,check,0,0,0,240,240,60,60,6S QH 2S,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,7,FLOP,demo-bot-2,check,0,0,0,240,240,60,60,6S QH 2S,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,8,TURN,raise-bot-1,raise,20,20,0,240,260,1860,1840,6S QH 2S KH,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,9,TURN,demo-bot-1,call,20,20,20,260,280,60,40,6S QH 2S KH,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,10,TURN,demo-bot-2,call,20,20,20,280,300,60,40,6S QH 2S KH,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,11,RIVER,raise-bot-1,check,0,0,0,300,300,1840,1840,6S QH 2S KH 5C,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,12,RIVER,demo-bot-1,check,0,0,0,300,300,40,40,6S QH 2S KH 5C,3,False
-11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,13,RIVER,demo-bot-2,check,0,0,0,300,300,40,40,6S QH 2S KH 5C,3,True
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,0,PREFLOP,csc4444-bot-j,fold,0,0,20,30,30,1780,1780,,4,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,1,PREFLOP,raise-bot-1,call,20,20,20,30,50,2140,2120,,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,2,PREFLOP,demo-bot-1,call,10,20,10,50,60,30,20,,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,3,PREFLOP,demo-bot-2,check,0,20,0,60,60,20,20,,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,4,FLOP,demo-bot-1,check,0,0,0,60,60,20,20,8H QH 6D,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,5,FLOP,demo-bot-2,check,0,0,0,60,60,20,20,8H QH 6D,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,6,FLOP,raise-bot-1,check,0,0,0,60,60,2120,2120,8H QH 6D,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,7,TURN,demo-bot-1,check,0,0,0,60,60,20,20,8H QH 6D AD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,8,TURN,demo-bot-2,check,0,0,0,60,60,20,20,8H QH 6D AD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,9,TURN,raise-bot-1,check,0,0,0,60,60,2120,2120,8H QH 6D AD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,10,RIVER,demo-bot-1,check,0,0,0,60,60,20,20,8H QH 6D AD QD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,11,RIVER,demo-bot-2,check,0,0,0,60,60,20,20,8H QH 6D AD QD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,12,RIVER,raise-bot-1,raise,60,60,0,60,120,2120,2060,8H QH 6D AD QD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,13,RIVER,demo-bot-1,call,20,60,60,120,140,20,0,8H QH 6D AD QD,3,False
-12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,14,RIVER,demo-bot-2,call,20,60,60,140,120,20,0,8H QH 6D AD QD,3,True
-13,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,0,PREFLOP,csc4444-bot-j,call,10,20,10,30,40,1770,1760,,2,False
-13,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,1,PREFLOP,raise-bot-1,raise,40,60,0,40,80,2200,2160,,2,False
-13,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,2,PREFLOP,csc4444-bot-j,fold,0,20,40,80,0,1760,1760,,2,True
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,0,PREFLOP,raise-bot-1,raise,70,80,10,30,100,2230,2160,,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,1,PREFLOP,csc4444-bot-j,call,60,80,60,100,160,1740,1680,,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,2,FLOP,csc4444-bot-j,check,0,0,0,160,160,1680,1680,4C 5D 5S,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,3,FLOP,raise-bot-1,raise,20,20,0,160,180,2160,2140,4C 5D 5S,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,4,FLOP,csc4444-bot-j,call,20,20,20,180,200,1680,1660,4C 5D 5S,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,5,TURN,csc4444-bot-j,check,0,0,0,200,200,1660,1660,4C 5D 5S 7D,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,6,TURN,raise-bot-1,raise,60,60,0,200,260,2140,2080,4C 5D 5S 7D,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,7,TURN,csc4444-bot-j,call,60,60,60,260,320,1660,1600,4C 5D 5S 7D,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,8,RIVER,csc4444-bot-j,check,0,0,0,320,320,1600,1600,4C 5D 5S 7D QC,2,False
-14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,9,RIVER,raise-bot-1,check,0,0,0,320,320,2080,2080,4C 5D 5S 7D QC,2,True
-15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,0,PREFLOP,csc4444-bot-j,call,10,20,10,30,40,1910,1900,,2,False
-15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,1,PREFLOP,raise-bot-1,check,0,20,0,40,40,2060,2060,,2,False
-15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,2,FLOP,raise-bot-1,check,0,0,0,40,40,2060,2060,3H QS 7C,2,False
-15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,3,FLOP,csc4444-bot-j,check,0,0,0,40,40,1900,1900,3H QS 7C,2,False
-15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,4,TURN,raise-bot-1,raise,60,60,0,40,100,2060,2000,3H QS 7C QD,2,False
-15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,5,TURN,csc4444-bot-j,fold,0,0,60,100,0,1900,1900,3H QS 7C QD,2,True
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,0,PREFLOP,raise-bot-1,call,10,20,10,30,40,2090,2080,,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,1,PREFLOP,csc4444-bot-j,check,0,20,0,40,40,1880,1880,,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,2,FLOP,csc4444-bot-j,check,0,0,0,40,40,1880,1880,AC 10H 4S,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,3,FLOP,raise-bot-1,raise,80,80,0,40,120,2080,2000,AC 10H 4S,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,4,FLOP,csc4444-bot-j,call,80,80,80,120,200,1880,1800,AC 10H 4S,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,5,TURN,csc4444-bot-j,check,0,0,0,200,200,1800,1800,AC 10H 4S 3D,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,6,TURN,raise-bot-1,check,0,0,0,200,200,2000,2000,AC 10H 4S 3D,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,7,RIVER,csc4444-bot-j,check,0,0,0,200,200,1800,1800,AC 10H 4S 3D 9H,2,False
-16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,8,RIVER,raise-bot-1,check,0,0,0,200,200,2000,2000,AC 10H 4S 3D 9H,2,True
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,csc4444-bot-j,call,10,20,10,30,40,1990,1980,,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,raise-bot-1,raise,40,60,0,40,80,1980,1940,,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,csc4444-bot-j,call,40,60,40,80,120,1980,1940,,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,3,FLOP,raise-bot-1,check,0,0,0,120,120,1940,1940,5S 7D 7H,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,4,FLOP,csc4444-bot-j,check,0,0,0,120,120,1940,1940,5S 7D 7H,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,5,TURN,raise-bot-1,raise,20,20,0,120,140,1940,1920,5S 7D 7H 10S,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,6,TURN,csc4444-bot-j,call,20,20,20,140,160,1940,1920,5S 7D 7H 10S,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,7,RIVER,raise-bot-1,check,0,0,0,160,160,1920,1920,5S 7D 7H 10S 10C,2,False
-17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,8,RIVER,csc4444-bot-j,check,0,0,0,160,160,1920,1920,5S 7D 7H 10S 10C,2,True
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,0,PREFLOP,raise-bot-1,raise,70,80,10,30,100,2070,2000,,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,1,PREFLOP,csc4444-bot-j,call,60,80,60,100,160,1900,1840,,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,2,FLOP,csc4444-bot-j,check,0,0,0,160,160,1840,1840,QC AS 9C,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,3,FLOP,raise-bot-1,raise,20,20,0,160,180,2000,1980,QC AS 9C,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,4,FLOP,csc4444-bot-j,call,20,20,20,180,200,1840,1820,QC AS 9C,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,5,TURN,csc4444-bot-j,check,0,0,0,200,200,1820,1820,QC AS 9C 6H,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,6,TURN,raise-bot-1,raise,20,20,0,200,220,1980,1960,QC AS 9C 6H,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,7,TURN,csc4444-bot-j,call,20,20,20,220,240,1820,1800,QC AS 9C 6H,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,8,RIVER,csc4444-bot-j,check,0,0,0,240,240,1800,1800,QC AS 9C 6H 3S,2,False
-18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,9,RIVER,raise-bot-1,check,0,0,0,240,240,1960,1960,QC AS 9C 6H 3S,2,True
-19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,0,PREFLOP,csc4444-bot-j,call,10,20,10,30,40,2030,2020,,2,False
-19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,1,PREFLOP,raise-bot-1,check,0,20,0,40,40,1940,1940,,2,False
-19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,2,FLOP,raise-bot-1,raise,40,40,0,40,80,1940,1900,8D 3S 9S,2,False
-19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,3,FLOP,csc4444-bot-j,fold,0,0,40,80,0,2020,2020,8D 3S 9S,2,True
-20,raise-bot-1,raise-bot-1,csc4444-bot-j,fold,0,PREFLOP,raise-bot-1,raise,70,80,10,30,100,1970,1900,,2,False
-20,raise-bot-1,raise-bot-1,csc4444-bot-j,fold,1,PREFLOP,csc4444-bot-j,fold,0,20,60,100,0,2000,2000,,2,True
+hand_number,dealer,small_blind,big_blind,ended_by,seq,street,street_seq,player_street_seq,player,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,0,PREFLOP,0,0,raise-bot-1,call,20,20,20,30,50,1000,980,,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,1,PREFLOP,1,0,demo-bot-1,call,20,20,20,50,70,1000,980,,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,2,PREFLOP,2,0,demo-bot-2,call,10,20,10,70,80,990,980,,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,3,PREFLOP,3,0,csc4444-bot-j,check,0,20,0,80,80,980,980,,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,4,FLOP,0,0,demo-bot-2,check,0,0,0,80,80,980,980,4H AS QS,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,5,FLOP,1,0,csc4444-bot-j,check,0,0,0,80,80,980,980,4H AS QS,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,6,FLOP,2,0,raise-bot-1,check,0,0,0,80,80,980,980,4H AS QS,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,7,FLOP,3,0,demo-bot-1,check,0,0,0,80,80,980,980,4H AS QS,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,8,TURN,0,0,demo-bot-2,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,9,TURN,1,0,csc4444-bot-j,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,10,TURN,2,0,raise-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,11,TURN,3,0,demo-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,12,RIVER,0,0,demo-bot-2,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,13,RIVER,1,0,csc4444-bot-j,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,14,RIVER,2,0,raise-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,False
+1,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,15,RIVER,3,0,demo-bot-1,check,0,0,0,80,80,980,980,4H AS QS 5D 10C,4,True
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,0,0,demo-bot-1,call,20,20,20,30,50,980,960,,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,1,0,demo-bot-2,call,20,20,20,50,70,1060,1040,,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,2,0,csc4444-bot-j,call,10,20,10,70,80,970,960,,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,3,PREFLOP,3,0,raise-bot-1,check,0,20,0,80,80,960,960,,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,4,FLOP,0,0,csc4444-bot-j,check,0,0,0,80,80,960,960,9S 4S 5C,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,5,FLOP,1,0,raise-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,6,FLOP,2,0,demo-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,7,FLOP,3,0,demo-bot-2,check,0,0,0,80,80,1040,1040,9S 4S 5C,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,8,TURN,0,0,csc4444-bot-j,check,0,0,0,80,80,960,960,9S 4S 5C 3H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,9,TURN,1,0,raise-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,10,TURN,2,0,demo-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,11,TURN,3,0,demo-bot-2,check,0,0,0,80,80,1040,1040,9S 4S 5C 3H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,12,RIVER,0,0,csc4444-bot-j,check,0,0,0,80,80,960,960,9S 4S 5C 3H 2H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,13,RIVER,1,0,raise-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H 2H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,14,RIVER,2,0,demo-bot-1,check,0,0,0,80,80,960,960,9S 4S 5C 3H 2H,4,False
+2,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,15,RIVER,3,0,demo-bot-2,check,0,0,0,80,80,1040,1040,9S 4S 5C 3H 2H,4,True
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,0,PREFLOP,0,0,demo-bot-2,call,20,20,20,30,50,1040,1020,,4,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,1,PREFLOP,1,0,csc4444-bot-j,fold,0,0,20,50,50,1040,1040,,4,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,2,PREFLOP,2,0,raise-bot-1,raise,70,80,10,50,120,950,880,,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,3,PREFLOP,3,0,demo-bot-1,call,60,80,60,120,180,940,880,,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,4,PREFLOP,4,1,demo-bot-2,call,60,80,60,180,240,1020,960,,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,5,FLOP,0,0,raise-bot-1,check,0,0,0,240,240,880,880,8D 8C JS,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,6,FLOP,1,0,demo-bot-1,check,0,0,0,240,240,880,880,8D 8C JS,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,7,FLOP,2,0,demo-bot-2,check,0,0,0,240,240,960,960,8D 8C JS,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,8,TURN,0,0,raise-bot-1,raise,60,60,0,240,300,880,820,8D 8C JS 10S,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,9,TURN,1,0,demo-bot-1,call,60,60,60,300,360,880,820,8D 8C JS 10S,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,10,TURN,2,0,demo-bot-2,call,60,60,60,360,420,960,900,8D 8C JS 10S,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,11,RIVER,0,0,raise-bot-1,raise,20,20,0,420,440,820,800,8D 8C JS 10S 4C,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,12,RIVER,1,0,demo-bot-1,call,20,20,20,440,460,820,800,8D 8C JS 10S 4C,3,False
+3,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,13,RIVER,2,0,demo-bot-2,call,20,20,20,460,480,900,880,8D 8C JS 10S 4C,3,True
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,0,PREFLOP,0,0,csc4444-bot-j,fold,0,0,20,30,30,1040,1040,,4,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,1,PREFLOP,1,0,raise-bot-1,call,20,20,20,30,50,1280,1260,,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,2,PREFLOP,2,0,demo-bot-1,call,10,20,10,50,60,790,780,,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,3,PREFLOP,3,0,demo-bot-2,check,0,20,0,60,60,860,860,,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,4,FLOP,0,0,demo-bot-1,check,0,0,0,60,60,780,780,3S KS 5D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,5,FLOP,1,0,demo-bot-2,check,0,0,0,60,60,860,860,3S KS 5D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,6,FLOP,2,0,raise-bot-1,raise,60,60,0,60,120,1260,1200,3S KS 5D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,7,FLOP,3,1,demo-bot-1,call,60,60,60,120,180,780,720,3S KS 5D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,8,FLOP,4,1,demo-bot-2,call,60,60,60,180,240,860,800,3S KS 5D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,9,TURN,0,0,demo-bot-1,check,0,0,0,240,240,720,720,3S KS 5D 5C,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,10,TURN,1,0,demo-bot-2,check,0,0,0,240,240,800,800,3S KS 5D 5C,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,11,TURN,2,0,raise-bot-1,check,0,0,0,240,240,1200,1200,3S KS 5D 5C,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,12,RIVER,0,0,demo-bot-1,check,0,0,0,240,240,720,720,3S KS 5D 5C 2D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,13,RIVER,1,0,demo-bot-2,check,0,0,0,240,240,800,800,3S KS 5D 5C 2D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,14,RIVER,2,0,raise-bot-1,raise,40,40,0,240,280,1200,1160,3S KS 5D 5C 2D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,15,RIVER,3,1,demo-bot-1,call,40,40,40,280,320,720,680,3S KS 5D 5C 2D,3,False
+4,raise-bot-1,demo-bot-1,demo-bot-2,showdown,16,RIVER,4,1,demo-bot-2,call,40,40,40,320,360,800,760,3S KS 5D 5C 2D,3,True
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,0,PREFLOP,0,0,raise-bot-1,call,20,20,20,30,50,1520,1500,,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,1,PREFLOP,1,0,demo-bot-1,call,20,20,20,50,70,680,660,,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,2,PREFLOP,2,0,demo-bot-2,call,10,20,10,70,80,750,740,,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,3,PREFLOP,3,0,csc4444-bot-j,check,0,20,0,80,80,1020,1020,,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,4,FLOP,0,0,demo-bot-2,check,0,0,0,80,80,740,740,6S 8S KD,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,5,FLOP,1,0,csc4444-bot-j,check,0,0,0,80,80,1020,1020,6S 8S KD,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,6,FLOP,2,0,raise-bot-1,check,0,0,0,80,80,1500,1500,6S 8S KD,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,7,FLOP,3,0,demo-bot-1,check,0,0,0,80,80,660,660,6S 8S KD,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,8,TURN,0,0,demo-bot-2,check,0,0,0,80,80,740,740,6S 8S KD 4D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,9,TURN,1,0,csc4444-bot-j,check,0,0,0,80,80,1020,1020,6S 8S KD 4D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,10,TURN,2,0,raise-bot-1,raise,80,80,0,80,160,1500,1420,6S 8S KD 4D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,11,TURN,3,0,demo-bot-1,call,80,80,80,160,240,660,580,6S 8S KD 4D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,12,TURN,4,1,demo-bot-2,call,80,80,80,240,320,740,660,6S 8S KD 4D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,13,TURN,5,1,csc4444-bot-j,call,80,80,80,320,400,1020,940,6S 8S KD 4D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,14,RIVER,0,0,demo-bot-2,check,0,0,0,400,400,660,660,6S 8S KD 4D 8D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,15,RIVER,1,0,csc4444-bot-j,check,0,0,0,400,400,940,940,6S 8S KD 4D 8D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,16,RIVER,2,0,raise-bot-1,check,0,0,0,400,400,1420,1420,6S 8S KD 4D 8D,4,False
+5,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,17,RIVER,3,0,demo-bot-1,check,0,0,0,400,400,580,580,6S 8S KD 4D 8D,4,True
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,0,0,demo-bot-1,call,20,20,20,30,50,580,560,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,1,0,demo-bot-2,call,20,20,20,50,70,660,640,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,2,0,csc4444-bot-j,call,10,20,10,70,80,1330,1320,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,3,PREFLOP,3,0,raise-bot-1,raise,60,80,0,80,140,1400,1340,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,4,PREFLOP,4,1,demo-bot-1,call,60,80,60,140,200,560,500,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,5,PREFLOP,5,1,demo-bot-2,call,60,80,60,200,260,640,580,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,6,PREFLOP,6,1,csc4444-bot-j,call,60,80,60,260,320,1320,1260,,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,7,FLOP,0,0,csc4444-bot-j,check,0,0,0,320,320,1260,1260,AD 3H KC,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,8,FLOP,1,0,raise-bot-1,check,0,0,0,320,320,1340,1340,AD 3H KC,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,9,FLOP,2,0,demo-bot-1,check,0,0,0,320,320,500,500,AD 3H KC,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,10,FLOP,3,0,demo-bot-2,check,0,0,0,320,320,580,580,AD 3H KC,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,11,TURN,0,0,csc4444-bot-j,check,0,0,0,320,320,1260,1260,AD 3H KC 4S,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,12,TURN,1,0,raise-bot-1,check,0,0,0,320,320,1340,1340,AD 3H KC 4S,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,13,TURN,2,0,demo-bot-1,check,0,0,0,320,320,500,500,AD 3H KC 4S,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,14,TURN,3,0,demo-bot-2,check,0,0,0,320,320,580,580,AD 3H KC 4S,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,15,RIVER,0,0,csc4444-bot-j,check,0,0,0,320,320,1260,1260,AD 3H KC 4S 5D,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,16,RIVER,1,0,raise-bot-1,check,0,0,0,320,320,1340,1340,AD 3H KC 4S 5D,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,17,RIVER,2,0,demo-bot-1,check,0,0,0,320,320,500,500,AD 3H KC 4S 5D,4,False
+6,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,18,RIVER,3,0,demo-bot-2,check,0,0,0,320,320,580,580,AD 3H KC 4S 5D,4,True
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,0,PREFLOP,0,0,demo-bot-2,call,20,20,20,30,50,580,560,,4,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,1,PREFLOP,1,0,csc4444-bot-j,fold,0,0,20,50,50,1260,1260,,4,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,2,PREFLOP,2,0,raise-bot-1,call,10,20,10,50,60,1650,1640,,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,3,PREFLOP,3,0,demo-bot-1,check,0,20,0,60,60,480,480,,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,4,FLOP,0,0,raise-bot-1,check,0,0,0,60,60,1640,1640,7D QC 5C,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,5,FLOP,1,0,demo-bot-1,check,0,0,0,60,60,480,480,7D QC 5C,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,6,FLOP,2,0,demo-bot-2,check,0,0,0,60,60,560,560,7D QC 5C,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,7,TURN,0,0,raise-bot-1,raise,60,60,0,60,120,1640,1580,7D QC 5C AS,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,8,TURN,1,0,demo-bot-1,call,60,60,60,120,180,480,420,7D QC 5C AS,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,9,TURN,2,0,demo-bot-2,call,60,60,60,180,240,560,500,7D QC 5C AS,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,10,RIVER,0,0,raise-bot-1,raise,20,20,0,240,260,1580,1560,7D QC 5C AS KC,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,11,RIVER,1,0,demo-bot-1,call,20,20,20,260,280,420,400,7D QC 5C AS KC,3,False
+7,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,12,RIVER,2,0,demo-bot-2,call,20,20,20,280,300,500,480,7D QC 5C AS KC,3,True
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,0,PREFLOP,0,0,csc4444-bot-j,fold,0,0,20,30,30,1260,1260,,4,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,1,PREFLOP,1,0,raise-bot-1,call,20,20,20,30,50,1860,1840,,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,2,PREFLOP,2,0,demo-bot-1,call,10,20,10,50,60,390,380,,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,3,PREFLOP,3,0,demo-bot-2,check,0,20,0,60,60,460,460,,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,4,FLOP,0,0,demo-bot-1,check,0,0,0,60,60,380,380,7S 5H JS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,5,FLOP,1,0,demo-bot-2,check,0,0,0,60,60,460,460,7S 5H JS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,6,FLOP,2,0,raise-bot-1,check,0,0,0,60,60,1840,1840,7S 5H JS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,7,TURN,0,0,demo-bot-1,check,0,0,0,60,60,380,380,7S 5H JS 6H,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,8,TURN,1,0,demo-bot-2,check,0,0,0,60,60,460,460,7S 5H JS 6H,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,9,TURN,2,0,raise-bot-1,raise,80,80,0,60,140,1840,1760,7S 5H JS 6H,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,10,TURN,3,1,demo-bot-1,call,80,80,80,140,220,380,300,7S 5H JS 6H,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,11,TURN,4,1,demo-bot-2,call,80,80,80,220,300,460,380,7S 5H JS 6H,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,12,RIVER,0,0,demo-bot-1,check,0,0,0,300,300,300,300,7S 5H JS 6H QS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,13,RIVER,1,0,demo-bot-2,check,0,0,0,300,300,380,380,7S 5H JS 6H QS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,14,RIVER,2,0,raise-bot-1,raise,80,80,0,300,380,1760,1680,7S 5H JS 6H QS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,15,RIVER,3,1,demo-bot-1,call,80,80,80,380,460,300,220,7S 5H JS 6H QS,3,False
+8,raise-bot-1,demo-bot-1,demo-bot-2,showdown,16,RIVER,4,1,demo-bot-2,call,80,80,80,460,540,380,300,7S 5H JS 6H QS,3,True
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,0,PREFLOP,0,0,raise-bot-1,call,20,20,20,30,50,2220,2200,,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,1,PREFLOP,1,0,demo-bot-1,call,20,20,20,50,70,220,200,,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,2,PREFLOP,2,0,demo-bot-2,call,10,20,10,70,80,290,280,,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,3,PREFLOP,3,0,csc4444-bot-j,check,0,20,0,80,80,1240,1240,,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,4,FLOP,0,0,demo-bot-2,check,0,0,0,80,80,280,280,3H 7C JD,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,5,FLOP,1,0,csc4444-bot-j,check,0,0,0,80,80,1240,1240,3H 7C JD,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,6,FLOP,2,0,raise-bot-1,raise,80,80,0,80,160,2200,2120,3H 7C JD,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,7,FLOP,3,0,demo-bot-1,call,80,80,80,160,240,200,120,3H 7C JD,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,8,FLOP,4,1,demo-bot-2,call,80,80,80,240,320,280,200,3H 7C JD,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,9,FLOP,5,1,csc4444-bot-j,call,80,80,80,320,400,1240,1160,3H 7C JD,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,10,TURN,0,0,demo-bot-2,check,0,0,0,400,400,200,200,3H 7C JD 9C,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,11,TURN,1,0,csc4444-bot-j,check,0,0,0,400,400,1160,1160,3H 7C JD 9C,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,12,TURN,2,0,raise-bot-1,raise,20,20,0,400,420,2120,2100,3H 7C JD 9C,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,13,TURN,3,0,demo-bot-1,call,20,20,20,420,440,120,100,3H 7C JD 9C,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,14,TURN,4,1,demo-bot-2,call,20,20,20,440,460,200,180,3H 7C JD 9C,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,15,TURN,5,1,csc4444-bot-j,call,20,20,20,460,480,1160,1140,3H 7C JD 9C,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,16,RIVER,0,0,demo-bot-2,check,0,0,0,480,480,180,180,3H 7C JD 9C 10S,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,17,RIVER,1,0,csc4444-bot-j,check,0,0,0,480,480,1140,1140,3H 7C JD 9C 10S,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,18,RIVER,2,0,raise-bot-1,raise,60,60,0,480,540,2100,2040,3H 7C JD 9C 10S,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,19,RIVER,3,0,demo-bot-1,call,60,60,60,540,600,100,40,3H 7C JD 9C 10S,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,20,RIVER,4,1,demo-bot-2,call,60,60,60,600,660,180,120,3H 7C JD 9C 10S,4,False
+9,demo-bot-1,demo-bot-2,csc4444-bot-j,showdown,21,RIVER,5,1,csc4444-bot-j,call,60,60,60,660,720,1140,1080,3H 7C JD 9C 10S,4,True
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,0,0,demo-bot-1,call,20,20,20,30,50,40,20,,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,1,0,demo-bot-2,call,20,20,20,50,70,120,100,,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,2,0,csc4444-bot-j,call,10,20,10,70,80,1790,1780,,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,3,PREFLOP,3,0,raise-bot-1,check,0,20,0,80,80,2020,2020,,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,4,FLOP,0,0,csc4444-bot-j,check,0,0,0,80,80,1780,1780,2H AD 8C,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,5,FLOP,1,0,raise-bot-1,raise,80,80,0,80,160,2020,1940,2H AD 8C,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,6,FLOP,2,0,demo-bot-1,call,20,80,80,160,180,20,0,2H AD 8C,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,7,FLOP,3,0,demo-bot-2,call,80,80,80,180,260,100,20,2H AD 8C,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,8,FLOP,4,1,csc4444-bot-j,fold,0,0,80,260,260,1780,1780,2H AD 8C,4,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,9,TURN,0,0,raise-bot-1,check,0,0,0,260,260,1940,1940,2H AD 8C 5S,3,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,10,TURN,1,0,demo-bot-2,check,0,0,0,260,260,20,20,2H AD 8C 5S,3,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,11,RIVER,0,0,raise-bot-1,check,0,0,0,260,260,1940,1940,2H AD 8C 5S 4C,3,False
+10,demo-bot-2,csc4444-bot-j,raise-bot-1,showdown,12,RIVER,1,0,demo-bot-2,check,0,0,0,260,260,20,20,2H AD 8C 5S 4C,3,True
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,0,PREFLOP,0,0,demo-bot-2,call,20,20,20,30,50,140,120,,4,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,1,PREFLOP,1,0,csc4444-bot-j,fold,0,0,20,50,50,1780,1780,,4,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,2,PREFLOP,2,0,raise-bot-1,raise,70,80,10,50,120,1930,1860,,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,3,PREFLOP,3,0,demo-bot-1,call,60,80,60,120,180,120,60,,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,4,PREFLOP,4,1,demo-bot-2,call,60,80,60,180,240,120,60,,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,5,FLOP,0,0,raise-bot-1,check,0,0,0,240,240,1860,1860,6S QH 2S,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,6,FLOP,1,0,demo-bot-1,check,0,0,0,240,240,60,60,6S QH 2S,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,7,FLOP,2,0,demo-bot-2,check,0,0,0,240,240,60,60,6S QH 2S,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,8,TURN,0,0,raise-bot-1,raise,20,20,0,240,260,1860,1840,6S QH 2S KH,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,9,TURN,1,0,demo-bot-1,call,20,20,20,260,280,60,40,6S QH 2S KH,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,10,TURN,2,0,demo-bot-2,call,20,20,20,280,300,60,40,6S QH 2S KH,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,11,RIVER,0,0,raise-bot-1,check,0,0,0,300,300,1840,1840,6S QH 2S KH 5C,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,12,RIVER,1,0,demo-bot-1,check,0,0,0,300,300,40,40,6S QH 2S KH 5C,3,False
+11,csc4444-bot-j,raise-bot-1,demo-bot-1,showdown,13,RIVER,2,0,demo-bot-2,check,0,0,0,300,300,40,40,6S QH 2S KH 5C,3,True
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,0,PREFLOP,0,0,csc4444-bot-j,fold,0,0,20,30,30,1780,1780,,4,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,1,PREFLOP,1,0,raise-bot-1,call,20,20,20,30,50,2140,2120,,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,2,PREFLOP,2,0,demo-bot-1,call,10,20,10,50,60,30,20,,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,3,PREFLOP,3,0,demo-bot-2,check,0,20,0,60,60,20,20,,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,4,FLOP,0,0,demo-bot-1,check,0,0,0,60,60,20,20,8H QH 6D,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,5,FLOP,1,0,demo-bot-2,check,0,0,0,60,60,20,20,8H QH 6D,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,6,FLOP,2,0,raise-bot-1,check,0,0,0,60,60,2120,2120,8H QH 6D,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,7,TURN,0,0,demo-bot-1,check,0,0,0,60,60,20,20,8H QH 6D AD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,8,TURN,1,0,demo-bot-2,check,0,0,0,60,60,20,20,8H QH 6D AD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,9,TURN,2,0,raise-bot-1,check,0,0,0,60,60,2120,2120,8H QH 6D AD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,10,RIVER,0,0,demo-bot-1,check,0,0,0,60,60,20,20,8H QH 6D AD QD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,11,RIVER,1,0,demo-bot-2,check,0,0,0,60,60,20,20,8H QH 6D AD QD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,12,RIVER,2,0,raise-bot-1,raise,60,60,0,60,120,2120,2060,8H QH 6D AD QD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,13,RIVER,3,1,demo-bot-1,call,20,60,60,120,140,20,0,8H QH 6D AD QD,3,False
+12,raise-bot-1,demo-bot-1,demo-bot-2,showdown,14,RIVER,4,1,demo-bot-2,call,20,60,60,140,120,20,0,8H QH 6D AD QD,3,True
+13,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,0,PREFLOP,0,0,csc4444-bot-j,call,10,20,10,30,40,1770,1760,,2,False
+13,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,1,PREFLOP,1,0,raise-bot-1,raise,40,60,0,40,80,2200,2160,,2,False
+13,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,2,PREFLOP,2,1,csc4444-bot-j,fold,0,20,40,80,0,1760,1760,,2,True
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,0,PREFLOP,0,0,raise-bot-1,raise,70,80,10,30,100,2230,2160,,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,1,PREFLOP,1,0,csc4444-bot-j,call,60,80,60,100,160,1740,1680,,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,2,FLOP,0,0,csc4444-bot-j,check,0,0,0,160,160,1680,1680,4C 5D 5S,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,3,FLOP,1,0,raise-bot-1,raise,20,20,0,160,180,2160,2140,4C 5D 5S,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,4,FLOP,2,1,csc4444-bot-j,call,20,20,20,180,200,1680,1660,4C 5D 5S,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,5,TURN,0,0,csc4444-bot-j,check,0,0,0,200,200,1660,1660,4C 5D 5S 7D,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,6,TURN,1,0,raise-bot-1,raise,60,60,0,200,260,2140,2080,4C 5D 5S 7D,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,7,TURN,2,1,csc4444-bot-j,call,60,60,60,260,320,1660,1600,4C 5D 5S 7D,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,8,RIVER,0,0,csc4444-bot-j,check,0,0,0,320,320,1600,1600,4C 5D 5S 7D QC,2,False
+14,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,9,RIVER,1,0,raise-bot-1,check,0,0,0,320,320,2080,2080,4C 5D 5S 7D QC,2,True
+15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,0,PREFLOP,0,0,csc4444-bot-j,call,10,20,10,30,40,1910,1900,,2,False
+15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,1,PREFLOP,1,0,raise-bot-1,check,0,20,0,40,40,2060,2060,,2,False
+15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,2,FLOP,0,0,raise-bot-1,check,0,0,0,40,40,2060,2060,3H QS 7C,2,False
+15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,3,FLOP,1,0,csc4444-bot-j,check,0,0,0,40,40,1900,1900,3H QS 7C,2,False
+15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,4,TURN,0,0,raise-bot-1,raise,60,60,0,40,100,2060,2000,3H QS 7C QD,2,False
+15,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,5,TURN,1,0,csc4444-bot-j,fold,0,0,60,100,0,1900,1900,3H QS 7C QD,2,True
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,0,PREFLOP,0,0,raise-bot-1,call,10,20,10,30,40,2090,2080,,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,1,PREFLOP,1,0,csc4444-bot-j,check,0,20,0,40,40,1880,1880,,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,2,FLOP,0,0,csc4444-bot-j,check,0,0,0,40,40,1880,1880,AC 10H 4S,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,3,FLOP,1,0,raise-bot-1,raise,80,80,0,40,120,2080,2000,AC 10H 4S,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,4,FLOP,2,1,csc4444-bot-j,call,80,80,80,120,200,1880,1800,AC 10H 4S,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,5,TURN,0,0,csc4444-bot-j,check,0,0,0,200,200,1800,1800,AC 10H 4S 3D,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,6,TURN,1,0,raise-bot-1,check,0,0,0,200,200,2000,2000,AC 10H 4S 3D,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,7,RIVER,0,0,csc4444-bot-j,check,0,0,0,200,200,1800,1800,AC 10H 4S 3D 9H,2,False
+16,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,8,RIVER,1,0,raise-bot-1,check,0,0,0,200,200,2000,2000,AC 10H 4S 3D 9H,2,True
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,0,PREFLOP,0,0,csc4444-bot-j,call,10,20,10,30,40,1990,1980,,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,1,PREFLOP,1,0,raise-bot-1,raise,40,60,0,40,80,1980,1940,,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,2,PREFLOP,2,1,csc4444-bot-j,call,40,60,40,80,120,1980,1940,,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,3,FLOP,0,0,raise-bot-1,check,0,0,0,120,120,1940,1940,5S 7D 7H,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,4,FLOP,1,0,csc4444-bot-j,check,0,0,0,120,120,1940,1940,5S 7D 7H,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,5,TURN,0,0,raise-bot-1,raise,20,20,0,120,140,1940,1920,5S 7D 7H 10S,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,6,TURN,1,0,csc4444-bot-j,call,20,20,20,140,160,1940,1920,5S 7D 7H 10S,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,7,RIVER,0,0,raise-bot-1,check,0,0,0,160,160,1920,1920,5S 7D 7H 10S 10C,2,False
+17,csc4444-bot-j,csc4444-bot-j,raise-bot-1,showdown,8,RIVER,1,0,csc4444-bot-j,check,0,0,0,160,160,1920,1920,5S 7D 7H 10S 10C,2,True
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,0,PREFLOP,0,0,raise-bot-1,raise,70,80,10,30,100,2070,2000,,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,1,PREFLOP,1,0,csc4444-bot-j,call,60,80,60,100,160,1900,1840,,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,2,FLOP,0,0,csc4444-bot-j,check,0,0,0,160,160,1840,1840,QC AS 9C,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,3,FLOP,1,0,raise-bot-1,raise,20,20,0,160,180,2000,1980,QC AS 9C,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,4,FLOP,2,1,csc4444-bot-j,call,20,20,20,180,200,1840,1820,QC AS 9C,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,5,TURN,0,0,csc4444-bot-j,check,0,0,0,200,200,1820,1820,QC AS 9C 6H,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,6,TURN,1,0,raise-bot-1,raise,20,20,0,200,220,1980,1960,QC AS 9C 6H,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,7,TURN,2,1,csc4444-bot-j,call,20,20,20,220,240,1820,1800,QC AS 9C 6H,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,8,RIVER,0,0,csc4444-bot-j,check,0,0,0,240,240,1800,1800,QC AS 9C 6H 3S,2,False
+18,raise-bot-1,raise-bot-1,csc4444-bot-j,showdown,9,RIVER,1,0,raise-bot-1,check,0,0,0,240,240,1960,1960,QC AS 9C 6H 3S,2,True
+19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,0,PREFLOP,0,0,csc4444-bot-j,call,10,20,10,30,40,2030,2020,,2,False
+19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,1,PREFLOP,1,0,raise-bot-1,check,0,20,0,40,40,1940,1940,,2,False
+19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,2,FLOP,0,0,raise-bot-1,raise,40,40,0,40,80,1940,1900,8D 3S 9S,2,False
+19,csc4444-bot-j,csc4444-bot-j,raise-bot-1,fold,3,FLOP,1,0,csc4444-bot-j,fold,0,0,40,80,0,2020,2020,8D 3S 9S,2,True
+20,raise-bot-1,raise-bot-1,csc4444-bot-j,fold,0,PREFLOP,0,0,raise-bot-1,raise,70,80,10,30,100,1970,1900,,2,False
+20,raise-bot-1,raise-bot-1,csc4444-bot-j,fold,1,PREFLOP,1,0,csc4444-bot-j,fold,0,20,60,100,0,2000,2000,,2,True

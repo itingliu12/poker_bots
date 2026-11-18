@@ -163,7 +163,7 @@ def _actual_hand(hole, board):
 
 
 ACTION_FIELDS = [
-    "hand_number", "hole_cards", "hand_group", "actual_hand", "seq", "street", "action", "amount", "target", "to_call",
+    "hand_number", "hole_cards", "hand_group", "actual_hand", "seq", "street", "street_seq", "player_street_seq", "action", "amount", "target", "to_call",
     "pot_before", "pot_after", "stack_before", "stack_after", "board",
     "players_left", "inferred", "big_blind",
 ]
