@@ -32,6 +32,13 @@ class FakeSocket:
 
 
 class ClientTests(unittest.IsolatedAsyncioTestCase):
+    def test_normalizes_action_and_raise_decisions(self):
+        self.assertEqual(bot_client.normalize_decision("call"), ("call", 0))
+        self.assertEqual(bot_client.normalize_decision(("raise", 80)), ("raise", 80))
+        self.assertEqual(bot_client.normalize_decision(("check", 999)), ("check", 0))
+        with self.assertRaises(ValueError):
+            bot_client.normalize_decision(("unknown", 10))
+
     async def test_client_passes_ranges_and_skips_duplicate_decisions(self):
         states = json.loads((Path(__file__).parent / "fixtures/range_model_states.json").read_text())
         socket = FakeSocket([states[0], states[0], states[1], states[2], states[3], states[3]])

@@ -10,11 +10,13 @@ estimate which starting hands that player is likely holding.
 ai-poker-server/        the poker server (Docker) and demo bots
 j_poker_bot/            our bot
   bot_client.py           connects to the server, records the game, plays
-  poker_ai.py             decision: call if equity beats the pot odds plus a margin
+  poker_ai.py             existing baseline: call if equity beats the pot odds plus a margin
+  feature/ai_strategy/    staged final decision policy used by the live bot
   opponent_model.py       per-player stats and range-model strategy used by poker_ai
 feature/
   evaluate_hand/          hand ranking, preflop table, equity estimate
   opponent_model/         logs -> hands -> per-player KPIs -> hand-range model
+  ai_strategy/            combines evaluations and opponent data into final actions
   ReadMe_opponent_model.md  full description of opponent_model/
 run_poker_simulation.txt  commands to start the server and bots
 ```
@@ -102,6 +104,18 @@ Without torch or a trained checkpoint the bot prints a message and plays without
 held-out check covers only 25 decision points. Use `shadow` and compare the logs with showdown
 results before switching to `on`. See `feature/ReadMe_opponent_model.md` and
 `feature/opponent_model/hand_range_inference/deploy/README_deploy_opponent_model.md`.
+
+## AI decision stages
+
+The final policy is split into explicitly labeled street stages in
+`feature/ai_strategy/strategy.py`:
+
+- `decide_preflop` compares preflop category equity against pot odds and opponent profile.
+- `decide_flop` uses postflop equity with a higher-uncertainty flop threshold.
+- `decide_turn` uses a stricter equity threshold with one card still to come.
+- `decide_river` uses realized showdown equity because no future cards remain.
+
+`make_decision` dispatches to the correct stage from the public community-card count.
 
 ## Tests
 
