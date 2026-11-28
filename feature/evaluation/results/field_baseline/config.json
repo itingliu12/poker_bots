@@ -24,7 +24,7 @@
       "params": {}
     }
   ],
-  "description": "Baseline: Team J bot WITHOUT opponent stats against the available opponents. Pair with field_model (same seeds, seats and opponents).",
+  "description": "Baseline: Team J baseline (poker_ai, never raises) WITHOUT opponent stats against the available opponents. Pair with field_model and the field_staged / field_street experiments (same seeds, seats and opponents).",
   "num_seeds": 25,
   "base_seed": 1000,
   "hands_per_game": 100,

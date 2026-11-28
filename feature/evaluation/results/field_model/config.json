@@ -24,7 +24,7 @@
       "params": {}
     }
   ],
-  "description": "Improved: Team J bot WITH opponent stats (call margin adjusted per bettor). Same seeds, seats and opponents as field_baseline.",
+  "description": "Team J baseline (poker_ai, never raises) WITH opponent stats (call margin adjusted per bettor). Same seeds, seats and opponents as field_baseline.",
   "num_seeds": 25,
   "base_seed": 1000,
   "hands_per_game": 100,

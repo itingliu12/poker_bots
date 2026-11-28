@@ -1,0 +1,35 @@
+{
+  "experiment_id": "head_to_head_staged",
+  "seats": [
+    {
+      "strategy": "staged_bot",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "staged_bot_no_model",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "call_station",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "raise_bot",
+      "label": "",
+      "params": {
+        "raise_chance": 0.5
+      }
+    }
+  ],
+  "description": "The live bot's staged policy with and without opponent stats at the same table, with a call station and a raise bot.",
+  "num_seeds": 25,
+  "base_seed": 2000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

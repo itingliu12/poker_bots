@@ -1,4 +1,37 @@
 experiment_id,strategy,attempted_action,reason,fallback_action,count
-field_baseline,raise_bot,raise,A short all-in did not reopen raising,call,15
-field_model,raise_bot,raise,A short all-in did not reopen raising,call,12
-field_model,random,raise,A short all-in did not reopen raising,call,1
+field_baseline,raise_bot,raise,A short all-in did not reopen raising,call,14
+field_model,raise_bot,raise,A short all-in did not reopen raising,call,14
+field_staged,call_station,check,Cannot check while facing a bet,call,1
+field_staged,raise_bot,raise,A short all-in did not reopen raising,call,12
+field_staged,staged_bot,raise,A short all-in did not reopen raising,call,8
+field_staged_1000,call_station,check,Cannot check while facing a bet,call,1
+field_staged_1000,raise_bot,raise,A short all-in did not reopen raising,call,13
+field_staged_1000,staged_bot_1000,raise,A short all-in did not reopen raising,call,9
+field_staged_live,random,raise,Raise must increase the bet by at least 80,call,1
+field_staged_no_model,call_station,check,Cannot check while facing a bet,call,2
+field_staged_no_model,raise_bot,raise,A short all-in did not reopen raising,call,13
+field_staged_no_model,staged_bot_no_model,check,Cannot check while facing a bet,call,2
+field_staged_no_model,staged_bot_no_model,raise,A short all-in did not reopen raising,call,6
+field_staged_ws,raise_bot,raise,Raise must increase the bet by at least 306,call,1
+field_staged_ws,random,raise,Raise must increase the bet by at least 40,call,2
+field_street,call_station,check,Cannot check while facing a bet,call,1
+field_street,raise_bot,check,Cannot check while facing a bet,call,1
+field_street,raise_bot,raise,A short all-in did not reopen raising,call,15
+field_street,random,raise,A short all-in did not reopen raising,call,2
+field_street,street_bot,check,Cannot check while facing a bet,call,5
+field_street,street_bot,raise,A short all-in did not reopen raising,call,24
+field_street_no_model,call_station,check,Cannot check while facing a bet,call,1
+field_street_no_model,raise_bot,check,Cannot check while facing a bet,call,1
+field_street_no_model,raise_bot,raise,A short all-in did not reopen raising,call,14
+field_street_no_model,random,raise,A short all-in did not reopen raising,call,1
+field_street_no_model,street_bot_no_model,raise,A short all-in did not reopen raising,call,26
+head_to_head_ai_strategies,raise_bot,raise,A short all-in did not reopen raising,call,4
+head_to_head_ai_strategies,staged_bot,raise,A short all-in did not reopen raising,call,7
+head_to_head_ai_strategies,street_bot,raise,A short all-in did not reopen raising,call,9
+head_to_head_staged,staged_bot,raise,A short all-in did not reopen raising,call,3
+head_to_head_staged,staged_bot_no_model,raise,A short all-in did not reopen raising,call,4
+head_to_head_upgrade,staged_bot,check,Cannot check while facing a bet,call,1
+head_to_head_upgrade,staged_bot,raise,A short all-in did not reopen raising,call,2
+heads_up_raise_bot_staged,staged_bot,raise,A short all-in did not reopen raising,call,2
+heads_up_raise_bot_street,raise_bot,raise,A short all-in did not reopen raising,call,7
+heads_up_raise_bot_street,street_bot,raise,A short all-in did not reopen raising,call,12

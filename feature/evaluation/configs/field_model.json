@@ -1,6 +1,6 @@
 {
   "experiment_id": "field_model",
-  "description": "Improved: Team J bot WITH opponent stats (call margin adjusted per bettor). Same seeds, seats and opponents as field_baseline.",
+  "description": "Team J baseline (poker_ai, never raises) WITH opponent stats (call margin adjusted per bettor). Same seeds, seats and opponents as field_baseline.",
   "seats": [
     {"strategy": "team_bot"},
     {"strategy": "call_station"},

@@ -1,0 +1,35 @@
+{
+  "experiment_id": "head_to_head_upgrade",
+  "seats": [
+    {
+      "strategy": "team_bot",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "staged_bot",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "call_station",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "raise_bot",
+      "label": "",
+      "params": {
+        "raise_chance": 0.5
+      }
+    }
+  ],
+  "description": "Old baseline (poker_ai, never raises) and the live bot's staged policy at the same table, both with opponent stats, with a call station and a raise bot.",
+  "num_seeds": 25,
+  "base_seed": 2000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

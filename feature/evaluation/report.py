@@ -166,8 +166,9 @@ METHOD = """\
   hole cards only) and acts on its turn. Teammates' strategies are called unchanged.
 - **Reproducibility.** Each game has a seed. The deck is shuffled by a random generator
   seeded with it, so a seed deals the same cards whatever the strategies do; Python's
-  global random (used by the equity simulation) is re-seeded per game; strategy-specific
-  randomness is seeded per seat.
+  global random is re-seeded per game; strategy-specific randomness, including the seed
+  of every postflop Monte Carlo evaluation made by the Team J strategies, comes from a
+  generator seeded per seat.
 - **Seat rotation.** Each seed is played once per seating, shifting every strategy one
   seat each time, so all strategies play all seats with the same cards.
 - **Games.** Every game starts with fresh stacks; the dealer button moves every hand.
@@ -200,10 +201,14 @@ LIMITATIONS = """\
   hand actually dealt.
 - When several comparisons are reported, a borderline "significant" result can occur
   by chance; look for the same direction across experiments.
-- The hand-range model (RANGE_MODEL=on) was not tested: it needs torch and its trained
-  checkpoint, and torch is not installed in this environment.
-- Decision times are measured on one machine and include Python overhead; treat them
-  as relative, not absolute.
+- The hand-range model (RANGE_MODEL=on, the live bot's default) was not tested: it
+  needs torch and its trained checkpoint, and torch is not installed in this
+  environment. Every Team J strategy here plays with uniform opponent ranges, which is
+  what the live bot also does when the model cannot load.
+- The live bot leaves its postflop Monte Carlo unseeded; here each evaluation gets a
+  seed from the seat's generator. The sampling is the same, only reproducible.
+- Decision times are measured on one machine, with several experiments running at
+  once, and include Python overhead; treat them as relative, not absolute.
 """
 
 RECOMMENDATIONS = """\
@@ -211,8 +216,8 @@ RECOMMENDATIONS = """\
 
 - Re-run the same configs whenever a strategy changes (`--experiment-id` with a new name)
   and compare with `compare_strategies` against the stored baseline.
-- Add teammates' strategies (AI strategy, Monte Carlo) to `strategies.py` as they are
-  merged, and add stronger opponents so the comparisons are less one-sided.
+- Add stronger opponents to `strategies.py` so the comparisons are less one-sided;
+  today the strongest opponents are the team's own bots.
 - Use more seeds when a paired interval is close to zero; the interval narrows roughly
   with the square root of the number of seeds.
 - Validate in-process results with a few live-server games (`live_runner.py`).

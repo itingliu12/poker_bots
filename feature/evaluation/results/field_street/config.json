@@ -1,0 +1,35 @@
+{
+  "experiment_id": "field_street",
+  "seats": [
+    {
+      "strategy": "street_bot",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "call_station",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "raise_bot",
+      "label": "",
+      "params": {
+        "raise_chance": 0.5
+      }
+    },
+    {
+      "strategy": "random",
+      "label": "",
+      "params": {}
+    }
+  ],
+  "description": "Improved (alternative): the street-by-street rule bot (feature/ai_strategy/j_poker_bot_peter.py, raises) WITH opponent stats. Same seeds, seats and opponents as field_baseline.",
+  "num_seeds": 25,
+  "base_seed": 1000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}
