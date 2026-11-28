@@ -1,0 +1,20 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+heads_up_raise_bot_street,s3008-r0,24,raise_bot,raise_bot,PREFLOP,raise,540,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3008-r0,29,street_bot,street_bot,FLOP,raise,650,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3008-r1,15,street_bot,street_bot,TURN,raise,692,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3010-r1,7,street_bot,street_bot,TURN,raise,760,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3012-r0,26,street_bot,street_bot,RIVER,raise,1035,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3013-r0,4,raise_bot,raise_bot,PREFLOP,raise,1050,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3013-r1,13,street_bot,street_bot,FLOP,raise,1010,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3016-r1,3,street_bot,street_bot,RIVER,raise,1050,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3018-r0,38,raise_bot,raise_bot,PREFLOP,raise,1180,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3021-r0,4,street_bot,street_bot,FLOP,raise,1070,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3025-r0,8,street_bot,street_bot,TURN,raise,288,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3031-r0,18,street_bot,street_bot,FLOP,raise,920,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3032-r1,15,street_bot,street_bot,PREFLOP,raise,210,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3039-r0,29,street_bot,street_bot,PREFLOP,raise,1500,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3039-r0,55,raise_bot,raise_bot,PREFLOP,raise,980,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3042-r0,3,raise_bot,raise_bot,RIVER,raise,50,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3046-r0,6,raise_bot,raise_bot,TURN,raise,870,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3048-r1,2,street_bot,street_bot,PREFLOP,raise,1347,A short all-in did not reopen raising,call
+heads_up_raise_bot_street,s3049-r0,9,raise_bot,raise_bot,FLOP,raise,90,A short all-in did not reopen raising,call

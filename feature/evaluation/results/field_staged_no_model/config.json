@@ -1,0 +1,35 @@
+{
+  "experiment_id": "field_staged_no_model",
+  "seats": [
+    {
+      "strategy": "staged_bot_no_model",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "call_station",
+      "label": "",
+      "params": {}
+    },
+    {
+      "strategy": "raise_bot",
+      "label": "",
+      "params": {
+        "raise_chance": 0.5
+      }
+    },
+    {
+      "strategy": "random",
+      "label": "",
+      "params": {}
+    }
+  ],
+  "description": "The live bot's staged policy WITHOUT opponent stats. Pair with field_staged to measure the opponent model on the policy that actually plays.",
+  "num_seeds": 25,
+  "base_seed": 1000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

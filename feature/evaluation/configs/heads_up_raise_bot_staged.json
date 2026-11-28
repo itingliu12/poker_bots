@@ -1,0 +1,15 @@
+{
+  "experiment_id": "heads_up_raise_bot_staged",
+  "description": "The live bot's staged policy heads-up against the raise bot. Same seeds as heads_up_raise_bot.",
+  "seats": [
+    {"strategy": "staged_bot"},
+    {"strategy": "raise_bot", "params": {"raise_chance": 0.5}}
+  ],
+  "num_seeds": 50,
+  "base_seed": 3000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

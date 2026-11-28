@@ -1,6 +1,6 @@
 {
   "experiment_id": "field_baseline",
-  "description": "Baseline: Team J bot WITHOUT opponent stats against the available opponents. Pair with field_model (same seeds, seats and opponents).",
+  "description": "Baseline: Team J baseline (poker_ai, never raises) WITHOUT opponent stats against the available opponents. Pair with field_model and the field_staged / field_street experiments (same seeds, seats and opponents).",
   "seats": [
     {"strategy": "team_bot_no_model"},
     {"strategy": "call_station"},

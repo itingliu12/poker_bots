@@ -1,0 +1,4 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+head_to_head_upgrade,s2009-r2,10,staged_bot,staged_bot,TURN,raise,255,A short all-in did not reopen raising,call
+head_to_head_upgrade,s2011-r1,4,staged_bot,staged_bot,PREFLOP,raise,1068,A short all-in did not reopen raising,call
+head_to_head_upgrade,s2016-r0,53,staged_bot,staged_bot,PREFLOP,check,0,Cannot check while facing a bet,call

@@ -1,0 +1,4 @@
+baseline_experiment,candidate_experiment,baseline,candidate,metric,pair_by,pairs,baseline_mean,candidate_mean,mean_difference,sd_difference,std_error,ci95_low,ci95_high,t_statistic,candidate_better_games,significant
+heads_up_raise_bot,heads_up_raise_bot_street,team_bot,street_bot,bb_per_100,seed,50,43.31393680125155,340.7360108667108,297.42207406545924,449.9925975318555,63.638563439704775,168.8085373538159,426.0356107771026,4.673613890534406,29,True
+heads_up_raise_bot,heads_up_raise_bot_street,team_bot,street_bot,net,seed,50,517.2,540.0,22.8,523.2045684129328,73.99229965451313,-126.73843760177103,172.33843760177103,0.3081401727809297,21,False
+heads_up_raise_bot,heads_up_raise_bot_street,team_bot,street_bot,game_win,seed,50,0.79,0.77,-0.02,0.3023715784073818,0.042761798705987904,-0.10642159518480156,0.06642159518480155,-0.46770717334674267,8,False

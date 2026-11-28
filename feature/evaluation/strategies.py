@@ -110,35 +110,130 @@ def _import_team_bot():
     return poker_ai, opponent_model
 
 
-@register("team_bot", "Team J bot: equity vs pot odds, call margin from opponent stats.")
-class TeamBot(Strategy):
-    """j_poker_bot/poker_ai.choose_action with an OpponentTracker, as in
-    bot_client.py. use_opponent_model=False passes no opponent stats, leaving
-    the plain equity-vs-pot-odds rule (the baseline). range_model=True lets the
-    tracker start the hand-range model, which then follows the RANGE_MODEL
-    environment variable exactly as in bot_client.py (needs torch)."""
+@contextlib.contextmanager
+def _seeded_postflop(module, rng):
+    """Give module.evaluate_postflop a seed drawn from `rng` while a decision
+    is made. poker_ai and evaluate_pair.estimate_equity call it with
+    seed=None, which makes the evaluator use an unseeded random.Random of its
+    own that per-game re-seeding cannot reach. The sampling is unchanged; only
+    its seed becomes reproducible."""
+    original = module.evaluate_postflop
+
+    def seeded(*args, **kwargs):
+        if kwargs.get("seed") is None:
+            kwargs["seed"] = rng.getrandbits(32)
+        return original(*args, **kwargs)
+
+    module.evaluate_postflop = seeded
+    try:
+        yield
+    finally:
+        module.evaluate_postflop = original
+
+
+class _TrackedBot(Strategy):
+    """Shared set-up for the Team J strategies: an OpponentTracker fed every
+    snapshot, and the opponent inputs bot_client.py passes to its policy
+    (historical_stats() and equity_ranges()). use_opponent_model=False passes
+    no stats and no ranges. range_model=True lets the tracker start the
+    hand-range model, which then follows the RANGE_MODEL environment variable
+    exactly as in bot_client.py (needs torch); its range logs are not written,
+    so nothing is added to the teammates' deploy/logs folder."""
 
     def __init__(self, use_opponent_model=True, range_model=False):
-        self.poker_ai, self.opponent_model = _import_team_bot()
+        _, self.opponent_model = _import_team_bot()
         self.use_opponent_model = use_opponent_model
         self.range_model = range_model
 
     def start_game(self, player_id, seed):
         super().start_game(player_id, seed)
         with contextlib.redirect_stdout(io.StringIO()):
-            self.tracker = self.opponent_model.OpponentTracker(player_id if self.range_model else None)
+            self.tracker = self.opponent_model.OpponentTracker(
+                player_id if self.range_model else None, log_ranges=False)
 
     def observe(self, state):
         if self.use_opponent_model:
             self.tracker.record(state)
 
+    def opponent_inputs(self):
+        if not self.use_opponent_model:
+            return {}, None
+        return self.tracker.historical_stats(), self.tracker.equity_ranges()
+
+
+@register("team_bot", "Team J baseline (j_poker_bot/poker_ai.py): equity vs pot odds, "
+                      "call margin from opponent stats, never raises.")
+class TeamBot(_TrackedBot):
+    """j_poker_bot/poker_ai.choose_action, the README's "existing baseline".
+    It only checks, calls or folds. Its postflop equity samples are seeded from
+    this seat's rng (see _seeded_postflop)."""
+
+    def __init__(self, use_opponent_model=True, range_model=False):
+        super().__init__(use_opponent_model, range_model)
+        self.poker_ai, _ = _import_team_bot()
+
     def act(self, state):
-        with contextlib.redirect_stdout(io.StringIO()):  # choose_action prints every decision
-            stats = self.tracker.stats() if self.use_opponent_model else {}
-            return self.poker_ai.choose_action(state, self.player_id, stats), 0
+        stats, ranges = self.opponent_inputs()
+        with _seeded_postflop(self.poker_ai, self.rng), \
+                contextlib.redirect_stdout(io.StringIO()):  # choose_action prints every decision
+            return self.poker_ai.choose_action(state, self.player_id, stats, opponent_ranges=ranges), 0
 
 
-@register("team_bot_no_model", "Team J bot with opponent stats switched off (baseline).")
+@register("team_bot_no_model", "Team J baseline with opponent stats switched off.")
 class TeamBotNoModel(TeamBot):
+    def __init__(self):
+        super().__init__(use_opponent_model=False)
+
+
+@register("staged_bot", "Live bot policy (feature/ai_strategy/strategy.py): separate "
+                        "preflop/flop/turn/river rules with sized raises, opponent stats.")
+class StagedBot(_TrackedBot):
+    """feature/ai_strategy/strategy.make_decision, the policy bot_client.py
+    plays with, called with the same inputs. `samples` is the postflop Monte
+    Carlo budget (the bot's default is 500); each decision's seed comes from
+    this seat's rng."""
+
+    def __init__(self, use_opponent_model=True, range_model=False, samples=500):
+        super().__init__(use_opponent_model, range_model)
+        from feature.ai_strategy import strategy
+        self._decide = strategy.make_decision
+        self.samples = samples
+
+    def act(self, state):
+        stats, ranges = self.opponent_inputs()
+        return self._decide(state, self.player_id, stats, opponent_ranges=ranges,
+                            samples=self.samples, seed=self.rng.getrandbits(32))
+
+
+@register("staged_bot_no_model", "Live bot policy with opponent stats switched off.")
+class StagedBotNoModel(StagedBot):
+    def __init__(self, samples=500):
+        super().__init__(use_opponent_model=False, samples=samples)
+
+
+@register("street_bot", "Street-by-street rule bot (feature/ai_strategy/j_poker_bot_peter.py): "
+                        "hand groups preflop, value bets and semi-bluffs, opponent stats.")
+class StreetBot(_TrackedBot):
+    """feature/ai_strategy/j_poker_bot_peter.choose_action. It takes opponent
+    stats but no ranges. Its postflop equity (estimate_equity, which imports
+    evaluate_postflop from postflop_evaluator on every call) is seeded from
+    this seat's rng."""
+
+    def __init__(self, use_opponent_model=True, range_model=False):
+        super().__init__(use_opponent_model, range_model)
+        from feature.ai_strategy import j_poker_bot_peter
+        from feature.evaluate_hand import postflop_evaluator
+        self._choose = j_poker_bot_peter.choose_action
+        self._evaluator = postflop_evaluator
+
+    def act(self, state):
+        stats, _ = self.opponent_inputs()
+        with _seeded_postflop(self._evaluator, self.rng), \
+                contextlib.redirect_stdout(io.StringIO()):  # choose_action prints every decision
+            return self._choose(state, self.player_id, stats)
+
+
+@register("street_bot_no_model", "Street-by-street rule bot with opponent stats switched off.")
+class StreetBotNoModel(StreetBot):
     def __init__(self):
         super().__init__(use_opponent_model=False)

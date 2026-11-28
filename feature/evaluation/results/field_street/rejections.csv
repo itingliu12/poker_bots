@@ -1,0 +1,49 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+field_street,s1000-r0,9,raise_bot,raise_bot,TURN,raise,490,A short all-in did not reopen raising,call
+field_street,s1002-r1,5,raise_bot,raise_bot,PREFLOP,raise,300,A short all-in did not reopen raising,call
+field_street,s1002-r3,63,raise_bot,raise_bot,PREFLOP,raise,90,A short all-in did not reopen raising,call
+field_street,s1003-r1,2,street_bot,street_bot,TURN,raise,820,A short all-in did not reopen raising,call
+field_street,s1003-r1,6,street_bot,street_bot,PREFLOP,raise,2400,A short all-in did not reopen raising,call
+field_street,s1004-r0,25,street_bot,street_bot,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1004-r0,31,street_bot,street_bot,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1004-r0,33,street_bot,street_bot,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1005-r0,4,street_bot,street_bot,TURN,raise,636,A short all-in did not reopen raising,call
+field_street,s1006-r1,2,street_bot,street_bot,FLOP,raise,980,A short all-in did not reopen raising,call
+field_street,s1006-r1,34,raise_bot,raise_bot,TURN,raise,1300,A short all-in did not reopen raising,call
+field_street,s1006-r1,47,street_bot,street_bot,RIVER,raise,1742,A short all-in did not reopen raising,call
+field_street,s1006-r3,6,random,random,TURN,raise,30,A short all-in did not reopen raising,call
+field_street,s1006-r3,7,street_bot,street_bot,TURN,raise,1152,A short all-in did not reopen raising,call
+field_street,s1007-r0,2,street_bot,street_bot,TURN,raise,760,A short all-in did not reopen raising,call
+field_street,s1007-r2,8,street_bot,street_bot,PREFLOP,raise,2440,A short all-in did not reopen raising,call
+field_street,s1008-r1,8,street_bot,street_bot,TURN,raise,1342,A short all-in did not reopen raising,call
+field_street,s1008-r2,4,street_bot,street_bot,TURN,raise,780,A short all-in did not reopen raising,call
+field_street,s1008-r3,5,random,random,PREFLOP,raise,50,A short all-in did not reopen raising,call
+field_street,s1009-r0,4,raise_bot,raise_bot,PREFLOP,raise,1340,A short all-in did not reopen raising,call
+field_street,s1009-r2,54,street_bot,street_bot,PREFLOP,raise,198,A short all-in did not reopen raising,call
+field_street,s1009-r3,12,call_station,call_station,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1010-r2,15,street_bot,street_bot,RIVER,raise,1115,A short all-in did not reopen raising,call
+field_street,s1011-r0,80,street_bot,street_bot,TURN,raise,247,A short all-in did not reopen raising,call
+field_street,s1011-r2,32,raise_bot,raise_bot,TURN,raise,1336,A short all-in did not reopen raising,call
+field_street,s1012-r1,13,raise_bot,raise_bot,RIVER,raise,240,A short all-in did not reopen raising,call
+field_street,s1012-r2,2,street_bot,street_bot,FLOP,raise,920,A short all-in did not reopen raising,call
+field_street,s1015-r0,2,street_bot,street_bot,RIVER,raise,830,A short all-in did not reopen raising,call
+field_street,s1015-r1,18,raise_bot,raise_bot,FLOP,raise,530,A short all-in did not reopen raising,call
+field_street,s1015-r1,30,street_bot,street_bot,RIVER,raise,1612,A short all-in did not reopen raising,call
+field_street,s1015-r2,14,street_bot,street_bot,RIVER,raise,2150,A short all-in did not reopen raising,call
+field_street,s1016-r0,45,raise_bot,raise_bot,PREFLOP,raise,720,A short all-in did not reopen raising,call
+field_street,s1017-r0,31,street_bot,street_bot,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1017-r0,33,street_bot,street_bot,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1018-r0,9,raise_bot,raise_bot,FLOP,raise,1050,A short all-in did not reopen raising,call
+field_street,s1018-r1,18,raise_bot,raise_bot,FLOP,raise,1370,A short all-in did not reopen raising,call
+field_street,s1018-r1,41,raise_bot,raise_bot,TURN,raise,2041,A short all-in did not reopen raising,call
+field_street,s1018-r2,11,raise_bot,raise_bot,PREFLOP,check,0,Cannot check while facing a bet,call
+field_street,s1018-r2,13,street_bot,street_bot,FLOP,raise,2060,A short all-in did not reopen raising,call
+field_street,s1019-r2,10,street_bot,street_bot,RIVER,raise,1005,A short all-in did not reopen raising,call
+field_street,s1019-r3,45,street_bot,street_bot,TURN,raise,675,A short all-in did not reopen raising,call
+field_street,s1020-r3,17,street_bot,street_bot,TURN,raise,1742,A short all-in did not reopen raising,call
+field_street,s1021-r0,20,raise_bot,raise_bot,PREFLOP,raise,870,A short all-in did not reopen raising,call
+field_street,s1023-r0,5,raise_bot,raise_bot,RIVER,raise,1180,A short all-in did not reopen raising,call
+field_street,s1023-r0,22,street_bot,street_bot,RIVER,raise,1640,A short all-in did not reopen raising,call
+field_street,s1024-r1,2,street_bot,street_bot,FLOP,raise,960,A short all-in did not reopen raising,call
+field_street,s1024-r2,25,street_bot,street_bot,TURN,raise,2634,A short all-in did not reopen raising,call
+field_street,s1024-r3,12,raise_bot,raise_bot,RIVER,raise,70,A short all-in did not reopen raising,call

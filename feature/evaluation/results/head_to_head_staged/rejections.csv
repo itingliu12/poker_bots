@@ -1,0 +1,8 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+head_to_head_staged,s2001-r1,6,staged_bot,staged_bot,TURN,raise,640,A short all-in did not reopen raising,call
+head_to_head_staged,s2002-r3,30,staged_bot,staged_bot,RIVER,raise,1050,A short all-in did not reopen raising,call
+head_to_head_staged,s2006-r0,7,staged_bot_no_model,staged_bot_no_model,TURN,raise,930,A short all-in did not reopen raising,call
+head_to_head_staged,s2011-r1,4,staged_bot_no_model,staged_bot_no_model,PREFLOP,raise,1068,A short all-in did not reopen raising,call
+head_to_head_staged,s2012-r0,24,staged_bot_no_model,staged_bot_no_model,PREFLOP,raise,170,A short all-in did not reopen raising,call
+head_to_head_staged,s2014-r0,6,staged_bot,staged_bot,FLOP,raise,285,A short all-in did not reopen raising,call
+head_to_head_staged,s2017-r0,53,staged_bot_no_model,staged_bot_no_model,PREFLOP,raise,335,A short all-in did not reopen raising,call

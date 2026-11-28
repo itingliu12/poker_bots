@@ -127,7 +127,8 @@ class Tournament(unittest.TestCase):
 
     def test_short_all_in_rejection_is_recorded(self):
         # raise_bot ignores the "short all-in does not reopen raising" rule; the
-        # field config's seeds are known to produce such refusals.
+        # field config's seeds are known to produce such refusals. Other seats
+        # can be refused for other reasons, so only raise_bot's are looked at.
         cfg = config(seats=[{"strategy": "team_bot_no_model"}, {"strategy": "call_station"},
                             {"strategy": "raise_bot"}, {"strategy": "random"}],
                      num_seeds=25, base_seed=1000, hands_per_game=100)
@@ -135,7 +136,8 @@ class Tournament(unittest.TestCase):
         from feature.evaluation.tournament_runner import play_game
         found = []
         for game_id, seed, rotation in cfg.games():
-            found += play_game(cfg, game_id, seed, rotation, engine_cls)[2]
+            found += [r for r in play_game(cfg, game_id, seed, rotation, engine_cls)[2]
+                      if r["strategy"] == "raise_bot"]
             if found:
                 break
         self.assertTrue(found, "no rejection found in the field config")
@@ -253,6 +255,62 @@ class Tournament(unittest.TestCase):
         self.assertGreater(len(team), 0)
         self.assertTrue(team["valid"].all())
         self.assertTrue(set(team["action"]) <= {"fold", "check", "call"})
+
+    def test_raising_strategies_play_and_raise(self):
+        for bot in ("staged_bot", "street_bot"):
+            with self.subTest(bot=bot):
+                cfg = config(experiment_id=bot, seats=[{"strategy": bot}, {"strategy": f"{bot}_no_model"},
+                                                       {"strategy": "call_station"}],
+                             num_seeds=1, hands_per_game=30)
+                _, decisions, games = self.run_cfg(cfg)
+                self.assertTrue((games["status"] == "ok").all())
+                mine = decisions[decisions["strategy"].str.startswith(bot)]
+                self.assertIn("raise", set(mine["action"]))
+                raises = mine[mine["action"] == "raise"]
+                self.assertTrue((raises["amount"] > 0).all())
+
+    def test_raising_strategies_are_reproducible(self):
+        cfg = dict(seats=[{"strategy": "staged_bot"}, {"strategy": "street_bot"},
+                          {"strategy": "raise_bot"}], num_seeds=1, hands_per_game=20)
+        a = run_experiment(config(experiment_id="a", **cfg), self.tmp, log=quiet)
+        b = run_experiment(config(experiment_id="b", **cfg), self.tmp, log=quiet)
+        report = compare_runs(a, b)
+        self.assertTrue(identical(report), report)
+
+    def test_every_postflop_evaluation_is_seeded(self):
+        # An unseeded evaluation only changes a decision near a threshold, so
+        # short reproducibility runs can miss it; check the seeds directly.
+        from unittest.mock import patch
+        from feature.ai_strategy import strategy
+        from feature.evaluate_hand import postflop_evaluator
+        poker_ai, _ = strategies._import_team_bot()
+        real, seeds = postflop_evaluator.evaluate_postflop, []
+
+        def spy(*args, **kwargs):
+            seeds.append(kwargs.get("seed"))
+            return real(*args, **kwargs)
+
+        with patch.object(postflop_evaluator, "evaluate_postflop", spy), \
+                patch.object(poker_ai, "evaluate_postflop", spy), \
+                patch.object(strategy, "evaluate_postflop", spy):
+            for bot in ("team_bot", "staged_bot", "street_bot"):
+                with self.subTest(bot=bot):
+                    seeds.clear()
+                    cfg = config(experiment_id=bot, seats=[{"strategy": bot}, {"strategy": "call_station"}],
+                                 num_seeds=1, hands_per_game=10, rotate_seats=False)
+                    self.run_cfg(cfg)
+                    self.assertGreater(len(seeds), 0)
+                    self.assertNotIn(None, seeds)
+
+    def test_seeded_postflop_restores_the_evaluator(self):
+        poker_ai, _ = strategies._import_team_bot()
+        original = poker_ai.evaluate_postflop
+        bot = strategies.create("team_bot")
+        bot.start_game("p", 1)
+        with self.assertRaises(RuntimeError), strategies._seeded_postflop(poker_ai, bot.rng):
+            self.assertIsNot(poker_ai.evaluate_postflop, original)
+            raise RuntimeError
+        self.assertIs(poker_ai.evaluate_postflop, original)
 
 
 class Config(unittest.TestCase):

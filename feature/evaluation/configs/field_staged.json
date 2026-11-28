@@ -1,0 +1,17 @@
+{
+  "experiment_id": "field_staged",
+  "description": "Improved: the live bot's staged policy (feature/ai_strategy/strategy.py, raises) WITH opponent stats. Same seeds, seats and opponents as field_baseline and field_model.",
+  "seats": [
+    {"strategy": "staged_bot"},
+    {"strategy": "call_station"},
+    {"strategy": "raise_bot", "params": {"raise_chance": 0.5}},
+    {"strategy": "random"}
+  ],
+  "num_seeds": 25,
+  "base_seed": 1000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

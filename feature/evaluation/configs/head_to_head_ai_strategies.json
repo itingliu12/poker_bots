@@ -1,0 +1,17 @@
+{
+  "experiment_id": "head_to_head_ai_strategies",
+  "description": "The two raising strategies at the same table, both with opponent stats: the staged policy (strategy.py, used by the live bot) and the street-by-street rule bot (j_poker_bot_peter.py), with a call station and a raise bot.",
+  "seats": [
+    {"strategy": "staged_bot"},
+    {"strategy": "street_bot"},
+    {"strategy": "call_station"},
+    {"strategy": "raise_bot", "params": {"raise_chance": 0.5}}
+  ],
+  "num_seeds": 25,
+  "base_seed": 2000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

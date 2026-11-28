@@ -1,0 +1,21 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+head_to_head_ai_strategies,s2002-r0,12,raise_bot,raise_bot,FLOP,raise,1060,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2003-r1,6,street_bot,street_bot,FLOP,raise,830,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2004-r0,43,staged_bot,staged_bot,PREFLOP,raise,922,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2007-r3,7,staged_bot,staged_bot,FLOP,raise,690,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2008-r0,13,raise_bot,raise_bot,FLOP,raise,273,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2009-r0,2,street_bot,street_bot,FLOP,raise,940,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2010-r3,2,street_bot,street_bot,RIVER,raise,760,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2011-r1,3,raise_bot,raise_bot,TURN,raise,865,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2014-r3,15,staged_bot,staged_bot,FLOP,raise,2172,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2016-r2,9,staged_bot,staged_bot,PREFLOP,raise,595,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2017-r2,10,street_bot,street_bot,FLOP,raise,1000,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2019-r1,3,street_bot,street_bot,TURN,raise,417,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2019-r1,8,staged_bot,staged_bot,FLOP,raise,2163,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2020-r1,7,street_bot,street_bot,TURN,raise,692,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2020-r2,7,staged_bot,staged_bot,FLOP,raise,1657,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2020-r3,7,staged_bot,staged_bot,FLOP,raise,2370,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2021-r3,8,raise_bot,raise_bot,RIVER,raise,1100,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2023-r0,8,street_bot,street_bot,FLOP,raise,1000,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2024-r1,5,street_bot,street_bot,FLOP,raise,1170,A short all-in did not reopen raising,call
+head_to_head_ai_strategies,s2024-r2,5,street_bot,street_bot,RIVER,raise,1390,A short all-in did not reopen raising,call

@@ -74,6 +74,8 @@ The tournament runner imports the server engine from `ai-poker-server/` or
 #    one experiment per strategy, same seeds/opponents:
 & $py -m feature.evaluation.compare_strategies field_baseline --baseline team_bot_no_model `
     --candidate-experiment field_model --candidate team_bot --name field_model_vs_baseline
+#    every comparison in the report (all experiments must have been run):
+& $py -m feature.evaluation.run_comparisons
 
 # 4. Statistics from logs recorded on the live server
 & $py -m feature.evaluation.analyze_logs
@@ -108,6 +110,20 @@ Start the server (`docker compose up --build -d poker-server` in the server fold
 
 Results go to `results/<experiment_id>_live/`. Live play cannot be seeded, and a
 player id keeps its chips until the server restarts.
+
+## Strategies
+
+| Name | What it runs |
+|---|---|
+| `team_bot` / `team_bot_no_model` | `j_poker_bot/poker_ai.choose_action`, the README's "existing baseline": check, call or fold only. |
+| `staged_bot` / `staged_bot_no_model` | `feature/ai_strategy/strategy.make_decision`, the policy `bot_client.py` plays with: preflop/flop/turn/river rules with sized raises. `params: {"samples": N}` sets the postflop Monte Carlo budget (default 500, as in the bot). |
+| `street_bot` / `street_bot_no_model` | `feature/ai_strategy/j_poker_bot_peter.choose_action`: hand groups preflop, value bets and semi-bluffs. Not used by `bot_client.py`. |
+| `call_station`, `raise_bot`, `random` | Simple opponents (the server's demo bot, the teammate raise bot, random legal actions). |
+
+The Team J strategies get exactly what `bot_client.py` passes: `OpponentTracker.historical_stats()`
+and `equity_ranges()` (`None` unless the range model is on). The `_no_model` versions pass no
+opponent data. All three would leave their postflop Monte Carlo unseeded; the wrappers pass
+it a seed drawn from the seat's seeded generator so games stay reproducible.
 
 ## Adding a strategy
 
@@ -181,9 +197,20 @@ Details and per-hand data: `results/validation/`.
   after each payout, and counts a showdown when more than one player had not folded at
   the payout. Checked against independent truth (next hand's starting stacks; the
   engine's own stacks), it was right in every hand of both builds.
-- `raise_bot.py` (and once the `random` test bot) sometimes raises after a short all-in,
-  which the server refuses ("A short all-in did not reopen raising"); the runner then
-  calls. 28 refusals in the field experiments, all of this kind. The state a bot receives
-  does not say when raising is closed, so a bot cannot easily avoid this.
-- `poker_ai.choose_action` never raises, which the experiments show is its main
-  limitation (see the report).
+- `raise_bot.py`, `strategy.py`, `j_poker_bot_peter.py` (and once the `random` test bot)
+  sometimes raise after a short all-in, which the server refuses ("A short all-in did not
+  reopen raising"); the runner then calls. The state a bot receives does not say when
+  raising is closed, so a bot cannot easily avoid this. Counts per experiment:
+  `results/validation/findings.md`.
+- On `ai-poker-server-master`, when the big blind cannot post in full, the engine sets
+  `current_bet` to that short amount, below the small blind's bet. The small blind then
+  has nothing to call, but the engine refuses its check ("Cannot check while facing a
+  bet") because its bet differs from `current_bet`; the runner's fallback call is
+  accepted. This is an engine quirk and hits any bot in that seat (seen for
+  `call_station`, `team_bot` and `staged_bot`), a few times per experiment at most.
+- `bot_client.py` reads `state["current_bet"]` directly, which `ai-poker-server-master`
+  does not broadcast; against that server build it stops with `KeyError: 'current_bet'`
+  on its first turn. It works with the newer server build that sends the field.
+- `poker_ai.py`, `strategy.py` and `evaluate_pair.estimate_equity` (used by
+  `j_poker_bot_peter.py`) call `evaluate_postflop` without a seed, so live play is not
+  reproducible; the evaluation wrappers supply one (see Strategies).

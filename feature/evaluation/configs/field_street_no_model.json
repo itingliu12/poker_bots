@@ -1,0 +1,17 @@
+{
+  "experiment_id": "field_street_no_model",
+  "description": "The street-by-street rule bot WITHOUT opponent stats. Pair with field_street.",
+  "seats": [
+    {"strategy": "street_bot_no_model"},
+    {"strategy": "call_station"},
+    {"strategy": "raise_bot", "params": {"raise_chance": 0.5}},
+    {"strategy": "random"}
+  ],
+  "num_seeds": 25,
+  "base_seed": 1000,
+  "hands_per_game": 100,
+  "starting_stack": 1000,
+  "small_blind": 10,
+  "big_blind": 20,
+  "rotate_seats": true
+}

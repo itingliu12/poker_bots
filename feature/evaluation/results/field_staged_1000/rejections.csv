@@ -1,0 +1,24 @@
+experiment_id,game_id,hand_number,player,strategy,street,attempted_action,attempted_amount,reason,fallback_action
+field_staged_1000,s1000-r0,19,raise_bot,raise_bot,RIVER,raise,410,A short all-in did not reopen raising,call
+field_staged_1000,s1000-r2,13,raise_bot,raise_bot,FLOP,raise,260,A short all-in did not reopen raising,call
+field_staged_1000,s1002-r2,10,raise_bot,raise_bot,FLOP,raise,150,A short all-in did not reopen raising,call
+field_staged_1000,s1002-r3,9,staged_bot_1000,staged_bot_1000,PREFLOP,raise,180,A short all-in did not reopen raising,call
+field_staged_1000,s1002-r3,9,raise_bot,raise_bot,PREFLOP,raise,220,A short all-in did not reopen raising,call
+field_staged_1000,s1007-r0,6,raise_bot,raise_bot,FLOP,raise,230,A short all-in did not reopen raising,call
+field_staged_1000,s1007-r1,13,staged_bot_1000,staged_bot_1000,TURN,raise,900,A short all-in did not reopen raising,call
+field_staged_1000,s1007-r2,14,staged_bot_1000,staged_bot_1000,PREFLOP,raise,328,A short all-in did not reopen raising,call
+field_staged_1000,s1008-r1,17,staged_bot_1000,staged_bot_1000,PREFLOP,raise,330,A short all-in did not reopen raising,call
+field_staged_1000,s1008-r2,23,raise_bot,raise_bot,FLOP,raise,520,A short all-in did not reopen raising,call
+field_staged_1000,s1009-r1,35,raise_bot,raise_bot,FLOP,raise,250,A short all-in did not reopen raising,call
+field_staged_1000,s1013-r0,17,staged_bot_1000,staged_bot_1000,FLOP,raise,335,A short all-in did not reopen raising,call
+field_staged_1000,s1013-r2,16,call_station,call_station,PREFLOP,check,0,Cannot check while facing a bet,call
+field_staged_1000,s1013-r3,13,staged_bot_1000,staged_bot_1000,PREFLOP,raise,610,A short all-in did not reopen raising,call
+field_staged_1000,s1014-r1,12,raise_bot,raise_bot,TURN,raise,420,A short all-in did not reopen raising,call
+field_staged_1000,s1015-r1,15,raise_bot,raise_bot,PREFLOP,raise,170,A short all-in did not reopen raising,call
+field_staged_1000,s1015-r2,14,raise_bot,raise_bot,PREFLOP,raise,190,A short all-in did not reopen raising,call
+field_staged_1000,s1016-r3,11,raise_bot,raise_bot,TURN,raise,210,A short all-in did not reopen raising,call
+field_staged_1000,s1018-r1,9,raise_bot,raise_bot,PREFLOP,raise,70,A short all-in did not reopen raising,call
+field_staged_1000,s1020-r0,82,staged_bot_1000,staged_bot_1000,FLOP,raise,2027,A short all-in did not reopen raising,call
+field_staged_1000,s1020-r3,10,raise_bot,raise_bot,FLOP,raise,170,A short all-in did not reopen raising,call
+field_staged_1000,s1021-r3,19,staged_bot_1000,staged_bot_1000,FLOP,raise,1602,A short all-in did not reopen raising,call
+field_staged_1000,s1022-r0,23,staged_bot_1000,staged_bot_1000,TURN,raise,2360,A short all-in did not reopen raising,call
