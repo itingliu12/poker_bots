@@ -47,7 +47,7 @@ cd ai-poker-server && python scripts/demo_bots.py --count 2
 cd j_poker_bot && python bot_client.py
 
 # 4. optional raising opponent, to generate raise data
-python feature/opponent_model/raise_bot.py raise-bot-1
+python feature/opponent_model/creating_bot/raise_bot.py raise-bot-1
 ```
 
 While it plays, the bot saves every server broadcast to `feature/opponent_model/raw_logs/`

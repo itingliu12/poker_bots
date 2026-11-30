@@ -16,6 +16,7 @@ from pathlib import Path
 
 from feature.evaluate_hand.hand_score import CATEGORY_NAME, best_score
 from feature.opponent_model.extract_game_log import extract_actions_by_player, extract_game_log
+from feature.opponent_model.record_hole_cards import load_hole_cards
 
 RAW_LOG_DIR = Path(__file__).resolve().parent / "raw_logs"
 PLAYER_LOG_DIR = Path(__file__).resolve().parent / "player_logs"
@@ -190,7 +191,16 @@ def write_player_logs(raw_path, output_dir=PLAYER_LOG_DIR):
     run_dir = Path(output_dir) / raw_path.stem.replace("raw_log_", "", 1)
     run_dir.mkdir(parents=True, exist_ok=True)
     stats = stats_from_hands(hands)
-    shown = {h["hand_number"]: h["showdown"] for h in hands}  # id -> hole cards
+    # id -> hole cards: showdown cards, plus the cards our own bots logged on
+    # every hand (record_hole_cards.py), which covers their folds
+    logged = load_hole_cards(raw_path)
+    shown = {
+        h["hand_number"]: {
+            **{pid: cards for (n, pid), cards in logged.items() if n == h["hand_number"]},
+            **h["showdown"],
+        }
+        for h in hands
+    }
     big_blind = {h["hand_number"]: h["big_blind_amount"] for h in hands}
 
     with open(run_dir / "kpis.csv", "w", newline="") as f:

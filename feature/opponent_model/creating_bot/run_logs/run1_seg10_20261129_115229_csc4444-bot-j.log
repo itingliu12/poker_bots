@@ -1,0 +1,77 @@
+Connecting to ws://127.0.0.1:8765/ws
+Opponent model: on 
+CSC 4444 Team J connected
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: raise 150
+Sent action: raise 625
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: raise 50
+Sent action: raise 208
+Sent action: call
+Sent action: call
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: raise 80
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: raise 80
+Sent action: check
+Sent action: raise 85
+Sent action: raise 154
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: raise 80
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: raise 160
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/hand_log.csv
+Bot stopped

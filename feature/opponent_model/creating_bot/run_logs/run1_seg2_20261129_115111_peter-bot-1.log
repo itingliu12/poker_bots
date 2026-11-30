@@ -1,0 +1,29 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (96s) | Equity=20.4% | Required=38.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=4 (A6o) | Equity=21.4% | Required=53.0% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.raise | hand=pair pair=bottom_pair | Equity=73.3% | Required=0.0% | Action=raise 25
+Sent action: raise 25
+Phase=TURN | Rule=TurnStrategy.raise | hand=two_pair pair=none | Equity=73.9% | Required=0.0% | Action=raise 66
+Sent action: raise 66
+Phase=RIVER | Rule=RiverStrategy.call | hand=two_pair pair=none | Equity=69.6% | Required=36.3% | Action=call
+Sent action: call
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=2 (KTo) | Equity=59.3% | Required=0.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K5o) | Equity=34.0% | Required=24.1% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J8o) | Equity=34.7% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=6 (J7s) | Equity=27.4% | Required=53.0% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.raise | hand=flush pair=none | Equity=94.0% | Required=35.5% | Action=raise 75
+Sent action: raise 75
+Phase=TURN | Rule=TurnStrategy.raise | hand=flush pair=none | Equity=86.6% | Required=37.8% | Action=raise 364
+Sent action: raise 364
+Phase=RIVER | Rule=RiverStrategy.raise | hand=flush pair=none | Equity=84.0% | Required=30.0% | Action=call
+Sent action: call
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

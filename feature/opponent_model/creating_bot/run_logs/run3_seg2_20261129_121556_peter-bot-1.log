@@ -1,0 +1,35 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=2 (AQo) | Equity=30.7% | Required=38.4% | Action=raise 60
+Sent action: raise 60
+Phase=FLOP | Rule=FlopStrategy.raise | hand=pair pair=top_pair | Equity=70.8% | Required=0.0% | Action=raise 105
+Sent action: raise 105
+Phase=TURN | Rule=TurnStrategy.raise | hand=pair pair=top_pair | Equity=70.8% | Required=0.0% | Action=raise 346
+Sent action: raise 346
+Phase=RIVER | Rule=RiverStrategy.raise | hand=pair pair=top_pair | Equity=83.6% | Required=0.0% | Action=raise 489
+Sent action: raise 489
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=2 (QJo) | Equity=26.8% | Required=53.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=2 (QJo) | Equity=41.4% | Required=30.2% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.check | hand=high_card pair=none | Equity=48.1% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.check | hand=high_card pair=none | Equity=34.5% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.check | hand=pair pair=board_pair | Equity=11.3% | Required=0.0% | Action=check
+Sent action: check
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J7o) | Equity=32.7% | Required=47.2% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=8 (98o) | Equity=33.0% | Required=42.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J2o) | Equity=18.2% | Required=38.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K7o) | Equity=25.6% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (T6o) | Equity=17.2% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (83o) | Equity=23.0% | Required=24.1% | Action=fold
+Sent action: fold
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

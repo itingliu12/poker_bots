@@ -1,0 +1,53 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (93o) | Equity=13.5% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=9 (43o) | Equity=11.2% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (84o) | Equity=24.5% | Required=25.5% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K8o) | Equity=37.2% | Required=42.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=2 (KJo) | Equity=27.7% | Required=33.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (52s) | Equity=16.2% | Required=38.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (73o) | Equity=9.9% | Required=46.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (T6o) | Equity=13.6% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=8 (T9o) | Equity=35.3% | Required=35.6% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=8 (T9o) | Equity=35.3% | Required=42.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (92s) | Equity=16.9% | Required=35.7% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (T2o) | Equity=13.1% | Required=34.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=9 (87o) | Equity=18.5% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (94o) | Equity=13.5% | Required=58.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=2 (KTo) | Equity=42.3% | Required=52.2% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (83o) | Equity=15.6% | Required=34.4% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J7o) | Equity=22.9% | Required=58.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K6o) | Equity=54.0% | Required=34.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (Q5o) | Equity=31.0% | Required=49.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=7 (44) | Equity=26.9% | Required=58.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (84o) | Equity=39.8% | Required=45.3% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (62o) | Equity=33.6% | Required=34.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=6 (T6s) | Equity=32.8% | Required=49.0% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.fold | hand=trips pair=none | Equity=25.5% | Required=42.8% | Action=fold
+Sent action: fold
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

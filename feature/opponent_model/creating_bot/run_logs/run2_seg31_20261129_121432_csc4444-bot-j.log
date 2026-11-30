@@ -1,0 +1,118 @@
+Connecting to ws://127.0.0.1:8765/ws
+Opponent model: on 
+CSC 4444 Team J connected
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: raise 980
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: raise 110
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: call
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: raise 1386
+Action rejected: {'ok': False, 'error': 'Cannot bet or raise against only all-in opponents'}
+Sent action: call
+Sent action: raise 1366
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: raise 65
+Sent action: raise 1346
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: raise 2782
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: raise 20
+Sent action: raise 40
+Sent action: raise 1736
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: raise 65
+Sent action: raise 173
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: call
+Sent action: call
+Sent action: call
+Sent action: raise 1213
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: raise 1527
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: raise 1487
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/hand_log.csv
+Bot stopped

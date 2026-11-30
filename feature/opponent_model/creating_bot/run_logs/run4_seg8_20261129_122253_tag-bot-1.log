@@ -1,0 +1,26 @@
+tag-bot-1 (TAG) connected
+tag-bot-1: raise 60
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: raise 60
+tag-bot-1: raise 84
+tag-bot-1: raise 184
+tag-bot-1: raise 405
+tag-bot-1: raise 60
+tag-bot-1: call
+tag-bot-1: call
+tag-bot-1: raise 1288
+Rejected: Cannot bet or raise against only all-in opponents
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: fold
+tag-bot-1: raise 60
+tag-bot-1: call
+tag-bot-1: raise 425
+tag-bot-1: call
+
+Bot stopped

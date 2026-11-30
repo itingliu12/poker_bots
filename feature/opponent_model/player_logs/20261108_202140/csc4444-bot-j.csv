@@ -1,8 +1,0 @@
-hand_number,hole_cards,hand_group,actual_hand,seq,street,street_seq,player_street_seq,action,amount,target,to_call,pot_before,pot_after,stack_before,stack_after,board,players_left,inferred,big_blind
-1,,,,1,PREFLOP,1,0,fold,0,0,20,50,50,1000,1000,,4,False,20
-2,,,,0,PREFLOP,0,0,fold,0,0,20,30,30,1000,1000,,4,False,20
-3,8C JC,6,high_card,3,PREFLOP,3,0,check,0,20,0,60,60,980,980,,3,False,20
-3,8C JC,6,high_card,5,FLOP,1,0,check,0,0,0,60,60,980,980,10C 2S 4D,3,False,20
-3,8C JC,6,high_card,8,TURN,1,0,check,0,0,0,60,60,980,980,10C 2S 4D KD,3,False,20
-3,8C JC,6,pair,11,RIVER,1,0,check,0,0,0,60,60,980,980,10C 2S 4D KD 8S,3,False,20
-4,,,,2,PREFLOP,2,0,call,10,20,10,70,80,970,960,,4,False,20

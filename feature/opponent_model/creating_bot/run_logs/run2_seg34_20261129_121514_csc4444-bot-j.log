@@ -1,0 +1,59 @@
+Connecting to ws://127.0.0.1:8765/ws
+Opponent model: on 
+CSC 4444 Team J connected
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: raise 80
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: call
+Sent action: check
+Sent action: raise 755
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: call
+Sent action: call
+Sent action: fold
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/hand_log.csv
+Bot stopped

@@ -1,0 +1,25 @@
+lag-bot-1 (LAG) connected
+lag-bot-1: raise 60
+lag-bot-1: check
+lag-bot-1: call
+lag-bot-1: call
+lag-bot-1: fold
+lag-bot-1: fold
+lag-bot-1: check
+lag-bot-1: raise 30
+lag-bot-1: fold
+lag-bot-1: raise 60
+lag-bot-1: raise 97
+lag-bot-1: fold
+lag-bot-1: raise 60
+lag-bot-1: raise 105
+lag-bot-1: check
+lag-bot-1: raise 262
+lag-bot-1: raise 60
+lag-bot-1: raise 260
+lag-bot-1: call
+lag-bot-1: raise 498
+Rejected: Cannot bet or raise against only all-in opponents
+lag-bot-1: raise 60
+
+Bot stopped

@@ -1,0 +1,28 @@
+loose-passive-bot-1 (LOOSE_PASSIVE) connected
+loose-passive-bot-1: call
+loose-passive-bot-1: raise 65
+loose-passive-bot-1: call
+loose-passive-bot-1: raise 260
+loose-passive-bot-1: call
+loose-passive-bot-1: fold
+loose-passive-bot-1: call
+loose-passive-bot-1: call
+loose-passive-bot-1: check
+loose-passive-bot-1: call
+loose-passive-bot-1: raise 170
+loose-passive-bot-1: call
+loose-passive-bot-1: call
+loose-passive-bot-1: raise 561
+loose-passive-bot-1: raise 1284
+Rejected: Cannot bet or raise against only all-in opponents
+loose-passive-bot-1: fold
+loose-passive-bot-1: call
+loose-passive-bot-1: check
+loose-passive-bot-1: check
+loose-passive-bot-1: check
+loose-passive-bot-1: fold
+loose-passive-bot-1: fold
+loose-passive-bot-1: fold
+loose-passive-bot-1: fold
+
+Bot stopped

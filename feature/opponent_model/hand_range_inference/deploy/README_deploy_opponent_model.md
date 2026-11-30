@@ -24,6 +24,43 @@ RANGE_MODEL=shadow python j_poker_bot/bot_client.py
 RANGE_MODEL_PATH=/path/to/range_model.pt   # optional, default is neural_network/checkpoints/
 ```
 
+## Which model: with or without KPIs
+
+`RANGE_MODEL_INPUTS` picks the model; everything downstream (strategy.py,
+bot_client.py, opponent_model.py) is the same for all three.
+
+| value | model |
+|---|---|
+| `auto` (default) | loads both; each hand uses `kpis` if **every** opponent dealt into it has more than 20 finished hands of history, otherwise `base` |
+| `base` | 27 inputs, `neural_network/checkpoints/range_model.pt` |
+| `kpis` | 27 + vpip, pfr, aggression, fold_rate, hands_seen, `neural_network_incl_kpis/checkpoints/range_model_kpis.pt` |
+
+```
+python j_poker_bot/bot_client.py                          # auto
+RANGE_MODEL_INPUTS=base python j_poker_bot/bot_client.py  # force one model
+```
+
+Auto rules (`AUTO_MIN_HANDS = 20` in `live.py`):
+- Decided once at the start of each hand and kept for the whole hand, so a range is never built by two models.
+- "Dealt into the hand" means a seat with chips (stack or bet > 0, or all-in); busted players do not hold the switch back.
+- A hand counts for a player once they acted in it (a big blind whose blind is walked gets no hand).
+- A new opponent sitting down sends the bot back to `base` until they too have more than 20 hands.
+- If the KPI checkpoint will not load, auto runs on `base` alone.
+
+`RANGE_MODEL_PATH` loads one checkpoint instead (no auto); its kind is read
+from the checkpoint. The bot prints its setup and every switch
+(`Range model: hand 24 switches to kpis`). Shadow logs have a `model` column
+saying which model produced each row.
+
+Live KPIs are counted from the hands this bot has watched, finished hands only,
+with the same `extract_game_log` that wrote the training player logs (checked:
+identical to `kpis.kpi_table` on 518 hand/player rows of three recorded runs).
+History starts empty at bot start, like training's `--kpi-scope run`, so the
+KPIs need about 20-50 hands before they help (see the sensitivity table in
+`neural_network_incl_kpis/README.md`). The deployed checkpoint was trained with
+`--kpi-scope all`. Against opponents it never trained on, the KPI model scored
+worse than the base model in leave-one-player-out tests.
+
 ## Where it is wired in
 
 - `j_poker_bot/opponent_model.py` imports `LiveRangeTracker` from here. `OpponentTracker`

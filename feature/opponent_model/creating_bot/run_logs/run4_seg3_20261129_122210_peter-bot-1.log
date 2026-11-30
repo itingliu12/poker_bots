@@ -1,0 +1,41 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=3 (A4s) | Equity=30.6% | Required=53.0% | Action=raise 50
+Sent action: raise 50
+Phase=FLOP | Rule=FlopStrategy.check | hand=pair pair=board_pair | Equity=57.3% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.check | hand=pair pair=board_pair | Equity=44.5% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.check | hand=trips pair=none | Equity=55.1% | Required=0.0% | Action=check
+Sent action: check
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (82s) | Equity=15.4% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (75o) | Equity=13.0% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (52o) | Equity=34.1% | Required=36.1% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K8o) | Equity=55.7% | Required=34.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J2o) | Equity=26.6% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=4 (A4o) | Equity=27.5% | Required=53.0% | Action=raise 50
+Sent action: raise 50
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=4 (A4o) | Equity=36.9% | Required=25.7% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.call | hand=high_card pair=none | Equity=24.7% | Required=22.0% | Action=call
+Sent action: call
+Phase=TURN | Rule=TurnStrategy.check | hand=high_card pair=none | Equity=19.2% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.check | hand=high_card pair=none | Equity=9.8% | Required=0.0% | Action=check
+Sent action: check
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J4o) | Equity=15.1% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=1 (QQ) | Equity=80.1% | Required=47.1% | Action=raise 180
+Sent action: raise 180
+Phase=FLOP | Rule=FlopStrategy.raise | hand=pair pair=overpair | Equity=81.0% | Required=0.0% | Action=raise 185
+Sent action: raise 185
+Phase=TURN | Rule=TurnStrategy.raise | hand=pair pair=pocket_pair_below_board | Equity=77.6% | Required=0.0% | Action=raise 313
+Sent action: raise 313
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

@@ -16,17 +16,31 @@ Environment:
                        Shadow changes nothing about how the bot plays; "on" also
                        lets the bot's strategy read the ranges (see
                        j_poker_bot/opponent_model.py).
-    RANGE_MODEL_PATH   checkpoint to load (default: the trained model in
-                       neural_network/checkpoints/)
+    RANGE_MODEL_INPUTS "auto" (default), "base" or "kpis": which trained model
+                       reads opponents' actions. base is neural_network/ (27
+                       inputs); kpis is neural_network_incl_kpis/ (the same
+                       plus the player's running vpip, pfr, aggression,
+                       fold_rate, hands_seen). auto loads both and picks one
+                       per hand, at its start: kpis once EVERY opponent dealt
+                       into the hand has more than AUTO_MIN_HANDS finished
+                       hands of history, base otherwise.
+    RANGE_MODEL_PATH   one checkpoint to load (no auto); overrides
+                       RANGE_MODEL_INPUTS. Its kind is read from the checkpoint.
+
+With the KPI model, each opponent's KPIs are counted live from the hands this
+bot has watched, finished hands only (as in training: never the current hand),
+with the same extract_game_log that wrote the training player logs. History
+starts empty when the bot starts, i.e. like training's --kpi-scope run.
 """
 
 import csv
 import os
+from collections import defaultdict
 import time
 from datetime import datetime
 from pathlib import Path
 
-from feature.opponent_model.extract_game_log import build_action
+from feature.opponent_model.extract_game_log import build_action, extract_game_log
 from feature.opponent_model.extract_player_stats import ACTIONS
 from feature.opponent_model.hand_range_inference.bayesian.tracker import (
     ActionEvent,
@@ -36,28 +50,41 @@ from feature.opponent_model.hand_range_inference.bayesian.tracker import (
 from feature.opponent_model.hand_range_inference.neural_network.train import DEFAULT_CHECKPOINT
 
 LOG_DIR = Path(__file__).resolve().parent / "logs"
-LOG_FIELDS = ["hand_number", "seq", "player", "street", "action", "ms"] + [f"g{g}" for g in range(1, 11)]
+INPUTS = ("auto", "base", "kpis")
+# auto: the KPI model plays a hand only if every opponent in it has MORE than
+# this many finished hands (a hand counts once the player acted in it)
+AUTO_MIN_HANDS = 20
+LOG_FIELDS = ["hand_number", "seq", "player", "street", "action", "ms"] + [f"g{g}" for g in range(1, 11)] + ["model"]
 
 
 class LiveRangeTracker:
-    def __init__(self, our_id, likelihood=None, checkpoint=None, log_dir=None):
+    def __init__(self, our_id, likelihood=None, checkpoint=None, log_dir=None, kpi_likelihood=None):
         """
         our_id: our player id (our own actions are not tracked, and our hole
         cards are excluded from every opponent's range). likelihood: an object
-        like ModelLikelihood; by default one is loaded from the checkpoint.
+        like ModelLikelihood (one with a `kpis` attribute counts as a KPI
+        model); kpi_likelihood: a KPI model next to it, which makes this auto.
+        By default the models are loaded as RANGE_MODEL_INPUTS says.
         log_dir: where to write the shadow log (None writes nothing).
         """
         self.our_id = our_id
         self.mode = "shadow"
         self.enabled = False
-        if likelihood is None:
-            path = Path(checkpoint or os.getenv("RANGE_MODEL_PATH") or DEFAULT_CHECKPOINT)
+        self.base = None   # likelihood of the base model, if loaded
+        self.kpis = None   # LiveKpis (KPI history + KPI model), if loaded
+        if likelihood is None and kpi_likelihood is None:
             try:
-                likelihood, _ = ModelLikelihood.from_checkpoint(path)
+                self._load(checkpoint or os.getenv("RANGE_MODEL_PATH"))
             except Exception as exc:  # no model must never stop the bot from playing
-                print(f"Range model disabled, could not load {path}: {exc}")
+                print(f"Range model disabled, could not load it: {exc}")
                 return
-        self.likelihood = likelihood
+        else:
+            if hasattr(likelihood, "kpis"):
+                likelihood, kpi_likelihood = None, likelihood
+            self.base = likelihood
+            self.kpis = LiveKpis(kpi_likelihood) if kpi_likelihood is not None else None
+        self.auto = self.base is not None and self.kpis is not None
+        self.likelihood = self.base if self.base is not None else self.kpis.likelihood
         self.enabled = True
         self.log_dir = Path(log_dir) if log_dir else None
         self.log_path = None
@@ -68,6 +95,59 @@ class LiveRangeTracker:
         self._hand = None
         self._seq = 0
         self._ranges = None
+
+    def _load(self, path):
+        if path:
+            likelihood, ckpt = load_likelihood(Path(path))
+            if "kpis" in ckpt["features"]:
+                self.kpis = LiveKpis(likelihood, ckpt["features"]["kpis"].get("window"))
+            else:
+                self.base = likelihood
+            print(f"Range model: {Path(path).name} ({self.inputs} inputs)")
+            return
+        inputs = os.getenv("RANGE_MODEL_INPUTS", "auto").lower()
+        if inputs not in INPUTS:
+            raise ValueError(f"RANGE_MODEL_INPUTS must be one of {INPUTS}, not {inputs!r}")
+        if inputs in ("auto", "base"):
+            self.base, _ = ModelLikelihood.from_checkpoint(DEFAULT_CHECKPOINT)
+        if inputs in ("auto", "kpis"):
+            from feature.opponent_model.hand_range_inference.neural_network_incl_kpis.train import (
+                DEFAULT_CHECKPOINT as KPI_CHECKPOINT,
+            )
+            try:
+                likelihood, ckpt = load_likelihood(KPI_CHECKPOINT)
+                self.kpis = LiveKpis(likelihood, ckpt["features"]["kpis"].get("window"))
+            except Exception as exc:
+                if inputs == "kpis":
+                    raise
+                print("KPI model unavailable, using the base model only:", exc)
+        print(f"Range model: {self.inputs} inputs"
+              + (f" (kpis once every opponent has > {AUTO_MIN_HANDS} hands)" if self.inputs == "auto" else ""))
+
+    @property
+    def inputs(self):
+        """auto, base or kpis: what this tracker was set up with."""
+        if self.base is not None and self.kpis is not None:
+            return "auto"
+        return "kpis" if self.kpis is not None else "base"
+
+    @property
+    def active(self):
+        """base or kpis: the model reading actions in the current hand."""
+        return "kpis" if self.kpis is not None and self.likelihood is self.kpis.likelihood else "base"
+
+    def _choose_model(self, state):
+        """auto: at the start of a hand, kpis if every opponent in it has more
+        than AUTO_MIN_HANDS finished hands, else base. Fixed for the hand."""
+        if not self.auto:
+            return
+        opponents = [p["id"] for p in state["players"] if p["id"] != self.our_id
+                     and (p["stack"] > 0 or p["bet"] > 0 or p.get("all_in"))]
+        ready = bool(opponents) and all(self.kpis.hands(p) > AUTO_MIN_HANDS for p in opponents)
+        before = self.active
+        self.likelihood = self.kpis.likelihood if ready else self.base
+        if self.active != before:
+            print(f"Range model: hand {state['hand_number']} switches to {self.active}")
 
     @classmethod
     def from_env(cls, our_id):
@@ -121,6 +201,8 @@ class LiveRangeTracker:
     def _update(self, state):
         if self._hand is not None and state["hand_number"] < self._hand:
             return {}  # Ignore replayed older hands rather than importing future knowledge.
+        if self.kpis is not None:
+            self.kpis.record(state)
         # Back-to-back identical broadcasts carry no new action (same rule as
         # extract_game_log.iter_unique_states)
         key = (
@@ -135,6 +217,7 @@ class LiveRangeTracker:
 
         if state["hand_number"] != self._hand:
             self._hand, self._seq, self._ranges = state["hand_number"], 0, None
+            self._choose_model(state)
         action = state["last_action"] or {}
         if action.get("type") not in ACTIONS or prev is None or prev["hand_number"] != self._hand:
             self._public_board(state)
@@ -178,9 +261,71 @@ class LiveRangeTracker:
             return
         if self.log_path is None:
             self.log_dir.mkdir(parents=True, exist_ok=True)
-            self.log_path = self.log_dir / f"range_shadow_{datetime.now():%Y%m%d_%H%M%S}.csv"
+            tag = "" if self.inputs == "base" else f"_{self.inputs}"
+            self.log_path = self.log_dir / f"range_shadow{tag}_{datetime.now():%Y%m%d_%H%M%S}.csv"
             with open(self.log_path, "w", newline="") as f:
                 csv.writer(f).writerow(LOG_FIELDS)
         row = [self._hand, a["seq"], a["player"], a["street"], a["action"], f"{self.last_ms:.1f}"]
         with open(self.log_path, "a", newline="") as f:
-            csv.writer(f).writerow(row + [f"{probs[g]:.4f}" for g in range(1, 11)])
+            csv.writer(f).writerow(row + [f"{probs[g]:.4f}" for g in range(1, 11)] + [self.active])
+
+
+def load_likelihood(path):
+    """(likelihood, checkpoint) for either model, told apart by its feature spec."""
+    import torch
+    features = torch.load(path, weights_only=True)["features"]
+    if "kpis" in features:
+        from feature.opponent_model.hand_range_inference.neural_network_incl_kpis.model import (
+            KpiModelLikelihood,
+        )
+        return KpiModelLikelihood.from_checkpoint(path)
+    return ModelLikelihood.from_checkpoint(path)
+
+
+class LiveKpis:
+    """
+    Running KPIs for the KPI model, from finished hands only. Buffers the
+    current hand's broadcasts; when the next hand starts, rebuilds the finished
+    hand's actions with extract_game_log (including the inferred hand-ending
+    action, as the training player logs do), adds them to each player's
+    history, and gives the likelihood every player's KPIs for the new hand.
+    """
+
+    def __init__(self, likelihood, window=None):
+        from feature.opponent_model.hand_range_inference.neural_network_incl_kpis.kpis import PlayerHistory
+        self.likelihood = likelihood
+        self.window = window
+        self.history = defaultdict(PlayerHistory)
+        self._hand = None
+        self._states = []
+
+    def record(self, state):
+        if state["hand_number"] != self._hand:
+            self._finish_hand()
+            self._hand, self._states = state["hand_number"], []
+            self.likelihood.kpis = {(self._hand, p): h.vector(self.window) for p, h in self.history.items()}
+        self._states.append(state)
+
+    def hands(self, player):
+        """Finished hands this player has acted in."""
+        history = self.history.get(player)
+        return len(history.totals) - 1 if history else 0
+
+    def vector(self, player):
+        """The KPIs the model sees for this player in the current hand."""
+        return self.likelihood.kpis.get((self._hand, player))
+
+    def _finish_hand(self):
+        if not self._states:
+            return
+        try:
+            hands = extract_game_log(self._states)
+        except Exception as exc:  # a parsing quirk costs one hand of history, never a turn
+            print("KPI history skipped a hand:", exc)
+            return
+        by_player = defaultdict(list)
+        for hand in hands:
+            for a in hand["actions"]:
+                by_player[a["player"]].append((a["street"], a["action"], float(a["amount"] or 0)))
+        for player, actions in by_player.items():
+            self.history[player].add_hand(actions)

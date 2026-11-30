@@ -50,6 +50,9 @@ from feature.opponent_model.extract_player_stats import HAND_GROUPS  # noqa: E40
 # ==================================================================
 BASE_MARGIN = 0.05  # safety margin for sampling uncertainty
 MIN_HANDS = 10  # hands observed before we trust a player's stats
+# Equity is measured against random hands, but big bets come from strong
+# ranges: add this much margin per pot-sized bet we have to call
+BET_SIZE_MARGIN = 0.12
 
 
 def _trusted(stats):
@@ -68,6 +71,12 @@ def call_margin(bettor_stats):
     if bettor_stats and "range_margin" in bettor_stats:
         margin += bettor_stats["range_margin"]
     return max(0.0, margin)
+
+
+def bet_size_margin(to_call, pot):
+    """Extra equity to call a big bet: BET_SIZE_MARGIN per pot-sized bet, where
+    `pot` already holds the bet we face. A shove into a small pot costs ~+0.12."""
+    return BET_SIZE_MARGIN * min(1.0, to_call / pot) if pot else 0.0
 
 
 def field_fold_rate(opponents, opponent_stats):
@@ -115,12 +124,18 @@ def build_context(state, player_id, opponent_stats=None, simulations=200):
         "min_target": current_bet + state.get("minimum_raise", big_blind),
         "max_target": me["bet"] + me["stack"],  # raising to this is all-in
         "fold_rate": field_fold_rate(opponents, opponent_stats),
+        # The server refuses a raise when every opponent left is all-in
+        "can_raise": any(not p["all_in"] and p["stack"] > 0 for p in opponents),
+        # We already bet or raised this round (preflop the blind does not count)
+        "we_raised": me["bet"] > (big_blind if phase == "PREFLOP" else 0),
     }
 
     # Who we are calling: the opponent with the highest bet this round
     bettor = max(opponents, key=lambda p: p["bet"]) if opponents else None
     ctx["bettor_stats"] = opponent_stats.get(bettor["id"]) if bettor else None
-    ctx["margin"] = call_margin(ctx["bettor_stats"]) if to_call else 0.0
+    ctx["margin"] = (
+        call_margin(ctx["bettor_stats"]) + bet_size_margin(to_call, pot) if to_call else 0.0
+    )
 
     # Hand strength from feature.evaluate_hand
     ctx["equity"] = estimate_equity(
@@ -146,8 +161,8 @@ def priced_in(ctx, bonus=0.0):
 
 def raise_to(ctx, target):
     """A legal raise to `target`, clamped to [min raise, all-in]. Calls when
-    there is no room to raise."""
-    if ctx["max_target"] <= ctx["current_bet"]:
+    there is no room to raise or nobody left who could call it."""
+    if ctx["max_target"] <= ctx["current_bet"] or not ctx["can_raise"]:
         return ("call", 0) if ctx["to_call"] else ("check", 0)
     target = max(ctx["min_target"], int(target))
     return "raise", min(target, ctx["max_target"])
@@ -204,8 +219,10 @@ class PreflopStrategy(StreetStrategy):
         raise  groups 1-2 to 3 BB; groups 3-4 to 2.5 BB with <= 3 opponents
         call   groups 5-6 (limp / complete the blind)
     Facing a raise:
-        raise  group 1 re-raises to 3x the bet
-        call   groups 2-4 when the price is right (equity vs pot odds + margin)
+        raise  AA-QQ / AK re-raise to 3x the bet, once; after that only AA-KK
+               keep re-raising (so medium hands never escalate to all-in)
+        call   groups 1-4 when the price is right (equity vs pot odds + margin,
+               and the margin grows with the size of the bet)
     Otherwise check if free, else fold.
     """
 
@@ -213,7 +230,9 @@ class PreflopStrategy(StreetStrategy):
     OPEN_RAISE_BB = 3.0  # groups 1-2
     LIGHT_OPEN_BB = 2.5  # groups 3-4
     LIGHT_OPEN_MAX_OPPONENTS = 3
-    RERAISE_MULTIPLE = 3.0  # group 1 vs a raise
+    RERAISE_MULTIPLE = 3.0  # vs a raise
+    RERAISE_HANDS = frozenset({"AA", "KK", "QQ", "AKs", "AKo"})  # re-raise once
+    RERAISE_AGAIN_HANDS = frozenset({"AA", "KK"})  # keep re-raising after we already raised
     LIMP_MAX_GROUP = 6
     DEFEND_MAX_GROUP = 4
 
@@ -223,7 +242,10 @@ class PreflopStrategy(StreetStrategy):
     def raise_rule(self, ctx):
         group, bb = ctx["group"], ctx["big_blind"]
         if self.facing_raise(ctx):
-            return raise_to(ctx, self.RERAISE_MULTIPLE * ctx["current_bet"]) if group == 1 else None
+            allowed = self.RERAISE_AGAIN_HANDS if ctx["we_raised"] else self.RERAISE_HANDS
+            if ctx["preflop_class"] in allowed:
+                return raise_to(ctx, self.RERAISE_MULTIPLE * ctx["current_bet"])
+            return None
         if group <= 2:
             return raise_to(ctx, self.OPEN_RAISE_BB * bb)
         if group <= 4 and ctx["n_opponents"] <= self.LIGHT_OPEN_MAX_OPPONENTS:
@@ -248,6 +270,8 @@ class FlopStrategy(StreetStrategy):
         raise  equity >= VALUE_EQUITY (scaled down per extra opponent): bet half pot
                or semi-bluff a flush draw when checked to and the field folds
                >= BLUFF_FOLD_RATE
+               facing a bet the bar is RAISE_EXTRA higher; once we have bet or
+               raised this street, only RERAISE_EQUITY hands raise again
         call   equity + DRAW_BONUS (draws only) beats pot odds + margin
     Otherwise check if free, else fold.
     """
@@ -255,6 +279,8 @@ class FlopStrategy(StreetStrategy):
     street = "FLOP"
     simulations = 300
     VALUE_EQUITY = 0.65  # heads-up; lower with more opponents
+    RAISE_EXTRA = 0.10  # extra equity to raise a bet instead of calling it
+    RERAISE_EQUITY = 0.90  # raise again after we bet/raised: near-nut hands only
     BET_FRACTION = 0.50  # of the pot
     DRAW_BONUS = 0.06  # implied-odds credit for a flush draw
     BLUFF_FOLD_RATE = 0.45  # semi-bluff when the field folds this often
@@ -262,7 +288,12 @@ class FlopStrategy(StreetStrategy):
 
     def value_threshold(self, ctx):
         # More opponents spread equity thinner, so the bar drops with field size
-        return self.VALUE_EQUITY / (1 + 0.25 * (ctx["n_opponents"] - 1))
+        bar = self.VALUE_EQUITY / (1 + 0.25 * (ctx["n_opponents"] - 1))
+        if ctx["to_call"] == 0:
+            return bar  # first bet of the street
+        if ctx["we_raised"]:
+            return self.RERAISE_EQUITY  # they raised our bet
+        return min(bar + self.RAISE_EXTRA, self.RERAISE_EQUITY)
 
     def can_semi_bluff(self, ctx):
         return (
