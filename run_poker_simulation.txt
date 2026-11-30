@@ -20,5 +20,5 @@ python bot_client.py
 # Terminal 4
 Run your Raise bot 
 source .venv/bin/activate
-python feature/opponent_model/raise_bot.py raise-bot-1
+python feature/opponent_model/creating_bot/raise_bot.py raise-bot-1
 

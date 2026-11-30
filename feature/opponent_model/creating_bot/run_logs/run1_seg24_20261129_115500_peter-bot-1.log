@@ -1,0 +1,33 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J9o) | Equity=27.6% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=9 (65o) | Equity=39.9% | Required=50.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J9o) | Equity=53.8% | Required=34.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=4 (A7o) | Equity=39.6% | Required=53.0% | Action=raise 50
+Sent action: raise 50
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=3 (K9s) | Equity=32.4% | Required=53.0% | Action=raise 50
+Sent action: raise 50
+Phase=FLOP | Rule=FlopStrategy.check | hand=high_card pair=none | Equity=50.2% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.check | hand=pair pair=board_pair | Equity=52.5% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.check | hand=pair pair=board_pair | Equity=47.3% | Required=0.0% | Action=check
+Sent action: check
+Phase=PREFLOP | Rule=PreflopStrategy.check | group=10 (Q5o) | Equity=51.5% | Required=0.0% | Action=check
+Sent action: check
+Phase=FLOP | Rule=FlopStrategy.call | hand=pair pair=board_pair | Equity=48.3% | Required=29.4% | Action=call
+Sent action: call
+Phase=TURN | Rule=TurnStrategy.check | hand=pair pair=board_pair | Equity=47.9% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.fold | hand=pair pair=board_pair | Equity=30.2% | Required=34.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (82o) | Equity=37.4% | Required=34.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (83o) | Equity=23.0% | Required=53.0% | Action=fold
+Sent action: fold
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

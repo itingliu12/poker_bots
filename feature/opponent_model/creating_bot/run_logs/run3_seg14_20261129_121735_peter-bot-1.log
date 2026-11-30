@@ -1,0 +1,79 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=7 (44) | Equity=26.9% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K2o) | Equity=21.9% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (T5o) | Equity=14.9% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.check | group=10 (75o) | Equity=27.0% | Required=0.0% | Action=check
+Sent action: check
+Phase=FLOP | Rule=FlopStrategy.check | hand=high_card pair=none | Equity=9.2% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.check | hand=high_card pair=none | Equity=5.3% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.check | hand=pair pair=board_pair | Equity=2.3% | Required=0.0% | Action=check
+Sent action: check
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K3o) | Equity=33.0% | Required=24.1% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=2 (KQo) | Equity=43.8% | Required=53.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (J5o) | Equity=20.8% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=3 (Q9s) | Equity=26.8% | Required=53.0% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.check | hand=pair pair=board_pair | Equity=25.2% | Required=0.0% | Action=check
+Sent action: check
+Phase=FLOP | Rule=FlopStrategy.call | hand=pair pair=board_pair | Equity=42.3% | Required=36.7% | Action=call
+Sent action: call
+Phase=TURN | Rule=TurnStrategy.check | hand=pair pair=board_pair | Equity=49.5% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.call | hand=pair pair=board_pair | Equity=49.5% | Required=39.9% | Action=call
+Sent action: call
+Phase=RIVER | Rule=RiverStrategy.check | hand=pair pair=board_pair | Equity=34.2% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.fold | hand=pair pair=board_pair | Equity=34.2% | Required=35.3% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.check | group=10 (Q7o) | Equity=33.2% | Required=0.0% | Action=check
+Sent action: check
+Phase=FLOP | Rule=FlopStrategy.check | hand=pair pair=bottom_pair | Equity=33.7% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.check | hand=pair pair=middle_pair | Equity=37.5% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.check | hand=two_pair pair=none | Equity=42.1% | Required=0.0% | Action=check
+Sent action: check
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (T7o) | Equity=31.8% | Required=24.1% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=2 (QJo) | Equity=41.4% | Required=49.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=1 (KK) | Equity=57.9% | Required=58.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=1 (AA) | Equity=56.3% | Required=53.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=1 (AA) | Equity=73.2% | Required=36.8% | Action=raise 540
+Sent action: raise 540
+Phase=FLOP | Rule=FlopStrategy.raise | hand=two_pair pair=none | Equity=85.8% | Required=0.0% | Action=raise 425
+Sent action: raise 425
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=6 (J7s) | Equity=51.2% | Required=39.0% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.raise | hand=high_card pair=none | Equity=58.5% | Required=0.0% | Action=raise 20
+Sent action: raise 20
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (62o) | Equity=21.1% | Required=53.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (62o) | Equity=15.0% | Required=58.0% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.check | group=10 (62s) | Equity=37.6% | Required=0.0% | Action=check
+Sent action: check
+Phase=FLOP | Rule=FlopStrategy.check | hand=high_card pair=none | Equity=19.0% | Required=0.0% | Action=check
+Sent action: check
+Phase=TURN | Rule=TurnStrategy.check | hand=high_card pair=none | Equity=16.7% | Required=0.0% | Action=check
+Sent action: check
+Phase=RIVER | Rule=RiverStrategy.fold | hand=high_card pair=none | Equity=4.7% | Required=74.8% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (K7o) | Equity=36.3% | Required=29.1% | Action=fold
+Sent action: fold
+Phase=PREFLOP | Rule=PreflopStrategy.fold | group=10 (42o) | Equity=20.4% | Required=49.0% | Action=fold
+Sent action: fold
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

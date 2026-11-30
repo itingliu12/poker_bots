@@ -87,10 +87,10 @@ class RandomBot(Strategy):
         return self.rng.choice(options)
 
 
-@register("raise_bot", "Teammate raise bot (feature/opponent_model/raise_bot.py).")
+@register("raise_bot", "Teammate raise bot (feature/opponent_model/creating_bot/raise_bot.py).")
 class RaiseBot(Strategy):
     def __init__(self, raise_chance=0.5):
-        from feature.opponent_model import raise_bot
+        from feature.opponent_model.creating_bot import raise_bot
         self._choose = raise_bot.choose_action
         self.raise_chance = raise_chance
 

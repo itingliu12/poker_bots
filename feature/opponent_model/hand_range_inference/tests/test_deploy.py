@@ -26,7 +26,7 @@ def state(hand, action, bets, our_cards=("AS", "AH"), pot=30, phase="PREFLOP", b
         for pid, bet in bets.items()
     ]
     return {"hand_number": hand, "phase": phase, "pot": pot, "current_turn": None,
-            "last_action": action, "players": players, "big_blind": 20,
+            "last_action": action, "players": players, "small_blind": 10, "big_blind": 20,
             "community_cards": [card(c) for c in board]}
 
 
@@ -80,6 +80,90 @@ class Live(unittest.TestCase):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("RANGE_MODEL", None)
             self.assertIsNone(LiveRangeTracker.from_env("us"))
+
+
+class KpiInputs(unittest.TestCase):
+    """RANGE_MODEL_INPUTS=kpis: the KPI model gets KPIs from finished hands only."""
+
+    def likelihood(self):
+        like = lambda holdings, groups, board, event: torch.ones(len(holdings), dtype=torch.float64)
+        holder = type("L", (), {"kpis": {}, "__call__": lambda self, *a: like(*a)})()
+        return holder
+
+    def play_hand(self, live, n):
+        live.update(state(n, {"type": "deal", "dealer": "us", "small_blind": "a", "big_blind": "b"},
+                          {"a": 10, "b": 20, "us": 0}))
+        raised = state(n, {"type": "raise", "player": "a", "amount": 50, "target": 60},
+                       {"a": 60, "b": 20, "us": 0}, pot=80)
+        raised["current_turn"] = "b"
+        prev = state(n, {"type": "deal", "dealer": "us", "small_blind": "a", "big_blind": "b"},
+                     {"a": 10, "b": 20, "us": 0})
+        prev["current_turn"] = "a"
+        live.update(prev)
+        live.update(raised)
+
+    def test_kpis_count_earlier_hands_only(self):
+        live = LiveRangeTracker("us", likelihood=self.likelihood())
+        self.assertEqual(live.inputs, "kpis")
+        self.play_hand(live, 1)
+        self.assertIsNone(live.kpis.vector("a"))  # nothing known during hand 1
+        self.play_hand(live, 2)
+        vpip, pfr, aggression, fold_rate, hands_seen = live.kpis.vector("a")
+        self.assertEqual((vpip, pfr, aggression, fold_rate), (1.0, 1.0, 1.0, 0.0))
+        self.assertAlmostEqual(hands_seen, 1 / 200)
+
+    def test_base_model_has_no_kpis(self):
+        self.assertEqual(LiveRangeTracker("us", likelihood=ONES).inputs, "base")
+
+    def test_inputs_env_loads_the_models(self):
+        for inputs in ("auto", "base", "kpis"):
+            with mock.patch.dict(os.environ, {"RANGE_MODEL_INPUTS": inputs}):
+                os.environ.pop("RANGE_MODEL_PATH", None)
+                self.assertEqual(LiveRangeTracker("us").inputs, inputs)
+        with mock.patch.dict(os.environ, {}):
+            os.environ.pop("RANGE_MODEL_INPUTS", None)
+            os.environ.pop("RANGE_MODEL_PATH", None)
+            self.assertEqual(LiveRangeTracker("us").inputs, "auto")  # the default
+        with mock.patch.dict(os.environ, {"RANGE_MODEL_INPUTS": "nope"}):
+            live = LiveRangeTracker("us")  # a bad setting disables, never crashes
+            self.assertFalse(live.enabled)
+
+    def test_auto_switches_once_every_opponent_has_more_than_20_hands(self):
+        from feature.opponent_model.hand_range_inference.deploy.live import AUTO_MIN_HANDS
+        live = LiveRangeTracker("us", likelihood=ONES, kpi_likelihood=self.likelihood())
+        self.assertEqual(live.inputs, "auto")
+        # in play_hand only "a" acts; "b" (the big blind) never does, so it has no history
+        for n in range(1, AUTO_MIN_HANDS + 3):
+            self.play_hand(live, n)
+            self.assertEqual(live.active, "base")
+        # once b sits out (no chips), every opponent left has > 20 hands
+        sat_out = state(AUTO_MIN_HANDS + 3, {"type": "deal"}, {"a": 10, "b": 0, "us": 20})
+        next(p for p in sat_out["players"] if p["id"] == "b")["stack"] = 0
+        live.update(sat_out)
+        self.assertEqual(live.kpis.hands("a"), AUTO_MIN_HANDS + 2)
+        self.assertEqual(live.active, "kpis")
+
+    def test_auto_waits_for_more_than_20(self):
+        from feature.opponent_model.hand_range_inference.deploy.live import AUTO_MIN_HANDS
+        live = LiveRangeTracker("us", likelihood=ONES, kpi_likelihood=self.likelihood())
+        for n in range(1, AUTO_MIN_HANDS + 2):
+            self.play_hand_heads_up(live, n)
+        # hand 21 started with exactly 20 finished hands of "a": not yet
+        self.assertEqual(live.kpis.hands("a"), AUTO_MIN_HANDS)
+        self.assertEqual(live.active, "base")
+        self.play_hand_heads_up(live, AUTO_MIN_HANDS + 2)
+        self.assertEqual(live.kpis.hands("a"), AUTO_MIN_HANDS + 1)  # 21 finished: kpis
+        self.assertEqual(live.active, "kpis")
+
+    def play_hand_heads_up(self, live, n):
+        deal = state(n, {"type": "deal", "dealer": "us", "small_blind": "a", "big_blind": "us"},
+                     {"a": 10, "us": 20})
+        deal["current_turn"] = "a"
+        live.update(deal)
+        raised = state(n, {"type": "raise", "player": "a", "amount": 50, "target": 60},
+                       {"a": 60, "us": 20}, pot=80)
+        raised["current_turn"] = "us"
+        live.update(raised)
 
 
 class Strategy(unittest.TestCase):

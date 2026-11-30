@@ -1,0 +1,13 @@
+Connecting to ws://127.0.0.1:8765/ws as peter-bot-1
+Opponent model: on 
+Peter Bot 1 connected
+Phase=PREFLOP | Rule=PreflopStrategy.raise | group=2 (JTo) | Equity=25.7% | Required=53.0% | Action=raise 60
+Sent action: raise 60
+Phase=PREFLOP | Rule=PreflopStrategy.call | group=2 (JTo) | Equity=55.4% | Required=42.1% | Action=call
+Sent action: call
+Phase=FLOP | Rule=FlopStrategy.call | hand=high_card pair=none | Equity=52.0% | Required=40.1% | Action=call
+Sent action: call
+Phase=TURN | Rule=TurnStrategy.call | hand=pair pair=middle_pair | Equity=71.6% | Required=35.8% | Action=call
+Sent action: call
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/peter-bot-1/hand_log.csv
+Bot stopped

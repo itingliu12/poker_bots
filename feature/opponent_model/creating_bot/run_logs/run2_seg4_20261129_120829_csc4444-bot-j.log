@@ -1,0 +1,157 @@
+Connecting to ws://127.0.0.1:8765/ws
+Opponent model: on 
+CSC 4444 Team J connected
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: raise 80
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: raise 822
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: raise 65
+Sent action: raise 130
+Sent action: call
+Sent action: raise 383
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: raise 24
+Sent action: raise 178
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: raise 143
+Sent action: raise 75
+Sent action: fold
+Sent action: call
+Sent action: raise 84
+Sent action: raise 608
+Sent action: fold
+Sent action: fold
+Sent action: raise 80
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: call
+Sent action: call
+Sent action: check
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: call
+Sent action: raise 110
+Sent action: call
+Sent action: raise 751
+Sent action: fold
+Sent action: fold
+Sent action: fold
+Sent action: raise 120
+Sent action: raise 52
+Sent action: call
+Sent action: fold
+Sent action: call
+Sent action: call
+Sent action: call
+Sent action: call
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: raise 83
+Sent action: fold
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: raise 20
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: call
+Sent action: raise 173
+Sent action: fold
+Sent action: call
+Sent action: fold
+Sent action: call
+Sent action: call
+Sent action: check
+Sent action: check
+Sent action: check
+Sent action: fold
+Sent action: raise 80
+Sent action: fold
+Sent action: fold
+Sent action: check
+Sent action: fold
+Opponent log saved: /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/action_log.csv /Users/peterliu/Desktop/File Sharing/Python/Python_Project/CSC 4444 Artifical Intelligence/poker_bots/feature/evaluation/output/hand_log.csv
+Bot stopped

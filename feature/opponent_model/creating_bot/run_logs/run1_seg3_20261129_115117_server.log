@@ -1,0 +1,23 @@
+INFO:     Started server process [59983]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8765 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64689 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64690 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64691 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64692 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64693 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64694 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64695 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64696 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [59983]

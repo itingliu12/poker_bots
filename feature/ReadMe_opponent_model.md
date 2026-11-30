@@ -46,10 +46,11 @@ poker server ──► record_raw_log.py ──► raw_logs/raw_log_<time>.csv  
 | File | Purpose |
 |---|---|
 | `record_raw_log.py` | Watches the server as an observer and saves every broadcast. Also run by the bot while it plays (`RECORD_RAW_LOG`). Observers never see hole cards before showdown. |
+| `record_hole_cards.py` | Saves a bot's own hole cards every hand, folds included, to `hole_card_logs/`. Observers only see cards at showdown, so this is the only source of cards for folded hands. Used by the bots in `creating_bot/`; `extract_player_stats.py` merges the cards in. |
 | `extract_game_log.py` | Rebuilds each hand from the broadcasts: blinds, every action with the state before it, board, showdown cards, payouts. `build_action` builds one action record and is reused live. |
 | `write_game_log_csv.py` | Writes the hands as flat CSVs: one row per action in `game_log/`. |
 | `extract_player_stats.py` | Computes the KPIs per player and writes `player_logs/<run>/`. |
-| `raise_bot.py` | A test opponent that raises at random, to generate raise data. |
+| `creating_bot/raise_bot.py` | A test opponent that raises at random, to generate raise data. |
 | `poker_hand_groups.json` | The 169 starting hands in 10 groups, 1 (strongest) to 10 (weakest). |
 
 ### KPIs (`extract_player_stats.py`)
@@ -65,6 +66,8 @@ python -m feature.opponent_model.write_game_log_csv          # all raw logs -> g
 ### Output folders
 
 - `raw_logs/` one CSV per run, every message.
+- `hole_card_logs/` one CSV per bot per session: `received_at, hand_number, player, hole_cards`.
+  A row is matched to a raw log by hand number and by time (written while that raw log was recording).
 - `game_log/` one CSV per run, one row per action.
   - `seq`: the action's position in the hand, counting every player's actions from 0.
   - `street_seq`: its position within the street, restarting at 0 on each new street.
@@ -75,7 +78,7 @@ python -m feature.opponent_model.write_game_log_csv          # all raw logs -> g
   - All three columns are also in each `player_logs/<run>/<player>.csv`. Blinds are not actions and have none of them.
 - `player_logs/<run>/`
   - `kpis.csv`: one row per player, full-run aggregates.
-  - `<player>.csv`: every action that player took, with `hole_cards` and `hand_group` (known only at showdown), `actual_hand` (made hand at that moment), and `big_blind`.
+  - `<player>.csv`: every action that player took, with `hole_cards` and `hand_group` (known at showdown, and on every hand for a bot that logs its own cards in `hole_card_logs/`), `actual_hand` (made hand at that moment), and `big_blind`.
 
 ## hand_range_inference/
 
