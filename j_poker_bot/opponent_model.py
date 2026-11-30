@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from feature.opponent_model.extract_game_log import (  # noqa: E402
+    HandNumbering,
     extract_actions,
     extract_actions_by_player,
     extract_game_log,
@@ -66,6 +67,9 @@ class OpponentTracker:
         self._cache = ({}, 0)
         self._profile_hand = None
         self._historical_stats = {}
+        # Hands keep counting across the server's match restarts (hand_number
+        # starts again at 1 every max_hands hands; player ids stay the same)
+        self.numbering = HandNumbering()
         # Main's predictor is the sole range model used by this branch.
         self.mode = (range_mode if range_mode is not None else os.getenv("RANGE_MODEL", "on")).lower()
         if self.mode not in ("off", "shadow", "on"):
@@ -78,6 +82,7 @@ class OpponentTracker:
                 print("Range model failed to start:", exc)
 
     def record(self, state):
+        state = self.numbering.apply(state)
         if self._profile_hand is not None and state["hand_number"] < self._profile_hand:
             return
         # Freeze historical behavioral statistics before recording the next hand.

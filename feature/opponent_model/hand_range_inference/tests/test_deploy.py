@@ -166,6 +166,59 @@ class KpiInputs(unittest.TestCase):
         live.update(raised)
 
 
+class MatchRestart(unittest.TestCase):
+    """The server restarts hand_number every max_hands hands; ids stay the same."""
+
+    def test_numbering_continues_after_a_restart(self):
+        from feature.opponent_model.extract_game_log import HandNumbering
+        n = HandNumbering()
+        raw = [0, 1, 2, 100, 0, 1, 2, 100, 1, 2]  # last restart skips the hand-0 broadcast
+        self.assertEqual([n.number(h) for h in raw], [0, 1, 2, 100, 100, 101, 102, 200, 201, 202])
+        self.assertEqual(n.matches, 3)
+
+    def test_stale_older_hand_is_not_a_restart(self):
+        from feature.opponent_model.extract_game_log import HandNumbering
+        n = HandNumbering()
+        self.assertEqual([n.number(h) for h in (5, 6, 4, 6, 7)], [5, 6, 4, 6, 7])
+        self.assertEqual(n.matches, 1)
+
+    def test_numbering_twice_is_numbering_once(self):
+        from feature.opponent_model.extract_game_log import HandNumbering
+        once, twice = HandNumbering(), HandNumbering()
+        first = [once.number(h) for h in (1, 2, 3, 0, 1, 2)]
+        self.assertEqual([twice.number(h) for h in first], first)
+
+    def play_hand(self, live, raw_hand):
+        deal = state(raw_hand, {"type": "deal", "dealer": "us", "small_blind": "a", "big_blind": "us"},
+                     {"a": 10, "us": 20})
+        deal["current_turn"] = "a"
+        live.update(deal)
+        raised = state(raw_hand, {"type": "raise", "player": "a", "amount": 50, "target": 60},
+                       {"a": 60, "us": 20}, pot=80)
+        raised["current_turn"] = "us"
+        return live.update(raised)
+
+    def test_ranges_and_kpis_keep_going_after_a_restart(self):
+        like = type("L", (), {"kpis": {}, "__call__": lambda self, h, *a: torch.ones(len(h), dtype=torch.float64)})()
+        live = LiveRangeTracker("us", likelihood=ONES, kpi_likelihood=like)
+        for h in (1, 2, 3):
+            self.play_hand(live, h)
+        live.update(state(0, None, {"a": 0, "us": 0}))  # restart broadcast: new match, hand 0
+        out = self.play_hand(live, 1)  # the server's hand 1 again
+        self.assertEqual(list(out), ["a"])  # still tracked, not dropped as an old hand
+        self.assertEqual(live._hand, 4)
+        self.assertEqual(live.kpis.hands("a"), 3)  # match 1's hands carried over
+
+    def test_opponent_tracker_records_across_a_restart(self):
+        from j_poker_bot.opponent_model import OpponentTracker
+        t = OpponentTracker("us", range_mode="off")
+        for h in (1, 2):
+            t.record(state(h, {"type": "deal"}, {"a": 10, "us": 20}))
+        t.record(state(0, None, {"a": 0, "us": 0}))
+        t.record(state(1, {"type": "deal"}, {"a": 10, "us": 20}))
+        self.assertEqual([s["hand_number"] for s in t._states], [1, 2, 2, 3])
+
+
 class Strategy(unittest.TestCase):
     """range_margin and OpponentTracker in j_poker_bot/opponent_model.py."""
 
