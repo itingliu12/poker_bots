@@ -5,12 +5,53 @@ ACTIONS = ("fold", "check", "call", "raise")
 BOARD_STREET = {3: "FLOP", 4: "TURN", 5: "RIVER"}
 
 
+class HandNumbering:
+    """
+    Continuous hand numbers across match restarts.
+
+    The server plays a match of max_hands hands (100 by default); a restart
+    keeps every seat and socket but starts a new engine whose hand_number
+    begins again at 0, then 1. Player ids do not change, so to keep counting
+    one player's hands across the restart, every later hand is numbered after
+    the previous match's last hand: match 2's hand 1 becomes 101.
+
+        numbering = HandNumbering()
+        state = numbering.apply(state)   # a copy with the continuous number
+
+    A restart is a drop to hand 0 or 1. Any other lower number is a stale
+    broadcast of an older hand and keeps its old numbering (callers already
+    ignore those). On a single match it changes nothing, and running it twice
+    is the same as once, so already-numbered states pass through unchanged.
+    """
+
+    def __init__(self):
+        self.offset = 0
+        self.last = None  # last raw hand number of the current match
+        self.matches = 1
+
+    def number(self, raw):
+        if self.last is not None and raw < self.last and raw <= 1:
+            self.offset += self.last
+            self.matches += 1
+            self.last = raw
+        elif self.last is None or raw >= self.last:
+            self.last = raw
+        return raw + self.offset
+
+    def apply(self, state):
+        n = self.number(state["hand_number"])
+        return state if n == state["hand_number"] else {**state, "hand_number": n}
+
+
 def iter_unique_states(states):
-    """Unwrap full messages and drop back-to-back duplicate broadcasts."""
+    """Unwrap full messages, number hands continuously across match restarts
+    (HandNumbering) and drop back-to-back duplicate broadcasts."""
     last_key = None
+    numbering = HandNumbering()
     for state in states:
         if state.get("type") == "state":
             state = state["payload"]
+        state = numbering.apply(state)
         key = (
             state["hand_number"],
             state["phase"],

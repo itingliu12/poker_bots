@@ -40,7 +40,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from feature.opponent_model.extract_game_log import build_action, extract_game_log
+from feature.opponent_model.extract_game_log import HandNumbering, build_action, extract_game_log
 from feature.opponent_model.extract_player_stats import ACTIONS
 from feature.opponent_model.hand_range_inference.bayesian.tracker import (
     ActionEvent,
@@ -95,6 +95,8 @@ class LiveRangeTracker:
         self._hand = None
         self._seq = 0
         self._ranges = None
+        # continuous across match restarts; a no-op on states OpponentTracker numbered already
+        self.numbering = HandNumbering()
 
     def _load(self, path):
         if path:
@@ -165,7 +167,7 @@ class LiveRangeTracker:
         if not self.enabled:
             return {}
         try:
-            return self._update(state)
+            return self._update(self.numbering.apply(state))
         except Exception as exc:  # a tracking error must never cost us a turn
             print("Range tracking failed:", exc)
             return {}

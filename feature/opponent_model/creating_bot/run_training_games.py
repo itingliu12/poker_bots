@@ -9,12 +9,18 @@ bots at one table, recorded to raw_logs/ for the usual pipeline.
 Seats: csc4444-bot-j (j_poker_bot/bot_client.py, the strategy.py bot),
 peter-bot-1, lag-bot-1, tag-bot-1, loose-passive-bot-1, tight-passive-bot-1.
 
-The server has no rebuys: a busted player sits out until the server restarts.
+The server plays matches of max_hands hands (config.toml, 100 by default).
+When one finishes, the runner sends restart_match: every bot keeps its seat
+and its socket, stacks are reset, and the server's hand_number starts again
+at 1. The bots and the raw log keep one continuous hand count across the
+restart (extract_game_log.HandNumbering), so a bot's history and KPIs carry
+on. Within a match the server has no rebuys: a busted player sits out until
+the match restarts.
 So a run is played as segments. Each segment starts a private server on
 --port (not the docker one on 8000), seats all six bots with fresh stacks, and
 deals hands one at a time. A busted bot sits out (the server has no rebuys);
-the segment ends when fewer than MIN_PLAYERS bots have chips or the run has
-its hands. Every
+the segment ends when fewer than MIN_PLAYERS bots have chips before the
+match is over, or the run has its hands. Every
 segment is its own raw log (hand numbers restart with the server), and
 segments are spaced apart in time so the bots' hole_card_logs/ rows can only
 match their own segment (record_hole_cards.MATCH_MARGIN).
@@ -110,6 +116,7 @@ async def observe_and_deal(url, players, hands, raw_path):
     Like feature/evaluation/live_runner.observe_and_deal.
     """
     completed, started, joined_by = 0, None, time.time() + JOIN_TIMEOUT
+    restarting, matches = False, 1
     with open(raw_path, "w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=FIELDS)
         writer.writeheader()
@@ -134,6 +141,16 @@ async def observe_and_deal(url, players, hands, raw_path):
                     started = None
                     if completed % 50 == 0:
                         print(f"    {completed} hands", flush=True)
+                if restarting:
+                    if s.get("match_complete"):
+                        continue  # wait for the new match's first broadcast
+                    restarting, matches = False, matches + 1
+                    print(f"    match {matches} starts after {completed} hands", flush=True)
+                if started is None and s["phase"] == "WAITING" and completed < hands and s.get("match_complete"):
+                    # hand limit reached: same seats, fresh stacks, hand_number restarts at 1
+                    restarting = True
+                    await ws.send(json.dumps({"type": "restart_match"}))
+                    continue
                 seated = {p["id"] for p in s["players"] if p.get("connected", True) and p["stack"] > 0}
                 if started is None and s["phase"] == "WAITING" and completed < hands:
                     if not completed and not set(players) <= seated:

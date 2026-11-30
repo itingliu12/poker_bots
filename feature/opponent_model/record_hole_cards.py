@@ -21,6 +21,8 @@ import csv
 from datetime import datetime, timedelta
 from pathlib import Path
 
+from feature.opponent_model.extract_game_log import HandNumbering
+
 HOLE_CARD_DIR = Path(__file__).resolve().parent / "hole_card_logs"
 
 FIELDS = ["received_at", "hand_number", "player", "hole_cards"]
@@ -34,6 +36,9 @@ class HoleCardRecorder:
         self.directory = Path(directory)
         self.path = None
         self._last_hand = None
+        # the same continuous numbering extract_game_log gives the raw log, so
+        # rows still match their hands after a match restart
+        self.numbering = HandNumbering()
 
     def record(self, state):
         """Write this bot's hole cards the first time they appear in a hand."""
@@ -43,7 +48,7 @@ class HoleCardRecorder:
             print("Hole card recording failed:", exc)
 
     def _record(self, state):
-        hand = state["hand_number"]
+        hand = self.numbering.number(state["hand_number"])
         if hand == self._last_hand:
             return
         me = next((p for p in state["players"] if p["id"] == self.player_id), None)

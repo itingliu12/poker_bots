@@ -61,6 +61,17 @@ KPIs need about 20-50 hands before they help (see the sensitivity table in
 `--kpi-scope all`. Against opponents it never trained on, the KPI model scored
 worse than the base model in leave-one-player-out tests.
 
+## Matches of 100 hands
+
+The server plays matches of `max_hands` hands (100). A restart keeps every
+seat and socket but starts `hand_number` again at 1. The bot keeps one
+continuous count (`extract_game_log.HandNumbering`: match 2's hand 1 is 101),
+so stats, KPI history and the `auto` switch carry across matches, since
+player ids do not change. The same numbering is applied offline (in
+`iter_unique_states`) and by the hole-card recorder, so a raw log spanning
+several matches turns into player logs with unique hand numbers. Raw logs
+keep the server's own numbers.
+
 ## Where it is wired in
 
 - `j_poker_bot/opponent_model.py` imports `LiveRangeTracker` from here. `OpponentTracker`
