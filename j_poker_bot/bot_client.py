@@ -12,12 +12,12 @@ if __package__:
     from .opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
 
     # The live bot uses the staged preflop/flop/turn/river policy.
-    from feature.ai_strategy.strategy import make_decision as choose_action
+    from feature.ai_strategy.leak_guard import make_decision as choose_action
 else:
     from opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from feature.ai_strategy.strategy import make_decision as choose_action
+    from feature.ai_strategy.leak_guard import make_decision as choose_action
 
 
 PLAYER_ID = "csc4444-bot-j"
