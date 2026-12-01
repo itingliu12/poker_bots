@@ -169,6 +169,23 @@ def evaluate_preflop(card1, card2, num_opponents, *, amount_to_call=0,
     return PreflopAdvice(key, num_opponents, equity, rank, fraction, action, reason, odds)
 
 
+def evaluate_preflop_data(card1, card2, num_opponents):
+    """Data-only policy interface. Legacy advice remains in evaluate_preflop.
+
+    Action selection and pot odds belong exclusively to the strategy layer.
+    """
+    _validate_opponents(num_opponents)
+    key = hand_key(card1, card2)
+    rank = next(i for i, (name, _) in enumerate(rank_hands(num_opponents), 1) if name == key)
+    return {
+        "hand_key": key, "num_opponents": num_opponents,
+        "equity_vs_random": load_equities()[key][str(num_opponents)],
+        "equity_rank": rank, "percentile_from_top": rank / len(HAND_KEYS),
+        "street": "preflop", "method": "table", "confidence": "baseline_only",
+        "equity_standard_error": None,
+    }
+
+
 def strategy_handoff(card1, card2, num_opponents, **kwargs):
-    """JSON-serializable evaluation; strategy remains responsible for decisions."""
+    """Legacy baseline-advice interface; new policies use evaluate_preflop_data."""
     return evaluate_preflop(card1, card2, num_opponents, **kwargs).to_strategy_payload()

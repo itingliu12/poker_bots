@@ -1,0 +1,92 @@
+diff --git a/app/engine.py b/app/engine.py
+index 65a20b2..21ffc8b 100644
+--- a/app/engine.py
++++ b/app/engine.py
+@@ -359,13 +359,53 @@ class PokerEngine:
+     def dealer(self) -> Optional[str]:
+         return self.player_order[self.dealer_index] if self.player_order and self.dealer_index >= 0 else None
+
++    def legal_actions(self, player_id: Optional[str]) -> dict:
++        """Nonmutating action contract for the current actor, in raise-to units."""
++        if (self.phase in ("WAITING", "SHOWDOWN") or player_id != self.current_turn
++                or player_id not in self.players or not self._can_act(player_id)):
++            return {"actions": [], "min_raise_target": None, "max_raise_target": None}
++        player = self.players[player_id]
++        actions = ["fold", "call"]
++        if player.bet == self.current_bet:
++            actions.append("check")
++        maximum = player.bet + player.stack
++        faced = self.acted_at.get(player_id)
++        reopened = faced is None or faced == 0 or self.current_bet - faced >= self.minimum_raise
++        minimum = None
++        if (maximum > self.current_bet and reopened
++                and any(pid != player_id and self._can_act(pid) for pid in self.player_order)):
++            actions.append("raise")
++            minimum = min(maximum, self.current_bet + self.minimum_raise)
++        other_contenders = [pid for pid in self.player_order if pid != player_id and self._in_hand(pid)]
++        other_actors = [pid for pid in other_contenders if self._can_act(pid)]
++        settled = all(self.players[pid].all_in or (
++            pid in self.round_acted and self.players[pid].bet == self.current_bet
++        ) for pid in other_contenders)
++        call_all_in = player.stack <= self.current_bet - player.bet
++        call_ends_hand = (
++            not other_actors
++            or (self.phase == "RIVER" and settled)
++            or (call_all_in and len(other_actors) == 1
++                and self.players[other_actors[0]].bet == self.current_bet)
++        )
++        return {"actions": actions, "min_raise_target": minimum,
++                "max_raise_target": maximum if minimum is not None else None,
++                "call_ends_hand": call_ends_hand}
++
+     def snapshot(self, player_id: Optional[str] = None) -> dict:
+         players = []
+         for pid, p in self.players.items():
+             reveal = player_id == pid or (self.phase == "SHOWDOWN" and not p.folded)
+             cards = [c.to_dict() for c in p.hole_cards] if reveal else [{"rank": "?", "suit": "?", "label": "??"} for _ in p.hole_cards]
+-            players.append({"id": p.player_id, "name": p.name, "stack": p.stack, "bet": p.bet, "folded": p.folded, "all_in": p.all_in, "connected": p.connected, "hole_cards": cards})
+-        return {"phase": self.phase, "pot": self.pot, "community_cards": [c.to_dict() for c in self.community_cards], "players": players, "current_turn": self.current_turn, "dealer": self.dealer, "small_blind_player": self.small_blind_player, "big_blind_player": self.big_blind_player, "hand_number": self.hand_number, "last_action": self.last_action, "small_blind": self.small_blind, "big_blind": self.big_blind, "current_bet": self.current_bet, "minimum_raise": self.minimum_raise}
++            players.append({"id": p.player_id, "name": p.name, "stack": p.stack, "bet": p.bet, "folded": p.folded, "all_in": p.all_in, "connected": p.connected, "hole_cards": cards, "hand_contribution": p.hand_contribution})
++        # Contributions are public betting information, never hidden cards.
++        from .pots import build_pots
++        pots = build_pots(
++            {pid: p.hand_contribution for pid, p in self.players.items()},
++            [pid for pid in self.player_order if self._in_hand(pid)],
++        ) if self.pot else ()
++        payout_order = self.player_order[self.dealer_index + 1:] + self.player_order[:self.dealer_index + 1]
++        return {"payout_order": payout_order, "pots": [pot.to_dict() for pot in pots], "legal_actions": self.legal_actions(self.current_turn), "phase": self.phase, "pot": self.pot, "community_cards": [c.to_dict() for c in self.community_cards], "players": players, "current_turn": self.current_turn, "dealer": self.dealer, "small_blind_player": self.small_blind_player, "big_blind_player": self.big_blind_player, "hand_number": self.hand_number, "last_action": self.last_action, "small_blind": self.small_blind, "big_blind": self.big_blind, "current_bet": self.current_bet, "minimum_raise": self.minimum_raise}
+
+     @staticmethod
+     def _straight_high(ranks: list[int]) -> Optional[int]:
+diff --git a/app/pots.py b/app/pots.py
+new file mode 100644
+--- /dev/null
++++ b/app/pots.py
+@@ -0,0 +1,27 @@
++"""Public contribution layers; folded chips count but cannot win a pot."""
++from dataclasses import dataclass
++from typing import Mapping
++
++
++@dataclass(frozen=True)
++class Pot:
++    amount: int
++    eligible_player_ids: tuple[str, ...]
++
++    def to_dict(self):
++        return {"amount": self.amount, "eligible_player_ids": list(self.eligible_player_ids)}
++
++
++def build_pots(contributions: Mapping[str, int], eligible_player_ids) -> tuple[Pot, ...]:
++    if any(type(amount) is not int or amount < 0 for amount in contributions.values()):
++        raise ValueError("Contributions must be nonnegative integer chip amounts")
++    eligible = set(eligible_player_ids)
++    if not eligible <= contributions.keys():
++        raise ValueError("Unknown eligible player")
++    previous, pots = 0, []
++    for level in sorted(set(contributions.values()) - {0}):
++        contributors = tuple(pid for pid, amount in contributions.items() if amount >= level)
++        pots.append(Pot((level - previous) * len(contributors),
++                        tuple(pid for pid in contributors if pid in eligible)))
++        previous = level
++    return tuple(pots)

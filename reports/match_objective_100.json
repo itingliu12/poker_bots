@@ -1,0 +1,783 @@
+{
+  "description": "Paired fixed-blind 100-hand smoke comparison; no parameter tuning",
+  "num_seeds": 4,
+  "base_seed": 6001,
+  "rotations": 4,
+  "samples": 500,
+  "range_model": "off; historical opponent statistics enabled",
+  "caveat": "Small scripted field; outcomes do not establish general competitive improvement.",
+  "summaries": {
+    "baseline": {
+      "games": 16,
+      "sole_first_rate": 0.875,
+      "shared_first_rate": 0.875,
+      "average_final_chips": 3500.0,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 119,
+        "equity_clears_call_requirement": 567,
+        "free_check": 541,
+        "strong_hand_raise": 152
+      }
+    },
+    "match_first": {
+      "games": 16,
+      "sole_first_rate": 0.875,
+      "shared_first_rate": 0.875,
+      "average_final_chips": 3023.75,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 102,
+        "equity_clears_call_requirement": 342,
+        "free_check": 322,
+        "strong_hand_raise": 101,
+        "secured_match_lead": 854
+      }
+    }
+  },
+  "games": [
+    {
+      "mode": "baseline",
+      "game_id": "s6001-r0",
+      "seed": 6001,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 26,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 10,
+        "equity_clears_call_requirement": 34,
+        "free_check": 37,
+        "strong_hand_raise": 6
+      },
+      "duration_seconds": 0.897
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6001-r1",
+      "seed": 6001,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 32,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 15,
+        "equity_clears_call_requirement": 61,
+        "free_check": 48,
+        "strong_hand_raise": 4
+      },
+      "duration_seconds": 1.842
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6001-r2",
+      "seed": 6001,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 6,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "equity_clears_call_requirement": 12,
+        "free_check": 8,
+        "strong_hand_raise": 1
+      },
+      "duration_seconds": 0.324
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6001-r3",
+      "seed": 6001,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 42,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 55,
+        "free_check": 55,
+        "equity_below_call_requirement": 14,
+        "strong_hand_raise": 14
+      },
+      "duration_seconds": 1.302
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6002-r0",
+      "seed": 6002,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 94,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 17,
+        "strong_hand_raise": 34,
+        "equity_clears_call_requirement": 157,
+        "free_check": 147
+      },
+      "duration_seconds": 2.838
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6002-r1",
+      "seed": 6002,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 27,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 4,
+        "strong_hand_raise": 12,
+        "equity_clears_call_requirement": 32,
+        "free_check": 14
+      },
+      "duration_seconds": 0.403
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6002-r2",
+      "seed": 6002,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 4000,
+        "random": 0,
+        "hero": 0,
+        "call_station": 0
+      },
+      "sole_first": false,
+      "first_share": 0,
+      "hands": 27,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "free_check": 14,
+        "equity_clears_call_requirement": 16,
+        "equity_below_call_requirement": 6,
+        "strong_hand_raise": 5
+      },
+      "duration_seconds": 0.415
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6002-r3",
+      "seed": 6002,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 15,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 13,
+        "free_check": 13,
+        "equity_below_call_requirement": 5,
+        "strong_hand_raise": 8
+      },
+      "duration_seconds": 0.311
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6003-r0",
+      "seed": 6003,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 28,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 24,
+        "free_check": 52,
+        "equity_below_call_requirement": 9,
+        "strong_hand_raise": 8
+      },
+      "duration_seconds": 0.848
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6003-r1",
+      "seed": 6003,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 41,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 11,
+        "free_check": 49,
+        "equity_clears_call_requirement": 67,
+        "strong_hand_raise": 19
+      },
+      "duration_seconds": 1.212
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6003-r2",
+      "seed": 6003,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 19,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "strong_hand_raise": 4,
+        "free_check": 31,
+        "equity_clears_call_requirement": 12,
+        "equity_below_call_requirement": 9
+      },
+      "duration_seconds": 0.482
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6003-r3",
+      "seed": 6003,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 0,
+        "hero": 0,
+        "call_station": 0,
+        "raise_bot": 4000
+      },
+      "sole_first": false,
+      "first_share": 0,
+      "hands": 9,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 8,
+        "free_check": 5,
+        "equity_below_call_requirement": 4,
+        "strong_hand_raise": 8
+      },
+      "duration_seconds": 0.207
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6004-r0",
+      "seed": 6004,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 12,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "equity_clears_call_requirement": 23,
+        "free_check": 18,
+        "strong_hand_raise": 7
+      },
+      "duration_seconds": 0.432
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6004-r1",
+      "seed": 6004,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 9,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "equity_clears_call_requirement": 14,
+        "free_check": 11,
+        "strong_hand_raise": 6
+      },
+      "duration_seconds": 0.302
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6004-r2",
+      "seed": 6004,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 10,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "strong_hand_raise": 5,
+        "free_check": 16,
+        "equity_clears_call_requirement": 12,
+        "equity_below_call_requirement": 4
+      },
+      "duration_seconds": 0.379
+    },
+    {
+      "mode": "baseline",
+      "game_id": "s6004-r3",
+      "seed": 6004,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 20,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 27,
+        "free_check": 23,
+        "equity_below_call_requirement": 2,
+        "strong_hand_raise": 11
+      },
+      "duration_seconds": 0.478
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6001-r0",
+      "seed": 6001,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 26,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 10,
+        "equity_clears_call_requirement": 34,
+        "free_check": 37,
+        "strong_hand_raise": 6
+      },
+      "duration_seconds": 0.9
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6001-r1",
+      "seed": 6001,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 1460,
+        "random": 0,
+        "hero": 2540
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 13,
+        "equity_clears_call_requirement": 43,
+        "free_check": 32,
+        "strong_hand_raise": 2,
+        "secured_match_lead": 116
+      },
+      "duration_seconds": 0.983
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6001-r2",
+      "seed": 6001,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 6,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "equity_clears_call_requirement": 12,
+        "free_check": 8,
+        "strong_hand_raise": 1
+      },
+      "duration_seconds": 0.234
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6001-r3",
+      "seed": 6001,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 1170,
+        "hero": 2830,
+        "call_station": 0,
+        "raise_bot": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 31,
+        "free_check": 32,
+        "equity_below_call_requirement": 13,
+        "strong_hand_raise": 7,
+        "secured_match_lead": 102
+      },
+      "duration_seconds": 0.975
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6002-r0",
+      "seed": 6002,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 2870,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 1130
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 4,
+        "strong_hand_raise": 4,
+        "equity_clears_call_requirement": 27,
+        "free_check": 16,
+        "secured_match_lead": 118
+      },
+      "duration_seconds": 0.677
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6002-r1",
+      "seed": 6002,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 860,
+        "hero": 3140
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "strong_hand_raise": 7,
+        "equity_clears_call_requirement": 5,
+        "free_check": 1,
+        "secured_match_lead": 114
+      },
+      "duration_seconds": 0.178
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6002-r2",
+      "seed": 6002,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 4000,
+        "random": 0,
+        "hero": 0,
+        "call_station": 0
+      },
+      "sole_first": false,
+      "first_share": 0,
+      "hands": 27,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "free_check": 14,
+        "equity_clears_call_requirement": 16,
+        "equity_below_call_requirement": 6,
+        "strong_hand_raise": 5
+      },
+      "duration_seconds": 0.447
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6002-r3",
+      "seed": 6002,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 840,
+        "hero": 3160,
+        "call_station": 0,
+        "raise_bot": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 11,
+        "free_check": 13,
+        "equity_below_call_requirement": 5,
+        "strong_hand_raise": 7,
+        "secured_match_lead": 114
+      },
+      "duration_seconds": 0.685
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6003-r0",
+      "seed": 6003,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 3000,
+        "call_station": 1000,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 20,
+        "free_check": 31,
+        "equity_below_call_requirement": 9,
+        "strong_hand_raise": 6,
+        "secured_match_lead": 196
+      },
+      "duration_seconds": 1.365
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6003-r1",
+      "seed": 6003,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 1160,
+        "hero": 2840
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 100,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 11,
+        "free_check": 34,
+        "equity_clears_call_requirement": 47,
+        "strong_hand_raise": 15,
+        "secured_match_lead": 94
+      },
+      "duration_seconds": 1.443
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6003-r2",
+      "seed": 6003,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 19,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "strong_hand_raise": 4,
+        "free_check": 31,
+        "equity_clears_call_requirement": 12,
+        "equity_below_call_requirement": 9
+      },
+      "duration_seconds": 0.674
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6003-r3",
+      "seed": 6003,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 0,
+        "hero": 0,
+        "call_station": 0,
+        "raise_bot": 4000
+      },
+      "sole_first": false,
+      "first_share": 0,
+      "hands": 9,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 8,
+        "free_check": 5,
+        "equity_below_call_requirement": 4,
+        "strong_hand_raise": 8
+      },
+      "duration_seconds": 0.294
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6004-r0",
+      "seed": 6004,
+      "rotation": 0,
+      "final_stacks": {
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 12,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "equity_clears_call_requirement": 23,
+        "free_check": 18,
+        "strong_hand_raise": 7
+      },
+      "duration_seconds": 0.609
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6004-r1",
+      "seed": 6004,
+      "rotation": 1,
+      "final_stacks": {
+        "call_station": 0,
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 9,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_below_call_requirement": 3,
+        "equity_clears_call_requirement": 14,
+        "free_check": 11,
+        "strong_hand_raise": 6
+      },
+      "duration_seconds": 0.371
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6004-r2",
+      "seed": 6004,
+      "rotation": 2,
+      "final_stacks": {
+        "raise_bot": 0,
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 10,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "strong_hand_raise": 5,
+        "free_check": 16,
+        "equity_clears_call_requirement": 12,
+        "equity_below_call_requirement": 4
+      },
+      "duration_seconds": 0.55
+    },
+    {
+      "mode": "match_first",
+      "game_id": "s6004-r3",
+      "seed": 6004,
+      "rotation": 3,
+      "final_stacks": {
+        "random": 0,
+        "hero": 4000,
+        "call_station": 0,
+        "raise_bot": 0
+      },
+      "sole_first": true,
+      "first_share": 1.0,
+      "hands": 20,
+      "hero_invalid_actions": 0,
+      "reason_counts": {
+        "equity_clears_call_requirement": 27,
+        "free_check": 23,
+        "equity_below_call_requirement": 2,
+        "strong_hand_raise": 11
+      },
+      "duration_seconds": 0.569
+    }
+  ]
+}

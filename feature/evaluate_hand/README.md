@@ -1,5 +1,10 @@
 # Hand evaluation
 
+For the current staged bot, see [the strategy interface and limitations](../ai_strategy/README.md).
+It uses the action-free `evaluate_preflop_data` API and supports explicit pot
+eligibility. The historical integration notes below also describe the separate
+legacy `poker_ai.py` policy, which retains its baseline-advice interface.
+
 ## Preflop foundation (Step 1)
 
 `preflop_evaluator.py` provides the structured preflop evaluation API.

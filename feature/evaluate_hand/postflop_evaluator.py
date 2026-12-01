@@ -4,9 +4,11 @@ Weights describe independent prior ranges, conditioned jointly on cards not
 colliding. They are supplied by the caller; the online opponent range model
 updates them from actions. No opponent's actual hidden cards are read here.
 """
+from __future__ import annotations
+
 from bisect import bisect
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from functools import lru_cache
 from itertools import combinations
 import math
@@ -74,6 +76,10 @@ class PostflopEvaluation:
     opponent_range_summary: tuple
     confidence: str
     budget_exhausted: bool
+    pot_equities: tuple = ()
+    expected_payout: float | None = None
+    payout_standard_error: float | None = None
+    outcome_estimates: dict = field(default_factory=dict)
 
     def to_strategy_payload(self):
         return asdict(self)
@@ -81,7 +87,9 @@ class PostflopEvaluation:
 
 def evaluate_postflop(hole_cards, community_cards, *, num_opponents=1,
                       opponent_ranges=None, samples=1000, seed=None, method="auto",
-                      max_exact_outcomes=50000, time_limit=1.0, max_attempts=100000):
+                      max_exact_outcomes=50000, time_limit=1.0, max_attempts=100000,
+                      pots=None, player_id=None, opponent_ids=None,
+                      outcome_evaluator=None):
     """Return evaluation data; strategy chooses actions and bet sizes.
 
     opponent_ranges is one mapping per opponent, or None for uniform ranges.
@@ -89,7 +97,14 @@ def evaluate_postflop(hole_cards, community_cards, *, num_opponents=1,
     Exact enumeration is heads-up only and bounded by max_exact_outcomes.
     Monte Carlo stops at samples, max_attempts, or time_limit; no accepted draws
     raises ValueError/TimeoutError. A fixed seed is reproducible when the sample
-    budget is reached before the wall-clock deadline. Side pots are not modeled.
+    budget is reached before the wall-clock deadline. Optional pots contain
+    amount and eligible_player_ids; all opponent hands are still sampled jointly
+    so cards held by opponents outside a pot remain blockers.
+
+    An optional outcome_evaluator receives simulated scores keyed by player ID
+    and returns finite numeric metrics. Their means and standard errors are
+    returned as data; the evaluator never selects an action. This mode also
+    supports a zero-card board for preflop all-in settlement comparisons.
     """
     started = monotonic()
     for value, name in ((num_opponents, "num_opponents"), (samples, "samples"),
@@ -102,7 +117,10 @@ def evaluate_postflop(hole_cards, community_cards, *, num_opponents=1,
         raise ValueError("Unknown evaluation method")
     hole = tuple(card_key(card) for card in hole_cards)
     board = tuple(card_key(card) for card in community_cards)
-    if len(hole) != 2 or len(board) not in (3, 4, 5):
+    if outcome_evaluator is not None and not callable(outcome_evaluator):
+        raise ValueError("outcome_evaluator must be callable")
+    board_sizes = (0, 3, 4, 5) if outcome_evaluator is not None else (3, 4, 5)
+    if len(hole) != 2 or len(board) not in board_sizes:
         raise ValueError("Expected two hole cards and a flop, turn, or river board")
     known = set(hole + board)
     if len(known) != len(hole + board):
@@ -125,6 +143,29 @@ def evaluate_postflop(hole_cards, community_cards, *, num_opponents=1,
                      "source": "uniform" if original is None else "supplied_weights"}
                     for weights, original in zip(ranges, opponent_ranges))
 
+    if pots is not None and not isinstance(pots, (tuple, list)):
+        raise ValueError("pots must be a sequence of pot mappings")
+    pot_specs = tuple(pots or ())
+    ids = tuple(opponent_ids or ())
+    if pot_specs or outcome_evaluator is not None:
+        if (not isinstance(player_id, str) or len(ids) != num_opponents
+                or any(not isinstance(pid, str) for pid in ids)
+                or len(set(ids)) != len(ids) or player_id in ids):
+            raise ValueError("Pots require hero ID and unique ordered opponent IDs")
+        known_ids = {player_id, *ids}
+        for pot in pot_specs:
+            if not isinstance(pot, Mapping):
+                raise ValueError("Each pot must be a mapping")
+            amount, eligible = pot.get("amount"), pot.get("eligible_player_ids")
+            if (type(amount) is not int or amount <= 0
+                    or not isinstance(eligible, (tuple, list)) or not eligible
+                    or any(not isinstance(pid, str) for pid in eligible)
+                    or len(set(eligible)) != len(eligible) or not set(eligible) <= known_ids):
+                raise ValueError("Invalid pot amount or eligibility")
+    pot_totals = [0.0] * len(pot_specs)
+    payout_total = payout_second = 0.0
+    outcome_totals = {}
+
     # On heads-up river, even a complete range has only 990 hands. Restricted
     # flop/turn ranges can also be enumerated; larger problems use simulations.
     outcomes = len(ranges[0]) * math.comb(len(deck) - 2, to_come)
@@ -133,20 +174,46 @@ def evaluate_postflop(hole_cards, community_cards, *, num_opponents=1,
         raise ValueError("Exact evaluation requires heads-up and a sufficient outcome budget")
     exact = exact and method != "monte_carlo"
     deadline = started + time_limit
-    hero_current = _rank(hole + board)
+    hero_current = _rank(hole + board) if board else None
     totals = [0.0] * 7  # mass, equity, equity squared, win, tie, loss, current advantage
     accepted = attempts = 0
 
     def record(hands, full_board, weight):
-        nonlocal accepted
+        nonlocal accepted, payout_total, payout_second
         hero = _rank(hole + full_board)
         others = [_rank(hand + full_board) for hand in hands]
         best = max([hero] + others)
         winners = 1 + others.count(hero) if hero == best else 0
         share = 1 / winners if winners else 0.0
+        payout = 0.0
+        scores = dict(zip(ids, others))
+        scores[player_id] = hero
+        for index, pot in enumerate(pot_specs):
+            eligible = set(pot["eligible_player_ids"])
+            share_for_pot = 0.0
+            if player_id in eligible:
+                best_for_pot = max(scores[pid] for pid in eligible)
+                if hero == best_for_pot:
+                    share_for_pot = 1 / sum(scores[pid] == best_for_pot for pid in eligible)
+            pot_totals[index] += weight * share_for_pot
+            payout += pot["amount"] * share_for_pot
+        payout_total += weight * payout
+        payout_second += weight * payout * payout
+        if outcome_evaluator is not None:
+            metrics = outcome_evaluator(scores)
+            if (not isinstance(metrics, Mapping) or not metrics
+                    or any(not isinstance(name, str) or type(value) not in (int, float)
+                           or not math.isfinite(value) for name, value in metrics.items())):
+                raise ValueError("Outcome metrics must map names to finite numbers")
+            if outcome_totals and set(metrics) != set(outcome_totals):
+                raise ValueError("Outcome metric names changed between draws")
+            for name, value in metrics.items():
+                total = outcome_totals.setdefault(name, [0.0, 0.0])
+                total[0] += weight * value
+                total[1] += weight * value * value
         # Current made-hand advantage is strictly ahead of ALL opponents now.
         # It excludes ties and differs from final equity before the river.
-        ahead = all(hero_current > _rank(hand + board) for hand in hands)
+        ahead = bool(board) and all(hero_current > _rank(hand + board) for hand in hands)
         values = (1, share, share * share, winners == 1, winners > 1, winners == 0, ahead)
         for index, value in enumerate(values):
             totals[index] += weight * value
@@ -197,10 +264,25 @@ def evaluate_postflop(hole_cards, community_cards, *, num_opponents=1,
     # One draw cannot estimate variance; report the worst-case bound instead.
     error = 0.0 if exact else (.5 if accepted == 1 else
             math.sqrt(max(0.0, second / mass - mean * mean) / (accepted - 1)))
+    outcome_estimates = {
+        name: {
+            "mean": total / mass,
+            "standard_error": (0.0 if exact else (None if accepted == 1 else
+                math.sqrt(max(0.0, second / mass - (total / mass) ** 2) / (accepted - 1)))),
+        }
+        for name, (total, second) in outcome_totals.items()
+    }
     return PostflopEvaluation(
-        {3: "flop", 4: "turn", 5: "river"}[len(board)], hand_name(hero_current),
+        {0: "preflop", 3: "flop", 4: "turn", 5: "river"}[len(board)],
+        hand_name(hero_current) if board else "not_evaluated_preflop",
         num_opponents, mean, win / mass, tie / mass, loss / mass, advantage / mass,
         accepted, attempts, "exact" if exact else "monte_carlo", error, summary,
         "exact_given_ranges" if exact else "estimated_given_ranges",
         not exact and accepted < samples,
+        tuple(total / mass for total in pot_totals),
+        payout_total / mass if pot_specs else None,
+        (0.0 if exact else (sum(p["amount"] for p in pot_specs) / 2 if accepted == 1 else
+         math.sqrt(max(0.0, payout_second / mass - (payout_total / mass) ** 2) / (accepted - 1))))
+        if pot_specs else None,
+        outcome_estimates,
     )

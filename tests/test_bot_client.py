@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from j_poker_bot import bot_client
+from feature.ai_strategy.strategy import Decision
 
 
 class FakeSocket:
@@ -32,13 +33,6 @@ class FakeSocket:
 
 
 class ClientTests(unittest.IsolatedAsyncioTestCase):
-    def test_normalizes_action_and_raise_decisions(self):
-        self.assertEqual(bot_client.normalize_decision("call"), ("call", 0))
-        self.assertEqual(bot_client.normalize_decision(("raise", 80)), ("raise", 80))
-        self.assertEqual(bot_client.normalize_decision(("check", 999)), ("check", 0))
-        with self.assertRaises(ValueError):
-            bot_client.normalize_decision(("unknown", 10))
-
     async def test_client_passes_ranges_and_skips_duplicate_decisions(self):
         states = json.loads((Path(__file__).parent / "fixtures/range_model_states.json").read_text())
         socket = FakeSocket([states[0], states[0], states[1], states[2], states[3], states[3]])
@@ -46,7 +40,8 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         with patch("j_poker_bot.opponent_model._load_range_tracker", side_effect=lambda pid, mode, logs: _load_range_tracker(pid, mode, False)), patch.object(bot_client, "PLAYER_ID", "hero"), patch.object(bot_client, "RECORD_RAW_LOG", False), patch.object(bot_client, "RANGE_MODEL", "on"):
             with patch.object(bot_client.websockets, "connect", return_value=socket):
                 with patch.object(bot_client.OpponentTracker, "save_csv", return_value=None):
-                    with patch.object(bot_client, "choose_action", return_value="call") as choose:
+                    with patch.object(bot_client, "make_decision",
+                                      return_value=Decision("call", 0, "preflop", "test", "test")) as choose:
                         with redirect_stdout(io.StringIO()), self.assertRaises(asyncio.CancelledError):
                             await bot_client.run_bot()
         actions = [message for message in socket.sent if message["type"] == "action"]
@@ -62,13 +57,34 @@ class ClientTests(unittest.IsolatedAsyncioTestCase):
         with patch.object(bot_client, "PLAYER_ID", "hero"), patch.object(bot_client, "RECORD_RAW_LOG", False), patch.object(bot_client, "RANGE_MODEL", "off"):
             with patch.object(bot_client.websockets, "connect", return_value=socket):
                 with patch.object(bot_client.OpponentTracker, "save_csv", return_value=None) as save:
-                    with patch.object(bot_client, "choose_action", return_value="call") as choose:
+                    with patch.object(bot_client, "make_decision",
+                                      return_value=Decision("call", 0, "preflop", "test", "test")) as choose:
                         with patch("j_poker_bot.opponent_model._load_range_tracker") as model:
                             with redirect_stdout(io.StringIO()), self.assertRaises(asyncio.CancelledError):
                                 await bot_client.run_bot()
                             model.assert_not_called()
         save.assert_called_once()
         self.assertIsNone(choose.call_args.kwargs["opponent_ranges"])
+
+    async def test_client_sends_structured_raise_and_logs_diagnostics(self):
+        states = json.loads((Path(__file__).parent / "fixtures/range_model_states.json").read_text())
+        socket = FakeSocket(states[:1])
+        decision = Decision("raise", 80, "preflop", "strong_hand_raise", "test",
+                            {"method": "table"}, {"legal_action_source": "engine"})
+        output = io.StringIO()
+        with patch.object(bot_client, "PLAYER_ID", "hero"), \
+                patch.object(bot_client, "RECORD_RAW_LOG", False), \
+                patch.object(bot_client, "RANGE_MODEL", "off"), \
+                patch.object(bot_client.websockets, "connect", return_value=socket), \
+                patch.object(bot_client.OpponentTracker, "save_csv", return_value=None), \
+                patch.object(bot_client, "make_decision", return_value=decision), \
+                redirect_stdout(output), self.assertRaises(asyncio.CancelledError):
+            await bot_client.run_bot()
+        actions = [message for message in socket.sent if message["type"] == "action"]
+        self.assertEqual(actions, [{"type": "action", "action": "raise", "amount": 80}])
+        records = [line.removeprefix("Policy decision: ") for line in output.getvalue().splitlines()
+                   if line.startswith("Policy decision: ")]
+        self.assertEqual([json.loads(record) for record in records], [decision.to_payload()])
 
 
 if __name__ == "__main__":

@@ -107,15 +107,20 @@ results before switching to `on`. See `feature/ReadMe_opponent_model.md` and
 
 ## AI decision stages
 
-The final policy is split into explicitly labeled street stages in
+The final policy handles all four street stages in
 `feature/ai_strategy/strategy.py`:
 
-- `decide_preflop` compares preflop category equity against pot odds and opponent profile.
-- `decide_flop` uses postflop equity with a higher-uncertainty flop threshold.
-- `decide_turn` uses a stricter equity threshold with one card still to come.
-- `decide_river` uses realized showdown equity because no future cards remain.
+`make_decision` is the single decision pipeline for every stage. It
+identifies the stage, selects the preflop or postflop evaluator, and applies
+stage-specific configuration before returning an action with diagnostics.
+It always returns a `Decision` with action, raise target, reason, and evaluation
+diagnostics. The live client uses its fields directly; the evaluation runner
+uses `Decision.as_tuple()` for its common strategy interface.
 
-`make_decision` dispatches to the correct stage from the public community-card count.
+The public community-card count determines which stage configuration applies.
+The default match objective is first place after 100 hands. Deadline rules protect
+secured leads and compare closed final-hand call/fold outcomes using final
+standings; see [strategy details](feature/ai_strategy/README.md).
 
 ## Tests
 
