@@ -135,6 +135,60 @@ class ContinueCheck(unittest.TestCase):
         self.assertEqual(decide(st, stats), base(st, stats))
 
 
+class ThreeBet(unittest.TestCase):
+    def setUp(self):
+        lg._MEMORY.clear()
+
+    def bb_vs_open(self, cards, raiser_stats, raise_to=60, callers=0):
+        players = [("hero", 20, 980, False), ("r", raise_to, 1000 - raise_to, False), ("a", 10, 990, True)]
+        for i in range(callers):
+            players.append((f"c{i}", raise_to, 1000 - raise_to, False))
+        st = state(cards, players=players, dealer="r", sb="a", bb="hero", current_bet=raise_to,
+                   pot=raise_to * (1 + callers) + 30)
+        return st, {"r": raiser_stats}
+
+    def test_3bets_premium_vs_tight_at_150_percent(self):
+        st, stats = self.bb_vs_open(C("Ad", "Kc"), TP)
+        self.assertEqual(decide(st, stats), ("raise", 150))          # 60 + 1.5*60 (premium)
+
+    def test_non_premium_vs_unknown_raiser_at_125_percent(self):
+        unknown = {"hands_dealt": 3, "vpip": 0.3, "pfr": 0.2, "fold_rate": 0.4, "aggression_factor": 1.0}
+        st, stats = self.bb_vs_open(C("Jd", "Jc"), unknown)         # JJ: in unknown range, not premium
+        self.assertEqual(decide(st, stats), ("raise", 135))          # 60 + 1.25*60
+
+    def test_wider_vs_loose_raiser(self):
+        st, stats = self.bb_vs_open(C("Ah", "Jh"), LAG)               # AJs: in loose range only
+        self.assertEqual(decide(st, stats), ("raise", 150))          # loose raiser -> 1.5
+        lg._MEMORY.clear()                                           # new hand
+        st, stats = self.bb_vs_open(C("Ah", "Jh"), TP)
+        self.assertEqual(decide(st, stats)[0], "call")               # defend range, not 3-bet range
+
+    def test_squeeze_adds_one_bb_per_extra_player(self):
+        st, stats = self.bb_vs_open(C("Kd", "Kc"), LAG, callers=2)
+        self.assertEqual(decide(st, stats), ("raise", 150 + 40))     # 60+1.5*60 + 2 others x 20
+
+    def test_no_3bet_in_3bet_pot_or_vs_shove(self):
+        st, stats = self.bb_vs_open(C("Ad", "Kc"), LAG, raise_to=200)   # 10 BB open: guard steps aside
+        self.assertEqual(decide(st, stats), base(st, stats))
+
+    def test_4bet_defense(self):
+        # we 3-bet earlier this hand (memory), now facing a 4-bet: continue QQ+/AK only
+        st, stats = self.bb_vs_open(C("Ah", "Jh"), LAG, raise_to=540)
+        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True)
+        self.assertEqual(decide(st, stats), ("fold", 0))
+        st, stats = self.bb_vs_open(C("Ah", "Ad"), LAG, raise_to=540)
+        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True)
+        self.assertEqual(decide(st, stats), ("call", 0))
+
+    def test_engine_accepts_3bet(self):
+        g = PokerEngine(1000, 10, 20)
+        for pid in ("a", "b", "hero"): g.add_player(pid, pid)
+        g.start_hand(); g.place_action("a", "raise", 60); g.place_action("b", "fold")
+        snap = g.snapshot("hero"); next(p for p in snap["players"] if p["id"] == "hero")["hole_cards"] = C("Kd", "Kc")
+        d = decide(snap, {"a": LAG})
+        self.assertEqual(d, ("raise", 150)); self.assertTrue(g.place_action("hero", "raise", d[1])["ok"])
+
+
 class ShoveCap(unittest.TestCase):
     def test_caps_all_in_on_paired_flushy_board_without_nuts(self):
         # Trips on 7s3s7c4s: base (equity >= .85 vs random) shoves; guard caps to pot
@@ -171,6 +225,7 @@ class SafetyAndEngine(unittest.TestCase):
         d = decide(snap, {"a": TP, "b": TP})
         self.assertEqual(d[0], "raise"); self.assertTrue(g.place_action("hero", "raise", d[1])["ok"])
         # BB defense: new game, a opens, b folds, hero in BB
+        lg._MEMORY.clear()                               # separate game, same hand_number 1
         g2 = PokerEngine(1000, 10, 20)
         for pid in ("a", "b", "hero"): g2.add_player(pid, pid)
         g2.start_hand(); g2.place_action("a", "raise", 60); g2.place_action("b", "fold")

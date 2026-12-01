@@ -24,6 +24,12 @@ in the 2026-11-30 practice run, without changing strategy.py.
    real draw (8+ clean outs), or equity well above the price. Otherwise fold now
    and keep the chips.
 
+5. THREE-BET (preflop).  Facing one raise with a hand in the 3-bet range for
+   the raiser's type, re-raise to  raise + (1.25 or 1.5) x raise  plus 1 BB for
+   every other player still in besides the raiser (team spec). 1.5 when the
+   raiser is loose/aggressive, a caller is already in, or we hold QQ+/AK;
+   1.25 otherwise. If we get 4-bet, continue only with FOUR_BET_CALL hands.
+
 4. SHOVE CAP (optional).  The base policy shoves all-in at equity >= 0.85 even
    on paired / three-flush boards; the two biggest losses of the practice run
    (-2108, -1590) were exactly that. Guard: on a dangerous board, without a full
@@ -42,6 +48,7 @@ NO_LIMP = True
 DEFEND_BLINDS = True
 CONTINUE_CHECK = True
 SHOVE_CAP = True
+THREE_BET = True
 
 # ---- preflop tunables ------------------------------------------------------
 OPEN_GATE = {"EP": 0.12, "MP": 0.20, "CO": 0.28, "BTN": 0.38, "SB": 0.30}   # top X% of 169
@@ -49,6 +56,19 @@ OPEN_BB = 3.0                     # + 1 BB per limper
 DEFEND_GATE = {"BB": 0.40, "SB": 0.25, "BTN": 0.25, "CO": 0.20, "MP": 0.15, "EP": 0.12}
 DEFEND_MAX_RAISE_BB = 4.5         # only defend vs a normal open, not a shove
 DEFEND_MAX_CALL_BB = 3.5
+# 3-bet ranges by raiser type (169-class keys). Loose/aggressive raisers open
+# wide, so we 3-bet wider for value; vs a tight opener only premiums.
+THREE_BET_RANGE = {
+    "loose":   {"AA", "KK", "QQ", "JJ", "TT", "AKs", "AKo", "AQs", "AQo", "AJs", "KQs"},
+    "tight":   {"AA", "KK", "QQ", "AKs", "AKo"},
+    "unknown": {"AA", "KK", "QQ", "JJ", "AKs", "AKo", "AQs"},
+}
+LOOSE_VPIP, LOOSE_AF = 0.45, 2.5
+THREE_BET_ADD = 1.25             # re-raise to raise + THREE_BET_ADD x raise ...
+THREE_BET_ADD_STRONG = 1.5       # ... or this, when loose raiser / caller in / premium hand
+THREE_BET_EXTRA_BB = 1.0         # + this many BB per other player still in (beyond the raiser)
+PREMIUM_3BET = {"AA", "KK", "QQ", "AKs", "AKo"}
+FOUR_BET_CALL = {"AA", "KK", "QQ", "AKs", "AKo"}   # continue vs a 4-bet only with these
 
 # ---- postflop tunables -----------------------------------------------------
 CONTINUE_MARGIN = 0.30            # equity must beat pot odds by this much to call "on equity alone"
@@ -60,7 +80,7 @@ MIN_HANDS = 10
 _MEMORY = {}                      # player_id -> {"hand": n, "called": set(), "raised_pre": bool}
 
 
-#  context
+# ---------------------------------------------------------------------------- context
 class Ctx:
     def __init__(self, state, player_id, stats):
         self.state, self.pid, self.stats = state, player_id, stats or {}
@@ -90,6 +110,26 @@ class Ctx:
             ranked = rank_hands(n)
             self._rank = next(i for i, (k, _) in enumerate(ranked, 1) if k == key) / len(ranked)
         return self._rank
+
+    @property
+    def hand_key(self):
+        return hand_key(*self.me["hole_cards"])
+
+    def raiser_type(self):
+        """'loose' / 'tight' / 'unknown' for the raiser in front of us. With
+        callers in, the raiser is unknowable from the snapshot alone; use the
+        first opponent at the top bet (seat order ~ action order preflop)."""
+        at_top = [p for p in self.opps if p["bet"] == self.current_bet]
+        if not at_top:
+            return "unknown"
+        s = self.stats.get(at_top[0]["id"]) or {}
+        if s.get("hands_dealt", 0) < MIN_HANDS:
+            return "unknown"
+        if s.get("vpip", 0) >= LOOSE_VPIP or s.get("aggression_factor", 0) >= LOOSE_AF:
+            return "loose"
+        if s.get("vpip", 1) < 0.25:
+            return "tight"
+        return "unknown"
 
     def can_raise(self):
         return self.max_to > self.current_bet and any(not p["all_in"] for p in self.opps)
@@ -122,7 +162,7 @@ def _position(state, pid):
     return "EP" if before >= n - 3 else "MP"
 
 
-#  hand helpers
+# ---------------------------------------------------------------------------- hand helpers
 def made_category(ctx):
     return best_score(ctx.hole + ctx.board)[0] if len(ctx.board) >= 3 else 0
 
@@ -175,7 +215,16 @@ def we_have_the_nuts_ish(ctx):
     return False
 
 
-#  guards
+def single_raise_spot(ctx):
+    """Exactly one raise so far: the top bet exceeds the blind and no opponent
+    sits at a bet level strictly between the blind and the top bet (that would
+    mean someone raised and was re-raised). Callers of the raise are allowed."""
+    if ctx.current_bet <= ctx.bb or ctx.current_bet > DEFEND_MAX_RAISE_BB * ctx.bb:
+        return False
+    return not any(ctx.bb < p["bet"] < ctx.current_bet for p in ctx.opps)
+
+
+# ---------------------------------------------------------------------------- guards
 def guard_open_or_fold(ctx, base):
     """Unraised pot, we have to put chips in: raise if in range, else fold. Never limp."""
     if not NO_LIMP or ctx.current_bet != ctx.bb or ctx.to_call == 0 or ctx.position == "BB":
@@ -189,13 +238,35 @@ def guard_open_or_fold(ctx, base):
     return "fold", 0
 
 
-def guard_facing_raise(ctx, base):
-    """One normal-sized raise in front of us: call inside the defend range, fold outside."""
-    if not DEFEND_BLINDS or base[0] == "raise" or ctx.to_call == 0:
+def guard_three_bet(ctx, base):
+    """One raise in front of us and our hand is in the 3-bet range for that
+    raiser's type: re-raise to raise + 1.25x/1.5x raise, +1 BB per other player in."""
+    if not THREE_BET or ctx.to_call == 0 or ctx.mem["raised_pre"] or not ctx.can_raise():
         return base
-    raisers = [p for p in ctx.opps if p["bet"] > ctx.bb]
-    if len(raisers) != 1 or ctx.current_bet > DEFEND_MAX_RAISE_BB * ctx.bb:
+    if not single_raise_spot(ctx):
+        return base                                      # already 3-bet / shove: not our spot
+    if ctx.hand_key not in THREE_BET_RANGE[ctx.raiser_type()]:
+        # Our range says no 3-bet; do not let the base's small top-8% re-raise through.
+        return ("call", 0) if base[0] == "raise" else base
+    others = len(ctx.opps) - 1                           # everyone still in besides the raiser
+    callers = sum(1 for p in ctx.opps if p["bet"] == ctx.current_bet) - 1
+    strong = ctx.raiser_type() == "loose" or callers > 0 or ctx.hand_key in PREMIUM_3BET
+    add = THREE_BET_ADD_STRONG if strong else THREE_BET_ADD
+    target = ctx.current_bet * (1 + add) + ctx.bb * THREE_BET_EXTRA_BB * others
+    return "raise", ctx.raise_to(round(target))
+
+
+def guard_facing_raise(ctx, base):
+    """One normal-sized raise in front of us: call inside the defend range, fold outside.
+    After our own 3-bet, a re-raise is answered only with FOUR_BET_CALL hands."""
+    if not DEFEND_BLINDS or ctx.to_call == 0:
+        return base
+    if ctx.mem["raised_pre"] and ctx.current_bet > ctx.bb:   # we 3-bet, they came back over the top
+        return ("call", 0) if ctx.hand_key in FOUR_BET_CALL else ("fold", 0)
+    if not single_raise_spot(ctx):
         return base                                      # 3-bet pots / shoves: leave to base
+    if base[0] == "raise":
+        return base                                      # our 3-bet guard already decided
     gate = DEFEND_GATE.get(ctx.position, 0.15)
     if ctx.rank_fraction <= gate and ctx.to_call <= DEFEND_MAX_CALL_BB * ctx.bb and ctx.to_call < ctx.me["stack"]:
         return "call", 0
@@ -244,7 +315,7 @@ def _postflop_equity(ctx):
         return None
 
 
-#  entry point
+# ---------------------------------------------------------------------------- entry point
 def make_decision(state, player_id, opponent_stats=None, *, opponent_ranges=None, **kwargs):
     """Drop-in for strategy.make_decision: same inputs, same (action, amount) output."""
     base = strategy.make_decision(state, player_id, opponent_stats, opponent_ranges=opponent_ranges, **kwargs)
@@ -257,6 +328,7 @@ def make_decision(state, player_id, opponent_stats=None, *, opponent_ranges=None
     try:
         if ctx.street == "PREFLOP":
             final = guard_open_or_fold(ctx, base)
+            final = guard_three_bet(ctx, final)
             final = guard_facing_raise(ctx, final)
         else:
             final = guard_continue(ctx, base)
