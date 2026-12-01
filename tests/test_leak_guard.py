@@ -174,10 +174,10 @@ class ThreeBet(unittest.TestCase):
     def test_4bet_defense(self):
         # we 3-bet earlier this hand (memory), now facing a 4-bet: continue QQ+/AK only
         st, stats = self.bb_vs_open(C("Ah", "Jh"), LAG, raise_to=540)
-        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True)
+        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True, three_bet_to=180)
         self.assertEqual(decide(st, stats), ("fold", 0))
         st, stats = self.bb_vs_open(C("Ah", "Ad"), LAG, raise_to=540)
-        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True)
+        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True, three_bet_to=180)
         self.assertEqual(decide(st, stats), ("call", 0))
 
     def test_engine_accepts_3bet(self):
@@ -187,6 +187,51 @@ class ThreeBet(unittest.TestCase):
         snap = g.snapshot("hero"); next(p for p in snap["players"] if p["id"] == "hero")["hole_cards"] = C("Kd", "Kc")
         d = decide(snap, {"a": LAG})
         self.assertEqual(d, ("raise", 150)); self.assertTrue(g.place_action("hero", "raise", d[1])["ok"])
+
+
+class RaiseHistory(unittest.TestCase):
+    def setUp(self):
+        lg.reset_player("hero")
+
+    def test_opening_raise_does_not_activate_four_bet_defense(self):
+        opening = NoLimp().btn(C("Kh", "Jd"))
+        self.assertEqual(decide(opening, {"a": LAG}), ("raise", 60))
+        self.assertTrue(lg._MEMORY["hero"]["raised_pre"])
+        self.assertIsNone(lg._MEMORY["hero"]["three_bet_to"])
+        response = state(
+            C("Kh", "Jd"),
+            players=[("hero", 60, 940, False), ("a", 140, 860, False), ("b", 20, 980, True)],
+            dealer="hero", sb="a", bb="b", current_bet=140, pot=220,
+        )
+        # The base policy handles three-bet pots. The restricted FOUR_BET_CALL
+        # range must not override it merely because hero previously opened.
+        self.assertEqual(base(response, {"a": LAG})[0], "call")
+        self.assertEqual(decide(response, {"a": LAG}), base(response, {"a": LAG}))
+
+    def test_hero_contribution_prevents_reclassifying_a_reraise_as_an_open(self):
+        st = state(
+            C("Ah", "Jh"),
+            players=[("hero", 60, 940, False), ("a", 90, 910, False), ("b", 20, 980, True)],
+            dealer="hero", sb="a", bb="b", current_bet=90, pot=170,
+        )
+        ctx = lg.Ctx(st, "hero", {"a": LAG})
+        self.assertFalse(lg.single_raise_spot(ctx))
+        self.assertEqual(lg.guard_three_bet(ctx, ("call", 0)), ("call", 0))
+
+    def test_actual_three_bet_target_is_recorded_and_reset_next_hand(self):
+        st, stats = ThreeBet().bb_vs_open(C("Ah", "Jh"), LAG)
+        self.assertEqual(decide(st, stats), ("raise", 150))
+        self.assertEqual(lg._MEMORY["hero"]["three_bet_to"], 150)
+        reraised = state(
+            C("Ah", "Jh"),
+            players=[("hero", 150, 850, False), ("r", 400, 600, False), ("a", 10, 990, True)],
+            dealer="r", sb="a", bb="hero", current_bet=400, pot=560,
+        )
+        self.assertEqual(decide(reraised, stats), ("fold", 0))
+        reraised["hand_number"] += 1
+        ctx = lg.Ctx(reraised, "hero", stats)
+        self.assertFalse(ctx.mem["raised_pre"])
+        self.assertIsNone(ctx.mem["three_bet_to"])
 
 
 class ShoveCap(unittest.TestCase):

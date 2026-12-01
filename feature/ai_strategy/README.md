@@ -51,6 +51,9 @@ checks reuse the base equity, supplied ranges, side-pot price, and sampling seed
 there is no second uniform-range evaluation. Changed decisions retain their base
 evaluation and record the responsible guards in `diagnostics.leak_guard`.
 Per-player guard memory is cleared when a client or offline match starts.
+Opening raises and actual three-bet targets are tracked separately, so an
+opponent's response to an opening raise does not activate four-bet defense.
+Single-raise detection also accounts for hero's already committed street bet.
 
 ## Fixed 100-hand match objective
 

@@ -81,7 +81,8 @@ MIN_DRAW_OUTS = 8
 AGGRESSIVE_AF = 2.5
 MIN_HANDS = 10
 
-_MEMORY = {}                      # player_id -> {"hand": n, "called": set(), "raised_pre": bool}
+# Track opening raises separately from the target of an actual three-bet.
+_MEMORY = {}
 
 
 def reset_player(player_id):
@@ -110,9 +111,12 @@ class Ctx:
         self.to_call = max(0, self.current_bet - self.me["bet"])
         self.max_to = self.me["bet"] + self.me["stack"]
         self.position = _position(state, player_id)
-        self.mem = _MEMORY.setdefault(player_id, {"hand": None, "called": set(), "raised_pre": False})
+        self.mem = _MEMORY.setdefault(player_id, {
+            "hand": None, "called": set(), "raised_pre": False, "three_bet_to": None,
+        })
         if self.mem["hand"] != state.get("hand_number"):
-            self.mem.update(hand=state.get("hand_number"), called=set(), raised_pre=False)
+            self.mem.update(hand=state.get("hand_number"), called=set(),
+                            raised_pre=False, three_bet_to=None)
         self._rank = None
 
     @property
@@ -237,6 +241,10 @@ def single_raise_spot(ctx):
     """Exactly one raise so far: the top bet exceeds the blind and no opponent
     sits at a bet level strictly between the blind and the top bet (that would
     mean someone raised and was re-raised). Callers of the raise are allowed."""
+    # Hero's own contribution also matters: having already called or opened
+    # above the blind means a later increase is not the first raise we face.
+    if ctx.me["bet"] > ctx.bb:
+        return False
     if ctx.current_bet <= ctx.bb or ctx.current_bet > DEFEND_MAX_RAISE_BB * ctx.bb:
         return False
     return not any(ctx.bb < p["bet"] < ctx.current_bet for p in ctx.opps)
@@ -279,7 +287,8 @@ def guard_facing_raise(ctx, base):
     After our own 3-bet, a re-raise is answered only with FOUR_BET_CALL hands."""
     if not DEFEND_BLINDS or ctx.to_call == 0:
         return base
-    if ctx.mem["raised_pre"] and ctx.current_bet > ctx.bb:   # we 3-bet, they came back over the top
+    three_bet_to = ctx.mem.get("three_bet_to")
+    if three_bet_to is not None and ctx.current_bet > three_bet_to:
         return ("call", 0) if ctx.hand_key in FOUR_BET_CALL else ("fold", 0)
     if not single_raise_spot(ctx):
         return base                                      # 3-bet pots / shoves: leave to base
@@ -388,6 +397,8 @@ def make_decision(state, player_id, opponent_stats=None, *, opponent_ranges=None
     if final[0] == "call":
         ctx.mem["called"].add(ctx.street)
     if final[0] == "raise" and ctx.street == "PREFLOP":
+        if not ctx.mem["raised_pre"] and single_raise_spot(ctx):
+            ctx.mem["three_bet_to"] = final[1]
         ctx.mem["raised_pre"] = True
     if final == base.as_tuple():
         return base
