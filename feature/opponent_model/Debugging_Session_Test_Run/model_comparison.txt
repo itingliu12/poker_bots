@@ -1,0 +1,106 @@
+original    trained on 110 runs, held out 27
+model_debug trained on ['20261130_164229', '20261130_164431', '20261130_164923', '20261130_165338', '20261130_165903', '20261130_170851', '20261130_171438'] held out ['20261130_170327', '20261130_171159']
+
+### debug held-out (unseen by both sets)
+runs: 2, showdown hands: 54, decision points: 363
+  model                      NLL  vs base   top1   top3  mean_p
+  baseline                 2.214   +0.000  0.270  0.601   0.191
+  original:mlp             2.750   +0.536  0.289  0.540   0.206
+  original:mlp_kpis        4.977   +2.763  0.207  0.446   0.175
+  original:gru             2.595   +0.381  0.215  0.510   0.158
+  original:gru_kpis        4.032   +1.818  0.207  0.430   0.156
+  model_debug:mlp          2.362   +0.148  0.264  0.526   0.200
+  model_debug:mlp_kpis     2.384   +0.170  0.267  0.529   0.198
+  model_debug:gru          2.026   -0.188  0.278  0.620   0.171
+  model_debug:gru_kpis     2.019   -0.195  0.295  0.617   0.173
+
+  NLL by street
+                       points    baseline       o:mlp  o:mlp_kpis       o:gru  o:gru_kpis       d:mlp  d:mlp_kpis       d:gru  d:gru_kpis
+  PREFLOP                 120       2.329       2.696       4.635       2.454       3.022       2.368       2.367       2.050       2.039
+  FLOP                    105       2.226       2.979       5.362       2.736       4.526       2.337       2.428       2.043       2.047
+  TURN                     93       2.158       2.725       5.030       2.654       4.622       2.408       2.367       2.016       2.016
+  RIVER                    45       1.997       2.417       4.881       2.519       4.352       2.308       2.362       1.944       1.913
+
+  NLL by player (10+ points)
+                       points    baseline       o:mlp  o:mlp_kpis       o:gru  o:gru_kpis       d:mlp  d:mlp_kpis       d:gru  d:gru_kpis
+  Flop Queen               70       1.897       2.359       7.169       3.147       5.476       1.958       1.973       1.908       1.870
+  Group N                  30       2.519       2.864       3.019       2.164       2.568       2.774       2.618       2.031       1.927
+  csc4444-bot-j            28       2.372       1.934       2.447       2.052       5.205       2.728       2.914       2.133       2.190
+  csc4444-pokerbot         10       3.151       4.515       2.785       3.083       2.966       4.128       4.066       3.045       3.174
+  csc4444-pokerbot 2       15       1.921       3.302       6.562       2.657       4.272       1.878       1.986       1.651       1.630
+  gerald-lv3               82       2.413       2.384       4.288       2.122       3.002       2.471       2.348       1.996       1.956
+  gerald-v10               21       2.512       2.411       4.928       2.326       4.077       2.447       2.835       2.303       2.243
+  group-b                  11       1.893       1.439       2.278       1.936       3.056       2.108       1.811       1.762       1.848
+  groupM-poker-bot         12       1.441       6.864       9.749       4.844       7.494       1.535       1.657       1.791       1.804
+  group_h                  65       1.982       3.146       4.441       2.788       3.442       2.340       2.394       1.972       2.020
+
+### all class games (originals: unseen; debug: mostly training data)
+runs: 9, showdown hands: 264, decision points: 1872
+  model                      NLL  vs base   top1   top3  mean_p
+  baseline                 2.113   +0.000  0.321  0.593   0.214
+  original:mlp             3.055   +0.942  0.276  0.510   0.206
+  original:mlp_kpis        5.358   +3.245  0.241  0.478   0.193
+  original:gru             2.588   +0.475  0.228  0.496   0.175
+  original:gru_kpis        3.860   +1.747  0.208  0.477   0.176
+  model_debug:mlp          2.020   -0.093  0.330  0.628   0.243
+  model_debug:mlp_kpis     1.967   -0.146  0.346  0.639   0.248
+  model_debug:gru          1.942   -0.171  0.340  0.624   0.198
+  model_debug:gru_kpis     1.898   -0.215  0.355  0.636   0.214
+
+  NLL by street
+                       points    baseline       o:mlp  o:mlp_kpis       o:gru  o:gru_kpis       d:mlp  d:mlp_kpis       d:gru  d:gru_kpis
+  PREFLOP                 630       2.182       3.032       5.207       2.482       3.092       2.101       2.073       1.961       1.925
+  FLOP                    538       2.111       3.073       5.545       2.642       4.244       2.016       1.992       1.938       1.900
+  TURN                    477       2.081       3.009       5.304       2.621       4.212       1.969       1.876       1.926       1.880
+  RIVER                   227       1.996       3.174       5.452       2.686       4.345       1.916       1.807       1.935       1.858
+
+  NLL by player (10+ points)
+                       points    baseline       o:mlp  o:mlp_kpis       o:gru  o:gru_kpis       d:mlp  d:mlp_kpis       d:gru  d:gru_kpis
+  Flop Queen               70       1.897       2.359       7.169       3.147       5.476       1.958       1.973       1.908       1.870
+  Group N                 218       2.369       2.901       4.938       2.546       3.481       2.090       2.178       2.015       1.975
+  Indigo                   78       1.676       2.332       3.776       2.169       3.401       1.684       1.634       1.659       1.623
+  Slaughterer              77       1.968       3.192       5.143       2.421       3.053       1.891       1.707       1.874       1.904
+  csc4444-bot-j           228       1.762       2.303       3.974       2.414       4.479       1.677       1.644       1.688       1.677
+  csc4444-pokerbot        188       1.824       3.864       8.434       2.805       4.398       1.665       1.577       1.841       1.716
+  csc4444-pokerbot 2       62       1.465       5.094       6.656       3.331       5.056       1.294       1.379       1.521       1.400
+  csc4444-pokerbot 3       35       2.695       2.326       3.033       2.018       2.806       2.669       2.599       2.253       2.191
+  csc4444-pokerbot 4       85       2.674       2.469       6.227       2.232       3.491       2.411       2.410       2.322       2.184
+  gerald-lv2               23       3.056       2.418       2.741       2.134       2.652       3.244       3.086       2.526       2.452
+  gerald-lv3              116       2.365       2.413       4.715       2.099       3.135       2.337       2.099       1.943       1.913
+  gerald-v10               21       2.512       2.411       4.928       2.326       4.077       2.447       2.835       2.303       2.243
+  gerald-vmk3              65       2.182       2.955       4.673       2.415       3.144       1.941       2.055       1.823       1.755
+  group-1                  97       1.932       3.403       4.881       2.728       3.707       1.724       1.621       1.806       1.792
+  group-b                  89       2.389       2.197       4.146       1.998       3.149       2.176       2.051       2.028       1.979
+  group-bot                13       1.864       1.235       0.717       1.287       2.774       2.267       1.794       1.618       1.510
+  groupM-poker-bot        140       2.117       4.557       7.087       3.471       4.951       2.062       1.943       2.130       2.094
+  group_h                 218       2.341       3.465       4.685       2.727       3.488       2.412       2.386       2.131       2.151
+  jewel-bot                42       2.215       2.853       5.963       2.817       3.385       2.554       2.174       2.185       2.121
+
+### original held-out (unseen by both sets)
+runs: 27, showdown hands: 680, decision points: 4262
+  model                      NLL  vs base   top1   top3  mean_p
+  baseline                 2.106   +0.000  0.313  0.596   0.211
+  original:mlp             1.647   -0.459  0.449  0.733   0.339
+  original:mlp_kpis        1.317   -0.790  0.534  0.789   0.429
+  original:gru             1.561   -0.545  0.463  0.748   0.339
+  original:gru_kpis        1.334   -0.772  0.519  0.770   0.412
+  model_debug:mlp          2.182   +0.076  0.325  0.578   0.227
+  model_debug:mlp_kpis     2.240   +0.134  0.324  0.554   0.222
+  model_debug:gru          1.939   -0.167  0.366  0.626   0.183
+  model_debug:gru_kpis     1.912   -0.194  0.398  0.635   0.198
+
+  NLL by street
+                       points    baseline       o:mlp  o:mlp_kpis       o:gru  o:gru_kpis       d:mlp  d:mlp_kpis       d:gru  d:gru_kpis
+  PREFLOP                2357       1.803       1.373       1.167       1.350       1.208       1.808       1.832       1.831       1.805
+  FLOP                    890       2.517       1.953       1.475       1.820       1.484       2.595       2.611       2.078       2.046
+  TURN                    683       2.471       1.974       1.511       1.818       1.486       2.704       2.778       2.076       2.047
+  RIVER                   332       2.403       2.104       1.552       1.842       1.517       2.654       3.030       2.058       2.041
+
+  NLL by player (10+ points)
+                       points    baseline       o:mlp  o:mlp_kpis       o:gru  o:gru_kpis       d:mlp  d:mlp_kpis       d:gru  d:gru_kpis
+  csc4444-bot-j           285       2.119       1.910       1.911       1.998       1.729       2.201       2.364       1.922       1.909
+  lag-bot-1               794       2.086       1.712       1.341       1.617       1.384       2.137       2.223       1.899       1.857
+  loose-passive-bot-1     845       2.444       2.114       1.784       1.947       1.816       2.730       2.610       2.336       2.378
+  peter-bot-1             825       2.066       1.401       1.135       1.355       1.146       2.086       2.056       1.867       1.818
+  tag-bot-1               810       1.938       1.370       1.144       1.304       1.188       1.853       2.029       1.763       1.731
+  tight-passive-bot-1     703       1.958       1.516       0.899       1.398       0.927       2.059       2.222       1.802       1.736
