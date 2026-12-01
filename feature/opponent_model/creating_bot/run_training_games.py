@@ -89,7 +89,10 @@ def stop_process(proc, timeout=15):
     """Ctrl+C first, so bots run their exit code (bot_client saves its log)."""
     if proc.poll() is not None:
         return
-    proc.send_signal(signal.SIGINT)
+    if os.name == "nt":
+        proc.terminate()                 # Windows subprocesses can't receive SIGINT
+    else:
+        proc.send_signal(signal.SIGINT)
     try:
         proc.wait(timeout)
     except subprocess.TimeoutExpired:

@@ -1,6 +1,8 @@
 # Staged decision policy
 
-`strategy.py` is used by `j_poker_bot/bot_client.py` and the offline `staged_bot`.
+`strategy.py` supplies the core policy. The live client and offline `staged_bot`
+both call `leak_guard.make_decision`, which applies the guards brought in from
+`main` and returns the same structured `Decision`.
 `make_decision` owns the complete decision pipeline for all four stages:
 it identifies the stage, collects context and legal actions, selects the evaluator,
 applies configured rules, and returns a `Decision`. Evaluators supply numerical
@@ -11,7 +13,7 @@ return-format wrappers.
 ## Interfaces
 
 ```python
-from feature.ai_strategy.strategy import make_decision
+from feature.ai_strategy.leak_guard import make_decision
 
 result = make_decision(state, player_id, opponent_stats,
                        opponent_ranges=ranges, samples=500, seed=42)
@@ -35,6 +37,20 @@ broadcast CSVs are unchanged. Evaluator failures also produce logger warnings.
 configuration using `config=...`; use `dataclasses.replace(DEFAULT_CONFIG, ...)`
 to derive one. Defaults retain the existing thresholds and sizing settings.
 A configuration name is recorded with each decision for reproducibility.
+
+## Guards merged from main
+
+The upstream guard layer adds position-dependent preflop opening and defense,
+three-bet/four-bet rules, flop/turn continuation checks, and a dangerous-board
+shove cap. Its tuning constants remain the upstream first guesses.
+
+The merge adaptation preserves structured decisions and checks every proposed
+action against the base policy's legal contract. Guards cannot override secured
+match leads, terminal match decisions, or evaluator-error fallbacks. Continuation
+checks reuse the base equity, supplied ranges, side-pot price, and sampling seed;
+there is no second uniform-range evaluation. Changed decisions retain their base
+evaluation and record the responsible guards in `diagnostics.leak_guard`.
+Per-player guard memory is cleared when a client or offline match starts.
 
 ## Fixed 100-hand match objective
 
@@ -167,7 +183,7 @@ Reproduce the paired 100-hand smoke comparison (scripted field, no live server):
 .venv/bin/python scripts/benchmark_match_objective.py --seeds 4
 ```
 
-`reports/match_objective_100.json` records 16 games per policy on four fresh seeds
+The pre-guard-merge artifact `reports/match_objective_100.json` records 16 games per policy on four fresh seeds
 and all seat rotations. Both modes finished first in 14/16 games, with zero
 illegal hero actions. Deadline mode used the secured-lead rule 854 times and
 finished with fewer average chips, illustrating that first place and chip
