@@ -23,7 +23,8 @@ else:
 PLAYER_ID = "csc4444-bot-j"
 PLAYER_NAME = "CSC 4444 Team J"
 
-SERVER_URL = os.getenv("POKER_WS_URL", "ws://18.220.254.140:8000/ws")
+# Live server: ws://18.220.254.140:8000/ws (set POKER_WS_URL to use it)
+SERVER_URL = os.getenv("POKER_WS_URL", "ws://localhost:8000/ws")
 
 # Set RECORD_RAW_LOG=0 to run the bot without saving the server's broadcasts
 RECORD_RAW_LOG = os.getenv("RECORD_RAW_LOG", "1") != "0"
