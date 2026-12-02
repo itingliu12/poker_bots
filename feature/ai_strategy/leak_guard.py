@@ -35,9 +35,13 @@ in the 2026-11-30 practice run, without changing strategy.py.
    (-2108, -1590) were exactly that. Guard: on a dangerous board, without a full
    house or the nut flush, cap the raise at pot size instead of all-in.
 
-Each guard is a function that takes (ctx, base_decision) and returns a decision;
-set a flag to False to switch it off. All thresholds are first guesses.
+Guards operate on action tuples internally; the public interface returns the
+same structured Decision as strategy.make_decision. Match safeguards, evaluator
+fallbacks and legal-action bounds take priority. Set a flag to False to switch
+a guard off. All upstream thresholds remain first guesses.
 """
+from dataclasses import replace
+
 from feature.ai_strategy import strategy
 from feature.evaluate_hand.count_suits import FULL_DECK
 from feature.evaluate_hand.hand_score import best_score, card_key
@@ -77,13 +81,23 @@ MIN_DRAW_OUTS = 8
 AGGRESSIVE_AF = 2.5
 MIN_HANDS = 10
 
-_MEMORY = {}                      # player_id -> {"hand": n, "called": set(), "raised_pre": bool}
+# Track opening raises separately from the target of an actual three-bet.
+_MEMORY = {}
+
+
+def reset_player(player_id):
+    """Clear per-hand guard memory when a client or offline match starts."""
+    _MEMORY.pop(player_id, None)
 
 
 # ---------------------------------------------------------------------------- context
 class Ctx:
-    def __init__(self, state, player_id, stats):
+    def __init__(self, state, player_id, stats, *, legal_actions=None,
+                 equity=None, required_equity=None):
         self.state, self.pid, self.stats = state, player_id, stats or {}
+        self.legal = legal_actions if legal_actions is not None else state.get("legal_actions")
+        self.equity = equity
+        self.required_equity = required_equity
         ps = state["players"]
         self.me = next(p for p in ps if p["id"] == player_id)
         self.hole = [card_key(c) for c in self.me["hole_cards"]]
@@ -92,14 +106,17 @@ class Ctx:
         self.opps = [p for p in ps if p["id"] != player_id and not p["folded"] and len(p["hole_cards"]) == 2]
         self.bb = state["big_blind"]
         self.pot = state["pot"]
-        self.current_bet = state["current_bet"]
+        self.current_bet = state.get("current_bet", max(p["bet"] for p in ps))
         self.min_raise = state.get("minimum_raise", self.bb)
         self.to_call = max(0, self.current_bet - self.me["bet"])
         self.max_to = self.me["bet"] + self.me["stack"]
         self.position = _position(state, player_id)
-        self.mem = _MEMORY.setdefault(player_id, {"hand": None, "called": set(), "raised_pre": False})
-        if self.mem["hand"] != state["hand_number"]:
-            self.mem.update(hand=state["hand_number"], called=set(), raised_pre=False)
+        self.mem = _MEMORY.setdefault(player_id, {
+            "hand": None, "called": set(), "raised_pre": False, "three_bet_to": None,
+        })
+        if self.mem["hand"] != state.get("hand_number"):
+            self.mem.update(hand=state.get("hand_number"), called=set(),
+                            raised_pre=False, three_bet_to=None)
         self._rank = None
 
     @property
@@ -132,9 +149,14 @@ class Ctx:
         return "unknown"
 
     def can_raise(self):
+        if self.legal is not None:
+            return "raise" in self.legal["actions"]
         return self.max_to > self.current_bet and any(not p["all_in"] for p in self.opps)
 
     def raise_to(self, target):
+        if self.legal is not None:
+            return int(min(max(target, self.legal["min_raise_target"]),
+                           self.legal["max_raise_target"]))
         return int(min(max(target, self.current_bet + self.min_raise), self.max_to))
 
     def bettor_stats(self):
@@ -219,6 +241,10 @@ def single_raise_spot(ctx):
     """Exactly one raise so far: the top bet exceeds the blind and no opponent
     sits at a bet level strictly between the blind and the top bet (that would
     mean someone raised and was re-raised). Callers of the raise are allowed."""
+    # Hero's own contribution also matters: having already called or opened
+    # above the blind means a later increase is not the first raise we face.
+    if ctx.me["bet"] > ctx.bb:
+        return False
     if ctx.current_bet <= ctx.bb or ctx.current_bet > DEFEND_MAX_RAISE_BB * ctx.bb:
         return False
     return not any(ctx.bb < p["bet"] < ctx.current_bet for p in ctx.opps)
@@ -261,7 +287,8 @@ def guard_facing_raise(ctx, base):
     After our own 3-bet, a re-raise is answered only with FOUR_BET_CALL hands."""
     if not DEFEND_BLINDS or ctx.to_call == 0:
         return base
-    if ctx.mem["raised_pre"] and ctx.current_bet > ctx.bb:   # we 3-bet, they came back over the top
+    three_bet_to = ctx.mem.get("three_bet_to")
+    if three_bet_to is not None and ctx.current_bet > three_bet_to:
         return ("call", 0) if ctx.hand_key in FOUR_BET_CALL else ("fold", 0)
     if not single_raise_spot(ctx):
         return base                                      # 3-bet pots / shoves: leave to base
@@ -285,8 +312,12 @@ def guard_continue(ctx, base):
     # Weak holding: demand a big equity cushion, bigger vs an aggressive bettor.
     bs = ctx.bettor_stats()
     extra = AGGRESSOR_EXTRA if bs.get("aggression_factor", 0) >= AGGRESSIVE_AF else 0.0
-    required = ctx.to_call / (ctx.pot + ctx.to_call)
-    equity = _postflop_equity(ctx)
+    # Reuse the base evaluation: keep supplied ranges, side-pot accounting and
+    # the caller's sampling seed instead of running a second uniform simulation.
+    required = ctx.required_equity
+    if required is None:
+        required = ctx.to_call / (ctx.pot + ctx.to_call)
+    equity = ctx.equity
     if equity is not None and equity >= required + CONTINUE_MARGIN + extra:
         return base
     return "fold", 0
@@ -305,44 +336,79 @@ def guard_shove_cap(ctx, base):
     return "raise", pot_raise
 
 
-def _postflop_equity(ctx):
-    try:
-        from feature.evaluate_hand.postflop_evaluator import evaluate_postflop
-        return evaluate_postflop(ctx.me["hole_cards"], ctx.state["community_cards"],
-                                 num_opponents=max(1, len(ctx.opps)), samples=400,
-                                 time_limit=0.3, max_exact_outcomes=5000).showdown_equity
-    except Exception:
-        return None
-
 
 # ---------------------------------------------------------------------------- entry point
 def make_decision(state, player_id, opponent_stats=None, *, opponent_ranges=None, **kwargs):
-    """Drop-in for strategy.make_decision: same inputs, same (action, amount) output."""
-    base = strategy.make_decision(state, player_id, opponent_stats, opponent_ranges=opponent_ranges, **kwargs)
-    try:
-        ctx = Ctx(state, player_id, opponent_stats)
-    except Exception:
-        return base                                      # hidden cards / odd snapshot: never crash
-    if not ctx.opps:
+    """Apply upstream guards while preserving the structured Decision contract.
+
+    Match-objective overrides and evaluator fallbacks remain authoritative.
+    Guards work on action tuples internally; callers always receive a Decision
+    retaining the base evaluation, uncertainty, and diagnostic information.
+    """
+    base = strategy.make_decision(
+        state, player_id, opponent_stats, opponent_ranges=opponent_ranges, **kwargs
+    )
+    if base.reason_code in {
+        "secured_match_lead", "terminal_match_call", "terminal_match_fold",
+        "evaluation_error", "no_opponents",
+    }:
         return base
     try:
-        if ctx.street == "PREFLOP":
-            final = guard_open_or_fold(ctx, base)
-            final = guard_three_bet(ctx, final)
-            final = guard_facing_raise(ctx, final)
-        else:
-            final = guard_continue(ctx, base)
-            final = guard_shove_cap(ctx, final)
-    except Exception as exc:                             # a guard bug must never cost the turn
+        ctx = Ctx(
+            state, player_id, opponent_stats,
+            legal_actions=base.diagnostics["legal_actions"],
+            equity=base.diagnostics.get("policy_equity"),
+            required_equity=base.diagnostics.get("required_equity"),
+        )
+    except Exception:
+        return base
+    if not ctx.opps:
+        return base
+
+    final = base.as_tuple()
+    changes = []
+    try:
+        guards = ((guard_open_or_fold, guard_three_bet, guard_facing_raise)
+                  if ctx.street == "PREFLOP" else (guard_continue, guard_shove_cap))
+        for guard in guards:
+            updated = guard(ctx, final)
+            if updated != final:
+                changes.append({"guard": guard.__name__, "before": list(final),
+                                "after": list(updated)})
+            final = updated
+        action, target = final
+        # A new heuristic must not bypass closed raising rights or stack bounds.
+        if action not in ctx.legal["actions"]:
+            raise ValueError(f"Guard proposed unavailable action: {action}")
+        if action == "raise" and (
+            type(target) is not int
+            or not ctx.legal["min_raise_target"] <= target <= ctx.legal["max_raise_target"]
+        ):
+            raise ValueError("Guard proposed a raise outside legal bounds")
+        if action != "raise" and target != 0:
+            raise ValueError("Only raise actions accept a target")
+    except Exception as exc:
         print("leak_guard error:", exc)
-        final = base
-    if final != base:
-        print(f"leak_guard: {ctx.street} {ctx.position} {base} -> {final}")
+        return replace(base, diagnostics={
+            **base.diagnostics,
+            "leak_guard": {"status": "rejected", "error": str(exc)},
+        })
+
     if final[0] == "call":
         ctx.mem["called"].add(ctx.street)
     if final[0] == "raise" and ctx.street == "PREFLOP":
+        if not ctx.mem["raised_pre"] and single_raise_spot(ctx):
+            ctx.mem["three_bet_to"] = final[1]
         ctx.mem["raised_pre"] = True
-    return final
-
-
-choose_action = make_decision
+    if final == base.as_tuple():
+        return base
+    print(f"leak_guard: {ctx.street} {ctx.position} {base.as_tuple()} -> {final}")
+    return replace(
+        base, action=final[0], raise_target=final[1], reason_code="leak_guard_override",
+        diagnostics={
+            **base.diagnostics,
+            "position_modeled": ctx.street == "PREFLOP",
+            "leak_guard": {"status": "applied", "position": ctx.position,
+                           "base_reason_code": base.reason_code, "changes": changes},
+        },
+    )

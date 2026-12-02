@@ -86,13 +86,15 @@ def load_engine(server_dir=None):
     return SeededEngine
 
 
-def table_state(engine, player_id):
+def table_state(engine, player_id, match_total_hands=None):
     """What the server would send this seat. current_bet and minimum_raise are
     added because the newer server broadcasts them and raise_bot relies on
     them; the engine tracks both."""
     state = engine.snapshot(player_id)
     state["current_bet"] = engine.current_bet
     state["minimum_raise"] = engine.minimum_raise
+    if match_total_hands is not None:
+        state["match_total_hands"] = match_total_hands
     return state
 
 
@@ -131,7 +133,7 @@ def play_game(config, game_id, seed, rotation, engine_cls, on_broadcast=None):
 
     def broadcast():
         for pid, bot in bots.items():
-            bot.observe(table_state(engine, pid))
+            bot.observe(table_state(engine, pid, config.hands_per_game))
         if on_broadcast:
             on_broadcast(engine)
 
@@ -147,12 +149,17 @@ def play_game(config, game_id, seed, rotation, engine_cls, on_broadcast=None):
         broadcast()
 
         for _ in range(MAX_ACTIONS_PER_HAND):
+            if engine.phase == "SHOWDOWN":
+                # The live server waits for its reveal timer; offline play can
+                # finalize after broadcast() has exposed the showdown snapshot.
+                engine.finalize_showdown()
+                broadcast()
             if engine.phase == "WAITING":
                 break
             pid = engine.current_turn
             if pid is None:
                 raise GameError(f"hand {hand_number}: phase {engine.phase} but nobody to act")
-            state = table_state(engine, pid)
+            state = table_state(engine, pid, config.hands_per_game)
             t0 = time.perf_counter()
             action, amount = bots[pid].act(state)
             ms = (time.perf_counter() - t0) * 1000

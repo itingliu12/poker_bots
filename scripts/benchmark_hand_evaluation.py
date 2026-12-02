@@ -25,7 +25,20 @@ from j_poker_bot import poker_ai
 
 
 def benchmark(hands, players, seed, server_repo, range_mode="off"):
-    spec = importlib.util.spec_from_file_location("benchmark_server_engine", server_repo / "app/engine.py")
+    # Load a real package namespace so engine-relative imports (such as .pots)
+    # resolve. Isolate each selected server from any app module already imported.
+    server_repo = Path(server_repo).resolve()
+    package_name = "benchmark_server_" + hashlib.sha256(str(server_repo).encode()).hexdigest()[:12]
+    package_spec = importlib.util.spec_from_file_location(
+        package_name, server_repo / "app/__init__.py",
+        submodule_search_locations=[str(server_repo / "app")],
+    )
+    package = importlib.util.module_from_spec(package_spec)
+    sys.modules[package_name] = package
+    package_spec.loader.exec_module(package)
+    spec = importlib.util.spec_from_file_location(
+        package_name + ".engine", server_repo / "app/engine.py"
+    )
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -143,7 +156,10 @@ if __name__ == "__main__":
     parser.add_argument("--hands", type=int, default=50)
     parser.add_argument("--players", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--server-repo", type=Path, default=ROOT.parent / "ai-poker-server")
+    default_server = ROOT / "ai-poker-server"
+    if not (default_server / "app/engine.py").exists():
+        default_server = ROOT.parent / "ai-poker-server"
+    parser.add_argument("--server-repo", type=Path, default=default_server)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--range-mode", choices=("off", "shadow", "on"), default="off")
     args = parser.parse_args()

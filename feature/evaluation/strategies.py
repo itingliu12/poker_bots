@@ -17,6 +17,7 @@ then use "strategy": "my_bot" in an experiment config. Constructor keyword
 arguments come from the seat's "params" in the config.
 """
 
+from dataclasses import replace
 import contextlib
 import io
 import random
@@ -193,22 +194,29 @@ class StagedBot(_TrackedBot):
     Carlo budget (the bot's default is 500); each decision's seed comes from
     this seat's rng."""
 
-    def __init__(self, use_opponent_model=True, range_model=False, samples=500):
+    def __init__(self, use_opponent_model=True, range_model=False, samples=500, match_hands=100):
         super().__init__(use_opponent_model, range_model)
-        from feature.ai_strategy import strategy
-        self._decide = strategy.make_decision
+        from feature.ai_strategy import leak_guard, strategy
+        self._decide = leak_guard.make_decision
+        self._reset_guard = leak_guard.reset_player
+        self.config = replace(strategy.DEFAULT_CONFIG, match_hands=match_hands)
         self.samples = samples
+
+    def start_game(self, player_id, seed):
+        super().start_game(player_id, seed)
+        self._reset_guard(player_id)
 
     def act(self, state):
         stats, ranges = self.opponent_inputs()
         return self._decide(state, self.player_id, stats, opponent_ranges=ranges,
-                            samples=self.samples, seed=self.rng.getrandbits(32))
+                            samples=self.samples, seed=self.rng.getrandbits(32),
+                            config=self.config).as_tuple()
 
 
 @register("staged_bot_no_model", "Live bot policy with opponent stats switched off.")
 class StagedBotNoModel(StagedBot):
-    def __init__(self, samples=500):
-        super().__init__(use_opponent_model=False, samples=samples)
+    def __init__(self, samples=500, match_hands=100):
+        super().__init__(use_opponent_model=False, samples=samples, match_hands=match_hands)
 
 
 @register("street_bot", "Street-by-street rule bot (feature/ai_strategy/j_poker_bot_peter.py): "

@@ -10,14 +10,12 @@ import websockets
 # Package imports support offline tests; script imports keep the terminal command.
 if __package__:
     from .opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
-
-    # The live bot uses the staged preflop/flop/turn/river policy.
-    from feature.ai_strategy.leak_guard import make_decision as choose_action
 else:
     from opponent_model import RAW_LOG_DIR, OpponentTracker, record_raw_log
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from feature.ai_strategy.leak_guard import make_decision as choose_action
+
+from feature.ai_strategy.leak_guard import make_decision, reset_player
 
 
 PLAYER_ID = "csc4444-bot-j"
@@ -32,21 +30,6 @@ RECORD_RAW_LOG = os.getenv("RECORD_RAW_LOG", "1") != "0"
 # Use main's opponent model during normal play. Shadow records predictions
 # without using them for decisions; off explicitly selects uniform ranges.
 RANGE_MODEL = os.getenv("RANGE_MODEL", "on").lower()
-
-
-def normalize_decision(decision):
-    """Accept staged (action, raise_target) decisions and legacy action strings."""
-    if isinstance(decision, (tuple, list)):
-        if len(decision) != 2:
-            raise ValueError("Decision tuples must contain action and raise target")
-        action, amount = decision
-    else:
-        action, amount = decision, 0
-    if action not in ("fold", "check", "call", "raise"):
-        raise ValueError(f"Unknown action: {action}")
-    if action != "raise":
-        amount = 0
-    return action, int(amount or 0)
 
 
 async def record_raw_log_quietly():
@@ -64,6 +47,7 @@ async def run_bot():
 
     print(f"Connecting to {SERVER_URL}")
 
+    reset_player(PLAYER_ID)
     tracker = OpponentTracker(PLAYER_ID, range_mode=RANGE_MODEL)
     print(
         "Opponent model:",
@@ -113,24 +97,24 @@ async def run_bot():
                     if decision == last_decision:
                         continue
                     last_decision = decision
-                    action, amount = normalize_decision(
-                        choose_action(
-                            state,
-                            PLAYER_ID,
-                            tracker.historical_stats(),
-                            opponent_ranges=tracker.equity_ranges(),
-                        )
+                    policy_decision = make_decision(
+                        state,
+                        PLAYER_ID,
+                        tracker.historical_stats(),
+                        opponent_ranges=tracker.equity_ranges(),
                     )
+                    print("Policy decision:", json.dumps(policy_decision.to_payload(), sort_keys=True))
 
                     action_message = {
                         "type": "action",
-                        "action": action,
-                        "amount": amount,
+                        "action": policy_decision.action,
+                        "amount": policy_decision.raise_target,
                     }
 
                     await ws.send(json.dumps(action_message))
 
-                    print(f"Sent action: {action}" + (f" {amount}" if amount else ""))
+                    print(f"Sent action: {policy_decision.action}"
+                          + (f" {policy_decision.raise_target}" if policy_decision.raise_target else ""))
 
                 elif message_type == "action_result":
                     result = message["payload"]

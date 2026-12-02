@@ -33,12 +33,12 @@ def state(hero_cards, board=(), *, players, dealer, sb, bb, current_bet, pot, mi
 
 def decide(st, stats=None):
     with redirect_stdout(io.StringIO()):
-        return lg.make_decision(st, "hero", stats or {})
+        return lg.make_decision(st, "hero", stats or {}, seed=42).as_tuple()
 
 
 def base(st, stats=None):
     with redirect_stdout(io.StringIO()):
-        return strategy.make_decision(st, "hero", stats or {})
+        return strategy.make_decision(st, "hero", stats or {}, seed=42).as_tuple()
 
 
 class NoLimp(unittest.TestCase):
@@ -174,10 +174,10 @@ class ThreeBet(unittest.TestCase):
     def test_4bet_defense(self):
         # we 3-bet earlier this hand (memory), now facing a 4-bet: continue QQ+/AK only
         st, stats = self.bb_vs_open(C("Ah", "Jh"), LAG, raise_to=540)
-        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True)
+        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True, three_bet_to=180)
         self.assertEqual(decide(st, stats), ("fold", 0))
         st, stats = self.bb_vs_open(C("Ah", "Ad"), LAG, raise_to=540)
-        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True)
+        lg.Ctx(st, "hero", stats).mem.update(raised_pre=True, three_bet_to=180)
         self.assertEqual(decide(st, stats), ("call", 0))
 
     def test_engine_accepts_3bet(self):
@@ -187,6 +187,51 @@ class ThreeBet(unittest.TestCase):
         snap = g.snapshot("hero"); next(p for p in snap["players"] if p["id"] == "hero")["hole_cards"] = C("Kd", "Kc")
         d = decide(snap, {"a": LAG})
         self.assertEqual(d, ("raise", 150)); self.assertTrue(g.place_action("hero", "raise", d[1])["ok"])
+
+
+class RaiseHistory(unittest.TestCase):
+    def setUp(self):
+        lg.reset_player("hero")
+
+    def test_opening_raise_does_not_activate_four_bet_defense(self):
+        opening = NoLimp().btn(C("Kh", "Jd"))
+        self.assertEqual(decide(opening, {"a": LAG}), ("raise", 60))
+        self.assertTrue(lg._MEMORY["hero"]["raised_pre"])
+        self.assertIsNone(lg._MEMORY["hero"]["three_bet_to"])
+        response = state(
+            C("Kh", "Jd"),
+            players=[("hero", 60, 940, False), ("a", 140, 860, False), ("b", 20, 980, True)],
+            dealer="hero", sb="a", bb="b", current_bet=140, pot=220,
+        )
+        # The base policy handles three-bet pots. The restricted FOUR_BET_CALL
+        # range must not override it merely because hero previously opened.
+        self.assertEqual(base(response, {"a": LAG})[0], "call")
+        self.assertEqual(decide(response, {"a": LAG}), base(response, {"a": LAG}))
+
+    def test_hero_contribution_prevents_reclassifying_a_reraise_as_an_open(self):
+        st = state(
+            C("Ah", "Jh"),
+            players=[("hero", 60, 940, False), ("a", 90, 910, False), ("b", 20, 980, True)],
+            dealer="hero", sb="a", bb="b", current_bet=90, pot=170,
+        )
+        ctx = lg.Ctx(st, "hero", {"a": LAG})
+        self.assertFalse(lg.single_raise_spot(ctx))
+        self.assertEqual(lg.guard_three_bet(ctx, ("call", 0)), ("call", 0))
+
+    def test_actual_three_bet_target_is_recorded_and_reset_next_hand(self):
+        st, stats = ThreeBet().bb_vs_open(C("Ah", "Jh"), LAG)
+        self.assertEqual(decide(st, stats), ("raise", 150))
+        self.assertEqual(lg._MEMORY["hero"]["three_bet_to"], 150)
+        reraised = state(
+            C("Ah", "Jh"),
+            players=[("hero", 150, 850, False), ("r", 400, 600, False), ("a", 10, 990, True)],
+            dealer="r", sb="a", bb="hero", current_bet=400, pot=560,
+        )
+        self.assertEqual(decide(reraised, stats), ("fold", 0))
+        reraised["hand_number"] += 1
+        ctx = lg.Ctx(reraised, "hero", stats)
+        self.assertFalse(ctx.mem["raised_pre"])
+        self.assertIsNone(ctx.mem["three_bet_to"])
 
 
 class ShoveCap(unittest.TestCase):
@@ -232,6 +277,80 @@ class SafetyAndEngine(unittest.TestCase):
         snap = g2.snapshot("hero"); next(p for p in snap["players"] if p["id"] == "hero")["hole_cards"] = C("Jh", "Td")
         d = decide(snap, {"a": LAG})
         self.assertEqual(d, ("call", 0)); self.assertTrue(g2.place_action("hero", "call")["ok"])
+
+
+class StructuredIntegration(unittest.TestCase):
+    def setUp(self):
+        lg.reset_player("hero")
+
+    def test_override_retains_evaluation_and_explains_changed_action(self):
+        st = NoLimp().btn(C("Kh", "Jd"))
+        original = strategy.make_decision(st, "hero", seed=42)
+        result = lg.make_decision(st, "hero", seed=42)
+        self.assertIsInstance(result, strategy.Decision)
+        self.assertEqual(result.as_tuple(), ("raise", 60))
+        self.assertEqual(result.evaluation, original.evaluation)
+        self.assertEqual(result.reason_code, "leak_guard_override")
+        self.assertEqual(result.diagnostics["leak_guard"]["base_reason_code"], original.reason_code)
+        self.assertTrue(result.diagnostics["position_modeled"])
+
+    def test_match_decisions_bypass_guards(self):
+        from test_match_objective import final_table, weights
+        cases = [
+            (final_table(hero_stack=2200, leader_stack=1300, hand_number=95), weights(4, 1)),
+            (final_table(), weights(4, 1)),
+            (final_table(hero_stack=500, leader_stack=600), weights(1, 3)),
+        ]
+        for st, ranges in cases:
+            with self.subTest(stacks=[p["stack"] for p in st["players"]]):
+                original = strategy.make_decision(st, "hero", opponent_ranges=ranges, seed=42)
+                with patch.object(lg.Ctx, "__init__", side_effect=AssertionError("must bypass")) as context:
+                    result = lg.make_decision(st, "hero", opponent_ranges=ranges, seed=42)
+                context.assert_not_called()
+                self.assertEqual(result, original)
+
+    def test_evaluation_failure_cannot_be_overridden(self):
+        st = NoLimp().btn(C("Kh", "Jd"))
+        with patch.object(strategy, "evaluate_preflop_data", side_effect=ValueError("invalid table")), \
+                patch.object(lg, "guard_open_or_fold") as guard:
+            result = lg.make_decision(st, "hero")
+        guard.assert_not_called()
+        self.assertEqual(result.reason_code, "evaluation_error")
+        self.assertEqual(result.action, "fold")
+
+    def test_illegal_override_keeps_legal_base_action(self):
+        st = NoLimp().btn(C("Kh", "Jd"))
+        st["legal_actions"] = {"actions": ["fold", "call"],
+                               "min_raise_target": None, "max_raise_target": None}
+        original = strategy.make_decision(st, "hero", seed=42)
+        def illegal_override(ctx, current):
+            return "raise", 60
+
+        with patch.object(lg, "guard_open_or_fold", new=illegal_override):
+            result = lg.make_decision(st, "hero", seed=42)
+        self.assertEqual(result.as_tuple(), original.as_tuple())
+        self.assertEqual(result.diagnostics["leak_guard"]["status"], "rejected")
+        self.assertIn("unavailable action", result.diagnostics["leak_guard"]["error"])
+
+    def test_guard_reuses_range_equity_and_seed_without_second_simulation(self):
+        from types import SimpleNamespace
+        st, stats = ContinueCheck().facing(C("Qh", "8d"), C("Kc", "7s", "2d"))
+        evaluation = SimpleNamespace(to_strategy_payload=lambda: {"showdown_equity": .65})
+        ranges = {"a": {((14, 0), (14, 1)): 1}}
+        with patch.object(strategy, "evaluate_postflop", return_value=evaluation) as evaluator:
+            result = lg.make_decision(st, "hero", stats, opponent_ranges=ranges, seed=123)
+        evaluator.assert_called_once()
+        self.assertEqual(evaluator.call_args.kwargs["seed"], 123)
+        self.assertEqual(evaluator.call_args.kwargs["opponent_ranges"], [ranges["a"]])
+        self.assertEqual(result.action, "call")
+
+    def test_new_match_clears_guard_memory(self):
+        from feature.evaluation.strategies import create
+        bot = create("staged_bot", use_opponent_model=False)
+        bot.start_game("hero", 1)
+        lg._MEMORY["hero"] = {"hand": 1, "called": set(), "raised_pre": True}
+        bot.start_game("hero", 2)
+        self.assertNotIn("hero", lg._MEMORY)
 
 
 if __name__ == "__main__":

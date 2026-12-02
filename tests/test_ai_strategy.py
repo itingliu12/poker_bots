@@ -3,12 +3,6 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from feature.ai_strategy.strategy import (
-    choose_action,
-    decide,
-    decide_flop,
-    decide_preflop,
-    decide_river,
-    decide_turn,
     get_stage,
     make_decision,
 )
@@ -54,46 +48,37 @@ class AIStrategyTests(unittest.TestCase):
             with self.subTest(stage=stage):
                 self.assertEqual(get_stage(state(community=board)), stage)
 
-    def test_make_decision_dispatches_to_stage_handlers(self):
-        community = [
+    def test_unified_decision_selects_evaluator_and_stage_configuration(self):
+        board = [
             {"rank": 14, "suit": "hearts"},
             {"rank": 13, "suit": "clubs"},
             {"rank": 2, "suit": "diamonds"},
+            {"rank": 7, "suit": "spades"},
+            {"rank": 4, "suit": "clubs"},
         ]
-        table = state(community=community)
-        with patch(
-            "feature.ai_strategy.strategy.decide_flop",
-            return_value=("check", 0),
-        ) as flop:
-            self.assertEqual(make_decision(table, "hero"), ("check", 0))
-            flop.assert_called_once()
-
-        with patch(
-            "feature.ai_strategy.strategy.decide_preflop",
-            return_value=("fold", 0),
-        ) as preflop:
-            self.assertEqual(make_decision(state(), "hero"), ("fold", 0))
+        with patch("feature.ai_strategy.strategy.evaluate_preflop_data", return_value={
+            "equity_vs_random": 0.55, "percentile_from_top": 0.2,
+        }) as preflop, patch("feature.ai_strategy.strategy.evaluate_postflop") as postflop:
+            result = make_decision(state(), "hero")
+            self.assertEqual((result.stage, result.action), ("preflop", "check"))
             preflop.assert_called_once()
-
-    def test_action_and_decision_interfaces_agree(self):
-        table = state()
-        with patch(
-            "feature.ai_strategy.strategy.strategy_handoff",
-            return_value={
-                "equity_vs_random": 0.55,
-                "percentile_from_top": 0.2,
-                "suggested_action": "check",
-                "estimated_call_pot_odds": None,
-            },
-        ):
-            self.assertEqual(choose_action(table, "hero"), "check")
-            self.assertEqual(make_decision(table, "hero"), ("check", 0))
-            self.assertEqual(decide(table, "hero"), ("check", 0))
+            postflop.assert_not_called()
+            for stage, size, expected in (("flop", 3, "raise"), ("turn", 4, "raise"), ("river", 5, "check")):
+                with self.subTest(stage=stage):
+                    preflop.reset_mock()
+                    postflop.reset_mock()
+                    postflop.return_value = SimpleNamespace(
+                        to_strategy_payload=lambda: {"showdown_equity": 0.71})
+                    result = make_decision(state(community=board[:size]), "hero")
+                    self.assertEqual((result.stage, result.action), (stage, expected))
+                    preflop.assert_not_called()
+                    postflop.assert_called_once()
+                    self.assertEqual(postflop.call_args.args[1], board[:size])
 
     def test_preflop_strong_free_hand_can_raise(self):
         table = state(opponent_bet=10, bet=10, pot=30)
         with patch(
-            "feature.ai_strategy.strategy.strategy_handoff",
+            "feature.ai_strategy.strategy.evaluate_preflop_data",
             return_value={
                 "equity_vs_random": 0.80,
                 "percentile_from_top": 0.02,
@@ -101,14 +86,14 @@ class AIStrategyTests(unittest.TestCase):
                 "estimated_call_pot_odds": 0.25,
             },
         ):
-            action, target = make_decision(table, "hero")
+            action, target = make_decision(table, "hero").as_tuple()
         self.assertEqual(action, "raise")
         self.assertGreater(target, table["current_bet"])
 
     def test_preflop_short_call_folds_below_equity_threshold(self):
         table = state(opponent_bet=20, bet=10, pot=30)
         with patch(
-            "feature.ai_strategy.strategy.strategy_handoff",
+            "feature.ai_strategy.strategy.evaluate_preflop_data",
             return_value={
                 "equity_vs_random": 0.20,
                 "percentile_from_top": 0.75,
@@ -116,7 +101,7 @@ class AIStrategyTests(unittest.TestCase):
                 "estimated_call_pot_odds": 0.25,
             },
         ):
-            self.assertEqual(make_decision(table, "hero"), ("fold", 0))
+            self.assertEqual(make_decision(table, "hero").as_tuple(), ("fold", 0))
 
     def test_postflop_free_check(self):
         table = state(
@@ -131,7 +116,7 @@ class AIStrategyTests(unittest.TestCase):
             to_strategy_payload=lambda: {"street": "flop", "showdown_equity": 0.40}
         )
         with patch("feature.ai_strategy.strategy.evaluate_postflop", return_value=result):
-            self.assertEqual(make_decision(table, "hero"), ("check", 0))
+            self.assertEqual(make_decision(table, "hero").as_tuple(), ("check", 0))
 
     def test_turn_stage_uses_turn_policy(self):
         table = state(
@@ -146,7 +131,7 @@ class AIStrategyTests(unittest.TestCase):
             to_strategy_payload=lambda: {"street": "turn", "showdown_equity": 0.69}
         )
         with patch("feature.ai_strategy.strategy.evaluate_postflop", return_value=result):
-            self.assertEqual(decide_turn(table, "hero"), ("check", 0))
+            self.assertEqual(make_decision(table, "hero").as_tuple(), ("check", 0))
 
     def test_river_stage_uses_river_policy(self):
         table = state(
@@ -162,7 +147,7 @@ class AIStrategyTests(unittest.TestCase):
             to_strategy_payload=lambda: {"street": "river", "showdown_equity": 0.71}
         )
         with patch("feature.ai_strategy.strategy.evaluate_postflop", return_value=result):
-            self.assertEqual(decide_river(table, "hero"), ("check", 0))
+            self.assertEqual(make_decision(table, "hero").as_tuple(), ("check", 0))
 
     def test_postflop_calls_above_required_equity(self):
         table = state(
@@ -179,12 +164,12 @@ class AIStrategyTests(unittest.TestCase):
             to_strategy_payload=lambda: {"street": "flop", "showdown_equity": 0.60}
         )
         with patch("feature.ai_strategy.strategy.evaluate_postflop", return_value=result):
-            self.assertEqual(make_decision(table, "hero"), ("call", 0))
+            self.assertEqual(make_decision(table, "hero").as_tuple(), ("call", 0))
 
     def test_no_opponents_returns_free_safe_action(self):
         table = state()
         table["players"][1]["folded"] = True
-        self.assertEqual(make_decision(table, "hero"), ("check", 0))
+        self.assertEqual(make_decision(table, "hero").as_tuple(), ("check", 0))
 
 if __name__ == "__main__":
     unittest.main()
