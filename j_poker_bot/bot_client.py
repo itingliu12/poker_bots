@@ -20,7 +20,7 @@ from feature.ai_strategy.leak_guard import make_decision, reset_player
 
 
 PLAYER_ID = "csc4444-bot-j"
-PLAYER_NAME = "CSC 4444 Team J"
+PLAYER_NAME = "Lao of Probabilities"
 
 # Live server: ws://18.220.254.140:8000/ws (set POKER_WS_URL to use it)
 SERVER_URL = os.getenv("POKER_WS_URL", "ws://localhost:8000/ws")
