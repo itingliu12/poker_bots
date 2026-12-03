@@ -196,15 +196,10 @@ class StagedBot(_TrackedBot):
 
     def __init__(self, use_opponent_model=True, range_model=False, samples=500, match_hands=100):
         super().__init__(use_opponent_model, range_model)
-        from feature.ai_strategy import leak_guard, strategy
-        self._decide = leak_guard.make_decision
-        self._reset_guard = leak_guard.reset_player
+        from feature.ai_strategy import strategy
+        self._decide = strategy.make_decision
         self.config = replace(strategy.DEFAULT_CONFIG, match_hands=match_hands)
         self.samples = samples
-
-    def start_game(self, player_id, seed):
-        super().start_game(player_id, seed)
-        self._reset_guard(player_id)
 
     def act(self, state):
         stats, ranges = self.opponent_inputs()
