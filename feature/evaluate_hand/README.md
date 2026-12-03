@@ -254,9 +254,6 @@ Reproduce offline integrated checks (no server process or live actions):
 .venv/bin/python scripts/benchmark_hand_evaluation.py --hands 30 --players 3 --range-mode on
 ```
 
-`reports/merged_model_*.json` record this integration's timings, accepted actions,
-fallbacks and log/engine chip-accounting agreement. Tests/benchmarks preserve
-existing gameplay logs and write validation CSVs only to temporary directories.
-These scripted opponents and small samples establish functionality, not improved
-competitive strength. The bot still uses check/call/fold and simple pot odds;
-raising and side-pot adjustments remain unimplemented.
+These checks preserve existing gameplay logs and write validation CSVs only
+to temporary directories. They verify functionality rather than competitive
+strength.

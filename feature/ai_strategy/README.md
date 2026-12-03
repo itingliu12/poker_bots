@@ -1,8 +1,8 @@
 # Staged decision policy
 
-`strategy.py` supplies the core policy. The live client and offline `staged_bot`
-both call `leak_guard.make_decision`, which applies the guards brought in from
-`main` and returns the same structured `Decision`.
+`strategy.py` supplies the policy. The live client and offline `staged_bot`
+both call `strategy.make_decision` directly. The optional `leak_guard` module
+remains available separately but is not used by either entry point.
 `make_decision` owns the complete decision pipeline for all four stages:
 it identifies the stage, collects context and legal actions, selects the evaluator,
 applies configured rules, and returns a `Decision`. Evaluators supply numerical
@@ -13,7 +13,7 @@ return-format wrappers.
 ## Interfaces
 
 ```python
-from feature.ai_strategy.leak_guard import make_decision
+from feature.ai_strategy.strategy import make_decision
 
 result = make_decision(state, player_id, opponent_stats,
                        opponent_ranges=ranges, samples=500, seed=42)
@@ -179,16 +179,3 @@ been optimized, and these changes do not establish improved competitive results.
 Regression coverage includes folded contributions, unequal all-ins, per-pot
 ties, blocker collisions, legal short raises, betting that has not reopened,
 timeouts, metadata preservation, and engine acceptance of advertised actions.
-
-Reproduce the paired 100-hand smoke comparison (scripted field, no live server):
-
-```sh
-.venv/bin/python scripts/benchmark_match_objective.py --seeds 4
-```
-
-The pre-guard-merge artifact `reports/match_objective_100.json` records 16 games per policy on four fresh seeds
-and all seat rotations. Both modes finished first in 14/16 games, with zero
-illegal hero actions. Deadline mode used the secured-lead rule 854 times and
-finished with fewer average chips, illustrating that first place and chip
-expectation differ. This small field did not establish an improved win rate.
-The separate terminal-call regressions verify objective changes analytically.
