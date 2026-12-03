@@ -15,8 +15,8 @@ else:
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-# The live client uses the core strategy directly.
-from feature.ai_strategy.strategy import make_decision
+# Apply leak guards around the staged policy.
+from feature.ai_strategy.leak_guard import make_decision, reset_player
 
 
 PLAYER_ID = "csc4444-bot-j"
@@ -48,6 +48,7 @@ async def run_bot():
 
     print(f"Connecting to {SERVER_URL}")
 
+    reset_player(PLAYER_ID)
     tracker = OpponentTracker(PLAYER_ID, range_mode=RANGE_MODEL)
     print(
         "Opponent model:",

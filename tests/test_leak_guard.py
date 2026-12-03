@@ -349,14 +349,13 @@ class StructuredIntegration(unittest.TestCase):
         lg.reset_player("hero")
         self.assertNotIn("hero", lg._MEMORY)
 
-    def test_staged_bot_plays_without_guards(self):
-        # The live client and its offline mirror use the base strategy directly.
-        from feature.ai_strategy import strategy
+    def test_staged_bot_plays_with_guards(self):
+        # The live client and its offline mirror both enable the guard wrapper.
         from feature.evaluation.strategies import create
         from j_poker_bot import bot_client
         bot = create("staged_bot", use_opponent_model=False)
-        self.assertIs(bot._decide, strategy.make_decision)
-        self.assertIs(bot_client.make_decision, strategy.make_decision)
+        self.assertIs(bot._decide, lg.make_decision)
+        self.assertIs(bot_client.make_decision, lg.make_decision)
 
 
 if __name__ == "__main__":
