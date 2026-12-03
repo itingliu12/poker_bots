@@ -399,7 +399,6 @@ def make_decision(
         match["terminal_comparison"] = (
             "call_vs_fold" if terminal is not None else "missing_settlement_metadata"
         )
-
     # 3. Use the highest-betting opponent as the bettor-profile approximation.
     stats = opponent_stats or {}
     bettor = max(opponents, key=lambda p: p["bet"])
