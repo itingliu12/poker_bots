@@ -1,8 +1,8 @@
 # Staged decision policy
 
 `strategy.py` supplies the policy. The live client and offline `staged_bot`
-both call `strategy.make_decision` directly. The optional `leak_guard` module
-remains available separately but is not used by either entry point.
+both call `leak_guard.make_decision`, which applies the enabled guards around
+`strategy.make_decision`.
 `make_decision` owns the complete decision pipeline for all four stages:
 it identifies the stage, collects context and legal actions, selects the evaluator,
 applies configured rules, and returns a `Decision`. Evaluators supply numerical

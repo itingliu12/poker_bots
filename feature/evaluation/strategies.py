@@ -189,17 +189,22 @@ class TeamBotNoModel(TeamBot):
 @register("staged_bot", "Live bot policy (feature/ai_strategy/strategy.py): separate "
                         "preflop/flop/turn/river rules with sized raises, opponent stats.")
 class StagedBot(_TrackedBot):
-    """feature/ai_strategy/strategy.make_decision, the policy bot_client.py
+    """feature/ai_strategy/leak_guard.make_decision, the policy bot_client.py
     plays with, called with the same inputs. `samples` is the postflop Monte
     Carlo budget (the bot's default is 500); each decision's seed comes from
     this seat's rng."""
 
     def __init__(self, use_opponent_model=True, range_model=False, samples=500, match_hands=100):
         super().__init__(use_opponent_model, range_model)
-        from feature.ai_strategy import strategy
-        self._decide = strategy.make_decision
+        from feature.ai_strategy import leak_guard, strategy
+        self._decide = leak_guard.make_decision
         self.config = replace(strategy.DEFAULT_CONFIG, match_hands=match_hands)
         self.samples = samples
+
+    def start_game(self, player_id, seed):
+        super().start_game(player_id, seed)
+        from feature.ai_strategy.leak_guard import reset_player
+        reset_player(player_id)
 
     def act(self, state):
         stats, ranges = self.opponent_inputs()
