@@ -100,3 +100,34 @@ python -m feature.opponent_model.hand_range_inference.deploy.simulate \
 
 It confirms the live path sees the same opponent actions as the offline logs and
 reports the time per update.
+
+## GRU models (default since 2026-12-01)
+
+`RANGE_MODEL_ARCH=gru` (the default) loads the two GRUs fine-tuned on the class
+games with 25% simulated hands:
+
+| model | checkpoint |
+|---|---|
+| base | `gru/checkpoints/model_org_debug/range_gru_mix25.pt` |
+| kpis | `gru_incl_kpis/checkpoints/model_org_debug/range_gru_kpis_mix25.pt` |
+
+`RANGE_MODEL_INPUTS=auto` still switches from base to kpis once every opponent
+in the hand has more than 20 finished hands. `RANGE_MODEL_ARCH=mlp` goes back
+to the original Bayesian-tracker models.
+
+The bot sees the same outputs as before (`deploy/gru_live.py`):
+
+- `probabilities()` and `update()`: the GRU's 10 group probabilities.
+- `weighted_ranges()`: same `{(card, card): weight}` format, over the holdings
+  still possible (our hole cards and the board removed). Hybrid by default:
+  the GRU sets each group's total, and a Bayesian tracker on the fine-tuned MLP
+  (`neural_network/checkpoints/model_org_debug/range_model_mix25.pt`) splits
+  it among the group's holdings, using the hand each holding makes on the
+  board. Example: opponent calls preflop, bets a K♥7♣2♠ flop; inside group 2
+  K♦T♥ (pair of kings) gets 3.22‰ and A♣Q♠ (ace high) 1.07‰, where an even
+  split gave both 1.79‰. Group totals are unchanged. Costs about 2-3 ms per
+  postflop action.
+
+  `RANGE_MODEL_SHAPE=even` turns the hybrid off (even split inside each group,
+  the GRU alone). If the MLP checkpoint cannot be loaded the bot prints a
+  warning and uses the even split.

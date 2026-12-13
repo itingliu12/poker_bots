@@ -16,16 +16,23 @@ Environment:
                        Shadow changes nothing about how the bot plays; "on" also
                        lets the bot's strategy read the ranges (see
                        j_poker_bot/opponent_model.py).
-    RANGE_MODEL_INPUTS "auto" (default), "base" or "kpis": which trained model
-                       reads opponents' actions. base is neural_network/ (27
-                       inputs); kpis is neural_network_incl_kpis/ (the same
-                       plus the player's running vpip, pfr, aggression,
-                       fold_rate, hands_seen). auto loads both and picks one
+    RANGE_MODEL_ARCH   "gru" (default) or "mlp": which pair of models.
+                       gru: the GRUs pretrained on the creating_bot runs and
+                       fine-tuned on the class games with 25% simulated hands
+                       (checkpoints/model_org_debug/range_gru_mix25.pt and
+                       range_gru_kpis_mix25.pt; see gru_live.py and
+                       finetune/). mlp: the original Bayesian-tracker models,
+                       neural_network/ and neural_network_incl_kpis/.
+    RANGE_MODEL_INPUTS "auto" (default), "base" or "kpis": which model of the
+                       pair reads opponents' actions. base has no KPIs; kpis
+                       adds the player's running vpip, pfr, aggression,
+                       fold_rate, hands_seen. auto loads both and picks one
                        per hand, at its start: kpis once EVERY opponent dealt
                        into the hand has more than AUTO_MIN_HANDS finished
                        hands of history, base otherwise.
     RANGE_MODEL_PATH   one checkpoint to load (no auto); overrides
-                       RANGE_MODEL_INPUTS. Its kind is read from the checkpoint.
+                       RANGE_MODEL_ARCH and RANGE_MODEL_INPUTS. Its kind (GRU or
+                       MLP, with or without KPIs) is read from the checkpoint.
 
 With the KPI model, each opponent's KPIs are counted live from the hands this
 bot has watched, finished hands only (as in training: never the current hand),
@@ -47,7 +54,14 @@ from feature.opponent_model.hand_range_inference.bayesian.tracker import (
     HandRangeTracker,
     ModelLikelihood,
 )
+from feature.opponent_model.hand_range_inference.deploy.gru_live import GRUHandRanges, GRUModel
 from feature.opponent_model.hand_range_inference.neural_network.train import DEFAULT_CHECKPOINT
+
+_RANGE_DIR = Path(__file__).resolve().parent.parent
+ARCHS = ("gru", "mlp")
+# The deployed GRU pair: fine-tuned on class games with 25% simulated hands
+GRU_CHECKPOINT = _RANGE_DIR / "gru" / "checkpoints" / "model_org_debug" / "range_gru_mix25.pt"
+GRU_KPI_CHECKPOINT = _RANGE_DIR / "gru_incl_kpis" / "checkpoints" / "model_org_debug" / "range_gru_kpis_mix25.pt"
 
 LOG_DIR = Path(__file__).resolve().parent / "logs"
 INPUTS = ("auto", "base", "kpis")
@@ -101,7 +115,7 @@ class LiveRangeTracker:
     def _load(self, path):
         if path:
             likelihood, ckpt = load_likelihood(Path(path))
-            if "kpis" in ckpt["features"]:
+            if ckpt["features"].get("kpis"):
                 self.kpis = LiveKpis(likelihood, ckpt["features"]["kpis"].get("window"))
             else:
                 self.base = likelihood
@@ -110,20 +124,27 @@ class LiveRangeTracker:
         inputs = os.getenv("RANGE_MODEL_INPUTS", "auto").lower()
         if inputs not in INPUTS:
             raise ValueError(f"RANGE_MODEL_INPUTS must be one of {INPUTS}, not {inputs!r}")
-        if inputs in ("auto", "base"):
-            self.base, _ = ModelLikelihood.from_checkpoint(DEFAULT_CHECKPOINT)
-        if inputs in ("auto", "kpis"):
+        arch = os.getenv("RANGE_MODEL_ARCH", "gru").lower()
+        if arch not in ARCHS:
+            raise ValueError(f"RANGE_MODEL_ARCH must be one of {ARCHS}, not {arch!r}")
+        if arch == "gru":
+            base_path, kpi_path = GRU_CHECKPOINT, GRU_KPI_CHECKPOINT
+        else:
             from feature.opponent_model.hand_range_inference.neural_network_incl_kpis.train import (
                 DEFAULT_CHECKPOINT as KPI_CHECKPOINT,
             )
+            base_path, kpi_path = DEFAULT_CHECKPOINT, KPI_CHECKPOINT
+        if inputs in ("auto", "base"):
+            self.base, _ = load_likelihood(base_path)
+        if inputs in ("auto", "kpis"):
             try:
-                likelihood, ckpt = load_likelihood(KPI_CHECKPOINT)
+                likelihood, ckpt = load_likelihood(kpi_path)
                 self.kpis = LiveKpis(likelihood, ckpt["features"]["kpis"].get("window"))
             except Exception as exc:
                 if inputs == "kpis":
                     raise
                 print("KPI model unavailable, using the base model only:", exc)
-        print(f"Range model: {self.inputs} inputs"
+        print(f"Range model: {arch.upper()}, {self.inputs} inputs"
               + (f" (kpis once every opponent has > {AUTO_MIN_HANDS} hands)" if self.inputs == "auto" else ""))
 
     @property
@@ -236,7 +257,8 @@ class LiveRangeTracker:
 
         started = time.perf_counter()
         if self._ranges is None:
-            self._ranges = HandRangeTracker(self.likelihood, self._our_cards(prev))
+            ranges = GRUHandRanges if isinstance(self.likelihood, GRUModel) else HandRangeTracker
+            self._ranges = ranges(self.likelihood, self._our_cards(prev))
         a = build_action(prev, state, action, seq)
         self._ranges.observe(ActionEvent(
             hand_number=self._hand, seq=seq, street=a["street"], action=a["action"],
@@ -273,9 +295,12 @@ class LiveRangeTracker:
 
 
 def load_likelihood(path):
-    """(likelihood, checkpoint) for either model, told apart by its feature spec."""
+    """(likelihood, checkpoint) for any of the four models, told apart by its
+    feature spec: a GRUModel for a GRU, else a Bayesian-tracker likelihood."""
     import torch
     features = torch.load(path, weights_only=True)["features"]
+    if features.get("arch") == "gru":
+        return GRUModel.from_checkpoint(path)
     if "kpis" in features:
         from feature.opponent_model.hand_range_inference.neural_network_incl_kpis.model import (
             KpiModelLikelihood,

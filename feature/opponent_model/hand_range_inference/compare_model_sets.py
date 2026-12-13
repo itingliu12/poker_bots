@@ -1,8 +1,8 @@
 # compare_model_sets.py
 """
 Cross comparison of two sets of the four range models, e.g. the originals
-(trained on the creating_bot runs) against the model_debug set (trained on
-the 2026-11-30 class-game runs), on exactly the same decision points.
+(trained on the creating_bot runs in player_logs/) against the model_debug
+set (trained on the class-game runs in player_logs_class/), on exactly the same decision points.
 
     python -m feature.opponent_model.hand_range_inference.compare_model_sets
         [--debug-dir model_debug] [--player ID ...]
@@ -11,7 +11,7 @@ Each set is scored on three test sets:
 
     debug held-out     the runs the model_debug checkpoints held out
                        (unseen by both sets)
-    all class games    every 2026-11-30 class-game run (the originals never
+    all class games    every run in player_logs_class/ (the originals never
                        saw them; the debug set trained on most of them)
     original held-out  the runs the original checkpoints held out (unseen
                        by both sets)
@@ -39,7 +39,7 @@ from feature.opponent_model.hand_range_inference.neural_network_incl_kpis.model 
 KINDS = ("mlp", "mlp_kpis", "gru", "gru_kpis")
 DEFAULTS = {"mlp": mlp_train.DEFAULT_CHECKPOINT, "mlp_kpis": mlp_kpis_train.DEFAULT_CHECKPOINT,
             "gru": gru_train.DEFAULT_CHECKPOINT, "gru_kpis": gru_kpis_train.DEFAULT_CHECKPOINT}
-CLASS_GAME_PREFIX = "20261130_1"  # the 2026-11-30 afternoon class games (16:42-17:16)
+CLASS_LOG_DIR = DEFAULT_LOG_DIR.parent / "player_logs_class"  # the class games, kept apart from player_logs/
 
 
 def load_set(paths):
@@ -127,9 +127,8 @@ def main(argv=None):
     sets = {name: load_set(p) for name, p in paths.items()}
     sets = {"original" if n == "original" else "model_debug": m for n, m in sets.items()}
 
-    all_dirs = find_run_dirs([DEFAULT_LOG_DIR])
-    class_dirs = [d for d in all_dirs if d.name.startswith(CLASS_GAME_PREFIX)]
-    other_dirs = [d for d in all_dirs if not d.name.startswith(CLASS_GAME_PREFIX)]
+    class_dirs = find_run_dirs([CLASS_LOG_DIR])
+    other_dirs = find_run_dirs([DEFAULT_LOG_DIR])
     debug_val = set(sets["model_debug"]["mlp"][1]["meta"]["val_runs"])
     orig_val = set(sets["original"]["mlp"][1]["meta"]["val_runs"])
     for name, models in sets.items():

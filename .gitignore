@@ -22,5 +22,6 @@ feature/evaluation/output/
 # Generated game logs (each run recreates these folders)
 feature/opponent_model/raw_logs/
 feature/opponent_model/player_logs/
+feature/opponent_model/player_logs_class/
 feature/opponent_model/game_log/
 feature/opponent_model/hole_card_logs/

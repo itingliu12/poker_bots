@@ -177,7 +177,22 @@ so changing them means retraining.
 ### Choosing the training and validation runs
 
 A run is one folder in `player_logs/`, named by its timestamp. Which runs `train`
-learns from and which it holds out for validation depends on the options you give:
+learns from and which it holds out for validation depends on the options you give.
+
+Class-game runs are kept apart in `player_logs_class/`, so a plain `train` (no
+paths) uses only the creating_bot training runs. In class games opponents' cards
+are known only at showdown, so these runs have no fold labels. Train on them only
+on purpose, by passing the folder:
+
+```bash
+python -m feature.opponent_model.hand_range_inference.neural_network.train \
+    feature/opponent_model/player_logs_class \
+    --out feature/opponent_model/hand_range_inference/neural_network/checkpoints/model_debug/range_model.pt
+```
+
+`compare_model_sets.py` compares the default checkpoints with the
+`checkpoints/model_debug/` set on both folders.
+
 
 | You pass | Trains on | Validates on |
 |---|---|---|
