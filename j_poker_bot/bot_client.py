@@ -19,7 +19,7 @@ else:
 from feature.ai_strategy.leak_guard import make_decision, reset_player
 
 
-PLAYER_ID = "csc4444-bot-j"
+PLAYER_ID = "Lao of Probabilities"
 PLAYER_NAME = "Lao of Probabilities"
 
 # Live server: ws://18.220.254.140:8000/ws (set POKER_WS_URL to use it)
@@ -104,7 +104,10 @@ async def run_bot():
                         tracker.historical_stats(),
                         opponent_ranges=tracker.equity_ranges(),
                     )
-                    print("Policy decision:", json.dumps(policy_decision.to_payload(), sort_keys=True))
+                    print(
+                        "Policy decision:",
+                        json.dumps(policy_decision.to_payload(), sort_keys=True),
+                    )
 
                     action_message = {
                         "type": "action",
@@ -114,8 +117,14 @@ async def run_bot():
 
                     await ws.send(json.dumps(action_message))
 
-                    print(f"Sent action: {policy_decision.action}"
-                          + (f" {policy_decision.raise_target}" if policy_decision.raise_target else ""))
+                    print(
+                        f"Sent action: {policy_decision.action}"
+                        + (
+                            f" {policy_decision.raise_target}"
+                            if policy_decision.raise_target
+                            else ""
+                        )
+                    )
 
                 elif message_type == "action_result":
                     result = message["payload"]
