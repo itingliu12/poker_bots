@@ -32,26 +32,85 @@ source .venv/bin/activate
 
 Dependencies include `websockets`, `torch` and `numpy` (the last two for the range model).
 
-## Running a game
+## Loading the bots
 
-Each in its own terminal (also in `run_poker_simulation.txt`):
+Use one terminal per step, and run `source .venv/bin/activate` in each one first, from the
+repo root. The steps are also in `run_poker_simulation.txt`.
+
+### 1. Start the server
 
 ```
-# 1. server
-cd ai-poker-server && docker compose up --build -d poker-server      # stop: docker compose down
+cd ai-poker-server && docker compose up --build -d poker-server
+```
 
-# 2. demo bots
+Without Docker, use `cd ai-poker-server && python -m uvicorn app.server:app --port 8000`.
+Open <http://localhost:8000> in a browser to watch the table. Stop the Docker server with
+`docker compose down` (from `ai-poker-server/`).
+
+The server seats at most 6 players (`max_players` in `ai-poker-server/config.toml`) and plays
+matches of 100 hands.
+
+### 2. Load our bot
+
+```
+cd j_poker_bot && python bot_client.py
+```
+
+It joins as player ID `Lao_of_Probabilities` (shown as "Lao of Probabilities"). Every
+decision goes through `feature/ai_strategy/leak_guard.py`, which wraps the staged
+strategy in `feature/ai_strategy/strategy.py`. The opponent model is on.
+
+To play on the class server instead of your own:
+
+```
+cd j_poker_bot && POKER_WS_URL=ws://18.220.254.140:8000/ws python bot_client.py
+```
+
+| Variable | Default | Effect |
+|---|---|---|
+| `POKER_WS_URL` | `ws://localhost:8000/ws` | Server to connect to. |
+| `RANGE_MODEL` | `on` | Opponent hand-range model: `on`, `shadow` or `off` (see below). |
+| `RANGE_MODEL_INPUTS` | `auto` | `auto` uses the base MLP, then the KPI MLP once every opponent in the hand has played more than 20 hands; `base` or `kpis` forces one. |
+| `RECORD_RAW_LOG` | `1` | Saves every server broadcast to `feature/opponent_model/raw_logs/`; `0` turns it off. |
+
+### 3. Load opponents
+
+Add any mix, up to 6 players in total including our bot. Each runs in its own terminal from
+the repo root. A bot's player ID is its first argument; give two copies of a bot different IDs.
+
+```
+# Server demo bots (call stations). --count sets how many.
 cd ai-poker-server && python scripts/demo_bots.py --count 2
 
-# 3. our bot
-cd j_poker_bot && python bot_client.py
-
-# 4. optional raising opponent, to generate raise data
+# Raises at random, for raise data
 python feature/opponent_model/creating_bot/raise_bot.py raise-bot-1
+
+# Fixed playing styles, whose actions depend on their cards
+python feature/opponent_model/creating_bot/lag_bot.py lag-bot-1
+python feature/opponent_model/creating_bot/tag_bot.py tag-bot-1
+python feature/opponent_model/creating_bot/loose_passive_bot.py loose-passive-bot-1
+python feature/opponent_model/creating_bot/tight_passive_bot.py tight-passive-bot-1
+
+# Plays feature/ai_strategy/j_poker_bot_peter.py
+python feature/opponent_model/creating_bot/peter_bot_1.py peter-bot-1
 ```
 
-While it plays, the bot saves every server broadcast to `feature/opponent_model/raw_logs/`
-(set `RECORD_RAW_LOG=0` to turn that off).
+To use a server other than `localhost`, add `--url ws://HOST:8000/ws` to the raise and style
+bots, and set `POKER_WS_URL` for `demo_bots.py` and `peter_bot_1.py`.
+
+### 4. Start and stop
+
+Once everyone has joined, click **Start** in the browser. `demo_bots.py --auto-start` starts
+every hand instead. Stop a bot with Ctrl+C.
+
+### Automated training runs
+
+To play long games without the browser, `run_training_games.py` starts its own server on port
+8765 and seats our bot, `peter-bot-1` and the four style bots, saving each run to `raw_logs/`:
+
+```
+python feature/opponent_model/creating_bot/run_training_games.py --runs 4 --hands 1000
+```
 
 ## Opponent model
 
@@ -131,14 +190,3 @@ standings; see [strategy details](feature/ai_strategy/README.md).
 python -m unittest feature.opponent_model.hand_range_inference.tests.test_hand_range_inference \
                    feature.opponent_model.hand_range_inference.tests.test_deploy
 ```
-
-## Equity
-
-**Equity** is the expected share of the pot a hand wins against an opponent's range, assuming the hand is played to showdown. A win counts fully and a tie counts as half:
-
-$$
-\text{Equity} = P(\text{Win}) + \frac{P(\text{Tie})}{2}
-$$
-
-- `P(Win)`: probability our hand beats the opponent's hand at showdown.
-- `P(Tie)`: probability our hand and the opponent's hand tie (the pot is split).
