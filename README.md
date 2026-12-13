@@ -114,8 +114,8 @@ The final policy handles all four street stages in
 identifies the stage, selects the preflop or postflop evaluator, and applies
 stage-specific configuration before returning an action with diagnostics.
 It always returns a `Decision` with action, raise target, reason, and evaluation
-diagnostics. The `main` branch's `leak_guard` rules remain available through the
-same structured interface but are not used by the live client or evaluation
+diagnostics. The `leak_guard` rules are enabled through the
+same structured interface for the live client and evaluation
 runner (see `feature/ai_strategy/README.md`). The live client uses the fields
 directly; the evaluation runner
 uses `Decision.as_tuple()` for its common strategy interface.

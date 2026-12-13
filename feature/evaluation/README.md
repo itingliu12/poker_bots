@@ -116,7 +116,7 @@ player id keeps its chips until the server restarts.
 | Name | What it runs |
 |---|---|
 | `team_bot` / `team_bot_no_model` | `j_poker_bot/poker_ai.choose_action`, the README's "existing baseline": check, call or fold only. |
-| `staged_bot` / `staged_bot_no_model` | `feature/ai_strategy/strategy.make_decision`, also used by `bot_client.py`: the staged policy without the leak guards, with match safeguards and legal bounds. `params: {"samples": N}` sets the Monte Carlo budget (default 500). The runner supplies its actual hand limit; `params: {"match_hands": null}` disables deadline optimization for a baseline comparison. |
+| `staged_bot` / `staged_bot_no_model` | `feature/ai_strategy/leak_guard.make_decision`, also used by `bot_client.py`: the staged policy with leak guards, with match safeguards and legal bounds. `params: {"samples": N}` sets the Monte Carlo budget (default 500). The runner supplies its actual hand limit; `params: {"match_hands": null}` disables deadline optimization for a baseline comparison. |
 | `street_bot` / `street_bot_no_model` | `feature/ai_strategy/j_poker_bot_peter.choose_action`: hand groups preflop, value bets and semi-bluffs. Not used by `bot_client.py`. |
 | `call_station`, `raise_bot`, `random` | Simple opponents (the server's demo bot, the teammate raise bot, random legal actions). |
 
