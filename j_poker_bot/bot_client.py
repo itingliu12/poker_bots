@@ -22,7 +22,7 @@ from feature.ai_strategy.leak_guard import make_decision, reset_player
 PLAYER_ID = "Lao_of_Probabilities"
 PLAYER_NAME = "Lao of Probabilities"
 
-# Live server: ws://18.220.254.140:8000/ws (set POKER_WS_URL to use it)
+# Class server: set POKER_WS_URL=ws://SERVER_HOST:8000/ws to play there
 SERVER_URL = os.getenv("POKER_WS_URL", "ws://localhost:8000/ws")
 
 # Set RECORD_RAW_LOG=0 to run the bot without saving the server's broadcasts

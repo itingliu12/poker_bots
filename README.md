@@ -60,10 +60,11 @@ It joins as player ID `Lao_of_Probabilities` (shown as "Lao of Probabilities"). 
 decision goes through `feature/ai_strategy/leak_guard.py`, which wraps the staged
 strategy in `feature/ai_strategy/strategy.py`. The opponent model is on.
 
-To play on the class server instead of your own:
+To play on the class server instead of your own, replace `SERVER_HOST` with the address
+your instructor gave you:
 
 ```
-cd j_poker_bot && POKER_WS_URL=ws://18.220.254.140:8000/ws python bot_client.py
+cd j_poker_bot && POKER_WS_URL=ws://SERVER_HOST:8000/ws python bot_client.py
 ```
 
 | Variable | Default | Effect |
