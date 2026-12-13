@@ -32,7 +32,7 @@ from feature.opponent_model.record_raw_log import RAW_LOG_DIR, load_raw_log
 # Player ids seen on the live table -> the strategy that player runs.
 # Anything unmatched keeps its id as the strategy name.
 LIVE_STRATEGIES = [
-    (r"^(csc4444-bot-j|Lao of Probabilities)$", "team_bot"),  # old id, current id
+    (r"^(csc4444-bot-j|Lao_of_Probabilities)$", "team_bot"),  # old id, current id
     (r"^demo-bot-\d+$", "call_station"),
     (r"^raise-bot", "raise_bot"),
 ]

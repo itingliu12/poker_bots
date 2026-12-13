@@ -19,7 +19,7 @@ else:
 from feature.ai_strategy.leak_guard import make_decision, reset_player
 
 
-PLAYER_ID = "Lao of Probabilities"
+PLAYER_ID = "Lao_of_Probabilities"
 PLAYER_NAME = "Lao of Probabilities"
 
 # Live server: ws://18.220.254.140:8000/ws (set POKER_WS_URL to use it)

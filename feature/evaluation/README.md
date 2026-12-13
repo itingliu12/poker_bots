@@ -105,7 +105,7 @@ Start the server (`docker compose up --build -d poker-server` in the server fold
 # with the real bot process as an extra seat (start it in another terminal first):
 #   cd j_poker_bot; $env:RECORD_RAW_LOG = "0"; & $py bot_client.py
 #   (RECORD_RAW_LOG=0 stops it adding its own copy of the log to feature/opponent_model/raw_logs)
-& $py -m feature.evaluation.live_runner heads_up_raise_bot.json --hands 20 --external "Lao of Probabilities"
+& $py -m feature.evaluation.live_runner heads_up_raise_bot.json --hands 20 --external Lao_of_Probabilities
 ```
 
 Results go to `results/<experiment_id>_live/`. Live play cannot be seeded, and a
