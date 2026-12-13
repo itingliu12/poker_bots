@@ -17,7 +17,7 @@ Start the server first (see run_poker_simulation.txt). This runner:
      decisions and a games.csv row.
 
 --external lists player ids of bots you start yourself (e.g. the real
-j_poker_bot/bot_client.py, which joins as csc4444-bot-j); the runner waits for
+j_poker_bot/bot_client.py, which joins as Lao_of_Probabilities); the runner waits for
 them to join and records their results, but cannot time their decisions.
 
 Limits of live play: the server shuffles with its own unseeded random, so

@@ -6,7 +6,7 @@ bots at one table, recorded to raw_logs/ for the usual pipeline.
     .venv/bin/python feature/opponent_model/creating_bot/run_training_games.py
         [--runs 4] [--hands 1000] [--port 8765]
 
-Seats: csc4444-bot-j (j_poker_bot/bot_client.py, the strategy.py bot),
+Seats: Lao_of_Probabilities (j_poker_bot/bot_client.py, the strategy.py bot),
 peter-bot-1, lag-bot-1, tag-bot-1, loose-passive-bot-1, tight-passive-bot-1.
 
 The server plays matches of max_hands hands (config.toml, 100 by default).
@@ -62,7 +62,7 @@ MANIFEST_FIELDS = ["run", "segment", "raw_log", "hands", "ended_by", "started_at
 # (player id, script, working directory, extra environment). Our bots read the
 # server from POKER_WS_URL; the style bots take the id and --url on the command line.
 OUR_BOTS = [
-    ("csc4444-bot-j", "j_poker_bot/bot_client.py", ROOT / "j_poker_bot", {"RECORD_RAW_LOG": "0"}),
+    ("Lao_of_Probabilities", "j_poker_bot/bot_client.py", ROOT / "j_poker_bot", {"RECORD_RAW_LOG": "0"}),
     ("peter-bot-1", "feature/opponent_model/creating_bot/peter_bot_1.py", ROOT, {}),
 ]
 STYLE_BOTS = [
